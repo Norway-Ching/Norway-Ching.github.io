@@ -8,7 +8,7 @@ const CONFIG = {
   // 月曆：2027/5/1 是星期六，所以前面空 6 格
   calendar: { days: 31, blanks: 6, highlight: 2 },
 
-  // 出席回覆的 Google Apps Script 網址。空白時，表單和「回覆」按鈕都不會出現
+  // 出席回覆的 Google Apps Script 網址。空白時，不會出現「出席回覆」車廂
   rsvpEndpoint: ''
 };
 
@@ -16,12 +16,146 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const query = new URLSearchParams(location.search);
 
-/* 開場信封 */
-$('env').addEventListener('click', () => {
-  if (!root.classList.contains('closed')) return;
-  root.classList.replace('closed', 'opening');
-  setTimeout(() => root.classList.replace('opening', 'open'), 1700);
-});
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 開場：點一下或滑一下，撕開票根 */
+{
+  const tear = () => {
+    if (!root.classList.contains('closed')) return;
+    root.classList.replace('closed', 'opening');
+    setTimeout(() => root.classList.replace('opening', 'open'), still ? 750 : 1750);
+  };
+  $('env').addEventListener('click', tear);
+  $('env').addEventListener('pointerup', tear);
+}
+
+/* 摩天輪：依照 #pages 裡的 article 產生車廂 */
+{
+  if (CONFIG.rsvpEndpoint || query.get('preview') === 'rsvp') $('rsvp').removeAttribute('data-off');
+  document.querySelectorAll('.page[data-off]').forEach(p => p.remove());
+
+  const wheel = $('wheel'), home = $('home');
+  const rim = wheel.querySelector('.rim'), sun = wheel.querySelector('.sun');
+  const pages = [...document.querySelectorAll('.page')];
+  const gap = 360 / pages.length;
+  const rad = Math.PI / 180;
+
+  // 輪框、輪輻和燈泡
+  const at = (deg, r) => `${(Math.sin(deg * rad) * r).toFixed(2)} ${(-Math.cos(deg * rad) * r).toFixed(2)}`;
+  const spokes = pages.length * 2;
+  let lines = '', bulbs = '';
+  for (let i = 0; i < spokes; i++) {
+    const a = i * 360 / spokes, b = a + 360 / spokes;
+    lines += `M0 0L${at(a, 100)}M${at(a, 88)}L${at((a + b) / 2, 100)}L${at(b, 88)}`;
+  }
+  for (let i = 0; i < 40; i++) {
+    const [x, y] = at(i * 9, 100).split(' ');
+    bulbs += `<circle cx="${x}" cy="${y}" r="${i % 2 ? 1.5 : 2.1}" fill="${i % 2 ? '#fff' : '#f3a0a4'}"/>`;
+  }
+  rim.innerHTML = `<g fill="none" stroke="#143440"><path stroke-width="1.1" d="${lines}"/><circle r="100" stroke-width="5"/><circle r="88" stroke-width="1.6"/></g>${bulbs}`;
+
+  const cabins = pages.map(page => {
+    const words = page.dataset.label.split('|');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = words.length === 1 ? 'gon one' : 'gon';
+    b.style.setProperty('--c', page.style.getPropertyValue('--c'));
+    b.innerHTML = '<svg viewBox="-45 -6 90 100" aria-hidden="true"><use href="#gondola"/></svg><span></span>';
+    words.forEach((w, i) => b.lastChild.append(...(i ? [document.createElement('br'), w] : [w])));
+    b.setAttribute('aria-label', page.querySelector('h2').textContent);
+    b.addEventListener('click', () => ride(page));
+    wheel.append(b);
+    return b;
+  });
+
+  let angle = 0, radius = 0, current = null, turning = false, resting = false, pushed = false;
+  const place = () => {
+    rim.style.transform = `rotate(${angle}deg)`;
+    cabins.forEach((b, i) => {
+      const t = (angle + i * gap) * rad;
+      b.style.transform = `translate(${(Math.sin(t) * radius).toFixed(2)}px,${(-Math.cos(t) * radius).toFixed(2)}px)`;
+    });
+  };
+  const measure = () => { radius = sun.offsetWidth / 1.6; place(); };
+  new ResizeObserver(measure).observe(sun);
+  measure();
+
+  // 平常慢慢轉，手指或滑鼠碰到車廂時先停下來，才點得到
+  let last = performance.now();
+  const spin = now => {
+    const dt = Math.min(now - last, 50);
+    last = now;
+    if (!turning && !resting && !current && root.classList.contains('open')) { angle = (angle + dt * 0.0036) % 360; place(); }
+    requestAnimationFrame(spin);
+  };
+  if (!still) requestAnimationFrame(spin);
+  wheel.addEventListener('pointerover', e => { if (e.target.closest('.gon')) resting = true; });
+  wheel.addEventListener('pointerout', () => { resting = false; });
+  wheel.addEventListener('focusin', e => { resting = e.target.matches(':focus-visible'); });
+  wheel.addEventListener('focusout', () => { resting = false; });
+
+  // 把選到的車廂轉到最下面的上車處，再打開
+  const ride = page => {
+    if (turning || current) return;
+    const go = () => { turning = false; pushed = true; location.hash = page.id; };
+    if (still) { go(); return; }
+    turning = true;
+    const from = angle, by = ((180 - angle - pages.indexOf(page) * gap) % 360 + 360) % 360;
+    const move = by > 180 ? by - 360 : by, time = 500 + Math.abs(move) * 4, start = performance.now();
+    const step = now => {
+      const t = Math.min(Math.max((now - start) / time, 0), 1);
+      angle = from + move * (t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2);
+      place();
+      if (t < 1) requestAnimationFrame(step); else go();
+    };
+    requestAnimationFrame(step);
+  };
+
+  // 網址的 #id 決定開哪個車廂，所以手機的「上一頁」會回到摩天輪
+  const show = () => {
+    const page = pages.find(p => '#' + p.id === location.hash) || null;
+    if (page === current) return;
+    const old = current;
+    current = page;
+    if (old) old.classList.remove('on', 'grow');
+    home.inert = !!page;
+    if (page) {
+      if (!old) {
+        const r = cabins[pages.indexOf(page)].getBoundingClientRect();
+        page.style.setProperty('--x', r.left + r.width / 2 + 'px');
+        page.style.setProperty('--y', r.top + r.height / 2 + 'px');
+        page.classList.add('grow');
+      }
+      page.classList.add('on');
+      page.scrollTop = 0;
+      page.querySelector('h2').focus({ preventScroll: true });
+    } else {
+      pushed = false;
+      if (old) cabins[pages.indexOf(old)].focus({ preventScroll: true });
+    }
+  };
+  const close = () => {
+    if (pushed) { history.back(); return; }
+    history.replaceState(null, '', location.pathname + location.search);
+    show();
+  };
+  pages.forEach((page, i) => {
+    page.addEventListener('animationend', e => { if (e.target === page) page.classList.remove('grow'); });
+    page.querySelector('.close').addEventListener('click', close);
+    const next = pages[(i + 1) % pages.length];
+    const box = document.createElement('div'), b = document.createElement('button');
+    box.className = 'next';
+    b.type = 'button';
+    b.textContent = '下一個車廂：' + next.querySelector('h2').textContent;
+    b.addEventListener('click', () => { history.replaceState(null, '', '#' + next.id); show(); });
+    box.append(b);
+    page.append(box);
+  });
+  addEventListener('hashchange', show);
+  addEventListener('popstate', show);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && current) close(); });
+  show();
+}
 
 /* 月曆 */
 {
@@ -55,10 +189,7 @@ $('env').addEventListener('click', () => {
 }
 
 /* 出席回覆 */
-{
-  const preview = query.get('preview') === 'rsvp';
-  if (CONFIG.rsvpEndpoint || preview) document.querySelectorAll('[data-rsvp]').forEach(el => { el.hidden = false; });
-
+if ($('form')) {
   const form = $('form'), msg = $('msg'), send = $('send');
   const count = { seats: 1, veg: 0, kidChairs: 0 };
   const steps = [...document.querySelectorAll('.step')];

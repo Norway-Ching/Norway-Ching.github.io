@@ -8,8 +8,10 @@
 - `wedding.ics`：Apple 行事曆檔
 - `og.jpg`：分享到 LINE 時的預覽圖
 
-看版面用的網址參數：`?skip=1` 跳過開場信封，`?preview=rsvp` 預覽出席回覆表單（不會送出）。
+開場是票券，點一下撕開後是摩天輪。`index.html` 裡 `#pages` 的每個 `article` 就是一個車廂，複製一段就能增加車廂，摩天輪會自動重新排列。每個車廂都有自己的網址，例如 `#info`。
 
-婚宴時間確定後要改四個地方：`index.html` 的入席與開席、Google 日曆連結、`wedding.ics`、`app.js` 的 `weddingAt`。
+看版面用的網址參數：`?skip=1` 跳過開場票券，`?preview=rsvp` 預覽出席回覆表單（不會送出）。
+
+婚宴時間確定後要改五個地方：`index.html` 的票券時間、入席與開席、Google 日曆連結、`wedding.ics`、`app.js` 的 `weddingAt`。
 
 這個 repo 是公開的，請不要放賓客名單、私人電話或住家地址。

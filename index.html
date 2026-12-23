@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f3b3b2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f8cdc8'/%3E%3Cpath fill='%23c4202f' d='M4 15q12 5 24 0-3 9-7 9H11q-5 0-7-9z'/%3E%3C/svg%3E">
 <title>諾葳與怡靜的喜帖</title>
-<meta name="claude:search" content="張諾葳 Norway 與任怡靜 Ching 的電子喜帖。點一下信封就會打開，插畫封面是春天清晨的峽灣、蘋果花和一艘紅色小船，往下有邀請詞、婚期月曆、新莊典華的地址與交通方式。賓客可以加入行事曆、開啟地圖導航或撥電話給會館。Wedding invitation page.">
+<meta name="claude:search" content="張諾葳 Norway 與任怡靜 Ching 的電子喜帖。開場是一張遊樂園入園券，點一下撕開票根，就會看到峽灣邊的摩天輪。每個車廂是一項內容：我們的故事、證婚、手作 DIY、Dress code、婚禮資訊。婚禮資訊有月曆、倒數、新莊典華的地圖與交通。Wedding invitation, ferris wheel menu.">
 <meta name="description" content="2027 年 5 月 2 日（日），新莊典華。誠摯邀請你來參加我們的婚禮。">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -19,35 +19,45 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Sans+TC:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/app.css">
-<script>document.documentElement.classList.add(/[?&]skip=1/.test(location.search)||location.hash?"open":"closed")</script>
+<script>document.documentElement.classList.add("js",/[?&]skip=1/.test(location.search)||location.hash?"open":"closed")</script>
 </head>
 <body>
-<!-- 開場信封：點一下打開。網址加 ?skip=1 可以直接看內頁 -->
-<button id="env" type="button" aria-label="打開喜帖">
-<svg viewBox="0 0 320 226" aria-hidden="true">
-<path fill="#e3a5a4" d="M0 16H320V214Q320 226 308 226H12Q0 226 0 214Z"/>
-<g class="slip"><rect x="22" y="26" width="276" height="180" rx="4" fill="#fff7f5"/></g>
-<path fill="#fff" d="M0 16 160 134 320 16V214Q320 226 308 226H12Q0 226 0 214Z"/>
-<path fill="#fbe4e1" d="M4 222 136 116 160 134 184 116 316 222Q312 226 308 226H12Q8 226 4 222Z"/>
-<g class="flap"><path fill="#fbe4e1" d="M0 16H320L172 128Q160 137 148 128Z"/><path fill="#f3cfcb" d="M0 16 148 128Q160 137 172 128L320 16 172 122Q160 130 148 122Z"/></g>
-<g class="seal"><circle cx="160" cy="124" r="30" fill="#c4202f"/><circle cx="160" cy="124" r="24" fill="none" stroke="#e8737c" stroke-width="1.5"/><text x="160" y="135" text-anchor="middle" font-size="30" fill="#fff">囍</text></g>
-</svg>
-<b>諾葳 &amp; 怡靜</b><span>輕觸打開</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="gondola"><path stroke="#143440" stroke-width="4" d="M0-6V14"/><path fill="var(--c)" d="M-42 32Q-40 8 0 8T42 32Z"/><rect x="-40" y="32" width="80" height="42" fill="#fffaf6"/><path fill="var(--c)" d="M-44 28H44V34H-44ZM-42 70H42V76Q40 94 22 94H-22Q-40 94-42 76Z"/><path fill="#143440" fill-opacity=".18" d="M10 9Q40 12 42 32H26Q26 16 10 9ZM26 74H42V76Q40 94 22 94H10Q26 92 26 74Z"/></g>
+</defs></svg>
+
+<!-- 開場：遊樂園入園券，點一下撕開票根。網址加 ?skip=1 可以直接看摩天輪 -->
+<button id="env" type="button" aria-label="撕開票根，進入喜帖">
+<span class="ticket">
+<span class="stubless">
+<span class="pic"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect width="400" height="200" fill="#f8cdc8"/><path fill="#d9b3bf" d="M0 170 60 110 110 140 170 90 230 150 290 96 340 130 400 80V200H0Z"/><path fill="#fff3ef" d="M170 90 190 110 176 108 166 118 152 106ZM290 96 306 108 292 110 282 118 274 110Z"/>
+<path fill="#4d8088" d="M0 200V120L50 160 110 178 140 200ZM400 200V110L350 156 290 180 262 200Z"/>
+<circle cx="200" cy="96" r="66" fill="#fffaf0"/><g fill="none" stroke="#143440"><circle cx="200" cy="96" r="66" stroke-width="4"/><circle cx="200" cy="96" r="58" stroke-width="1.5"/><path stroke-width="1.5" d="M200 30V162M134 96H266M153 49 247 143M247 49 153 143"/><path stroke-width="6" d="M200 96 164 196M200 96 236 196"/></g><circle cx="200" cy="96" r="10" fill="#c4202f"/>
+<g id="tk"><path id="tg" fill="#c4202f" d="M189 34H211V44Q210 52 200 52T189 44Z"/></g><path fill="#2d6575" d="M255 100H277V110Q276 118 266 118T255 110ZM142 147H164V157Q163 165 153 165T142 157Z"/><path fill="#d8697a" d="M123 100H145V110Q144 118 134 118T123 110ZM236 147H258V157Q257 165 247 165T236 157Z"/><path fill="#6d9468" d="M142 53H164V63Q163 71 153 71T142 63ZM236 53H258V63Q257 71 247 71T236 63Z"/>
+<path fill="#2d6575" d="M0 190H400V200H0Z"/></svg></span>
+<span class="band"><b>諾靜樂園</b><i>入園券</i></span>
+<span class="facts">
+<span><i>新人</i><b>張諾葳 Norway<br>任怡靜 Ching</b></span>
+<span><i>日期</i><b>2027.5.2（星期日）</b></span>
+<span><i>時間</i><b>確定後更新</b></span>
+<span><i>地點</i><b>新莊典華</b></span>
+</span>
+<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arc" d="M50 50m-35 0a35 35 0 1 1 70 0a35 35 0 1 1-70 0"/></defs><g fill="none" stroke="#c4202f" stroke-width="2"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="28"/></g><text font-size="11.5" fill="#c4202f" textLength="212"><textPath href="#arc">NORWAY ♥ CHING ♥ 2027.5.2 ♥</textPath></text><text x="50" y="60" text-anchor="middle" font-size="28" fill="#c4202f">囍</text></svg>
+</span>
+<span class="stub"><i>憑券入園</i><b>輕觸撕票</b><span class="code"></span></span>
+</span>
 </button>
 
-<!-- 固定捷徑 -->
-<nav id="jump" aria-label="捷徑"><a href="#rsvp" data-rsvp hidden>回覆</a><a href="#info">資訊</a></nav>
-
-<header>
-<svg class="scene" viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<main id="home">
+<svg class="scene" viewBox="0 -120 2000 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f3b3b2"/><stop offset="1" stop-color="#ffe9d6"/></linearGradient>
 <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#f6cfc4"/><stop offset=".16" stop-color="#8fb0b4"/><stop offset=".4" stop-color="#2d6575"/><stop offset="1" stop-color="#113c49"/></linearGradient>
 <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <mask id="m"><rect y="640" width="2000" height="230" fill="url(#fade)"/></mask>
 </defs>
-<rect width="2000" height="650" fill="url(#sky)"/>
-<circle cx="1012" cy="500" r="58" fill="#fffaf0"/>
+<rect y="-120" width="2000" height="770" fill="url(#sky)"/>
 <g id="land">
 <path fill="#d9b3bf" d="M600 640 700 500 780 540 868 462 920 520 968 548 1030 566 1090 510 1150 456 1230 530 1330 480 1440 640Z"/>
 <path fill="#fff3ef" d="M868 462 902 500 884 496 872 512 858 492 836 490ZM1150 456 1182 486 1162 484 1150 502 1136 482 1116 488Z"/>
@@ -69,10 +79,11 @@
 <g><path fill="#fff3ef" d="M1166 638V614L1178 602 1190 614V638Z"/><path fill="#d8c3c4" d="M1190 614H1216V638H1190Z"/><path fill="#37424d" d="M1176 598H1206L1220 615H1190L1178 602 1164 617 1161 614Z"/><path fill="#c4202f" d="M1174 622H1182V638H1174Z"/></g>
 </g>
 <rect y="640" width="2000" height="360" fill="url(#sea)"/>
-<g mask="url(#m)"><use href="#land" transform="matrix(1 0 0 -1 0 1280)"/><ellipse cx="1012" cy="690" rx="46" ry="60" fill="#fffaf0"/></g>
+<g mask="url(#m)"><use href="#land" transform="matrix(1 0 0 -1 0 1280)"/></g>
 <path stroke="#fff3ef" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round" d="M850 668h60M1090 676h74M940 690h36M1040 662h40M640 700h90M1290 706h110M420 730h130M1540 740h150M880 772h46M1080 764h58M200 690h80M1740 684h90"/>
 <!-- 小船 -->
-<g class="boat">
+<path fill="#7a4a44" d="M700 632H1300V646H700Z"/><path fill="#5b3436" d="M700 646H1300V652H700ZM730 652h10v22h-10zM850 652h10v18h-10zM1140 652h10v18h-10zM1260 652h10v22h-10z"/>
+<g transform="translate(180 122) scale(.82)"><g class="boat">
 <path fill="#0c3340" opacity=".45" d="M912 746Q1000 784 1090 746Q1060 772 1000 774T912 746Z"/>
 <path fill="#143440" d="M960 734Q956 694 974 686 992 694 990 734Z"/><circle cx="975" cy="676" r="11" fill="#f2c3a6"/><path fill="#2a2024" d="M963 677Q962 662 976 662 989 663 986 675 978 668 963 677Z"/>
 <path fill="#fff" d="M1006 736Q1006 698 1022 690 1042 698 1048 736Z"/><path fill="#ffe4e1" d="M1024 662Q1046 668 1056 736H1040Q1036 700 1022 690Z"/><circle cx="1020" cy="679" r="11" fill="#f7cfb4"/><path fill="#2a2024" d="M1012 670Q1020 660 1031 669 1036 682 1029 690 1028 676 1012 670Z"/>
@@ -80,27 +91,46 @@
 <path fill="#c4202f" d="M902 716Q930 730 1000 730T1098 712Q1084 756 1050 760H948Q916 754 902 716Z"/>
 <path fill="#94141f" d="M912 738Q1000 750 1090 736 1076 758 1050 760H948Q924 756 912 738Z"/>
 <path fill="none" stroke="#fff3ef" stroke-width="4" d="M902 716Q930 730 1000 730T1098 712"/>
-</g>
+</g></g>
 </svg>
-<svg class="bough" viewBox="0 0 400 330" aria-hidden="true"><defs><g id="f"><g fill="#fff"><ellipse cy="-13" rx="10" ry="13"/><ellipse cy="-13" rx="10" ry="13" transform="rotate(72)"/><ellipse cy="-13" rx="10" ry="13" transform="rotate(144)"/><ellipse cy="-13" rx="10" ry="13" transform="rotate(216)"/><ellipse cy="-13" rx="10" ry="13" transform="rotate(288)"/></g><circle r="8" fill="#f3a0a4"/><circle r="3" fill="#c4202f"/></g></defs>
-<g id="boughall"><g fill="none" stroke="#5b3c3e" stroke-linecap="round"><path stroke-width="11" d="M410 36Q320 40 250 84"/><path stroke-width="7" d="M250 84Q190 116 110 112M330 48Q318 130 262 186"/><path stroke-width="4" d="M110 112Q70 112 36 134M190 112Q170 160 138 180M300 128Q330 190 318 250M262 186Q244 210 238 238M260 76Q220 40 172 34"/></g>
-<g fill="#6d9468"><path d="M60 118Q50 90 26 92 34 120 60 118ZM214 104Q226 72 206 56 190 84 214 104ZM312 170Q344 158 352 178 330 194 312 170ZM252 200Q222 190 212 208 234 224 252 200ZM150 168Q120 160 110 178 134 192 150 168Z"/></g>
-<g><use href="#f" transform="translate(36 138) scale(.9)"/><use href="#f" transform="translate(98 104) scale(1.25) rotate(20)"/><use href="#f" transform="translate(138 186) scale(1.1) rotate(40)"/><use href="#f" transform="translate(172 32) rotate(10)"/><use href="#f" transform="translate(186 122) scale(1.3) rotate(50)"/><use href="#f" transform="translate(246 74) scale(1.5)"/><use href="#f" transform="translate(286 122) scale(1.35) rotate(30)"/><use href="#f" transform="translate(238 246) scale(1.15) rotate(12)"/><use href="#f" transform="translate(272 184) scale(1.2) rotate(60)"/><use href="#f" transform="translate(318 256) scale(1.05) rotate(33)"/><use href="#f" transform="translate(328 44) scale(1.55) rotate(44)"/><use href="#f" transform="translate(378 74) scale(1.3) rotate(8)"/><use href="#f" transform="translate(350 128) scale(1) rotate(22)"/></g></g></svg>
-<svg class="bough l" viewBox="0 0 400 330" aria-hidden="true"><use href="#boughall"/></svg>
-<i class="petal" style="left:88%;animation-delay:-2s"></i><i class="petal" style="left:62%;animation-delay:-7s;animation-duration:16s"></i><i class="petal" style="left:30%;animation-delay:-11s;animation-duration:15s"></i><i class="petal" style="left:97%;animation-delay:-9s;animation-duration:18s"></i>
-<h1><span>張諾葳</span><span>任怡靜</span></h1>
-<p class="latin">Norway &amp; Ching</p>
-<p class="when"><b>2027.5.2</b>星期日，新莊典華</p>
-</header>
+<i class="petal" style="left:88%;animation-delay:-2s"></i><i class="petal" style="left:62%;animation-delay:-7s;animation-duration:16s"></i><i class="petal" style="left:20%;animation-delay:-11s;animation-duration:15s"></i>
+<div class="flags" aria-hidden="true"></div>
+<div class="names"><h1>張諾葳 &amp; 任怡靜</h1><p class="latin">Norway &amp; Ching</p><p>2027.5.2 星期日，新莊典華</p><p class="hint">點一個車廂看看</p></div>
+<nav id="wheel" aria-label="喜帖內容">
+<i class="sun"></i>
+<svg class="legs" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#143440" d="M47 0 6 100H17L50 12 83 100H94L53 0ZM29 62H71V66H29Z"/></svg>
+<svg class="rim" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+<svg class="hub" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="19" fill="#c4202f"/><circle r="15" fill="none" stroke="#f3a0a4"/><text y="6.5" text-anchor="middle" font-size="18" fill="#fff">囍</text></svg>
+</nav>
+</main>
 
-<main>
+<!-- 車廂內容。每個 article 就是一個車廂，照順序排上摩天輪。
+     要加車廂：複製一段 article，改 id、data-label（用 | 換行）、--c（車廂顏色）和內容 -->
+<div id="pages">
+<article class="page" id="story" data-label="我們的|故事" style="--c:#c4202f">
+<div class="bar"><h2 tabindex="-1">我們的故事</h2><button class="close" type="button">回到摩天輪</button></div>
+<div class="wait"><svg viewBox="-50 -8 100 104" aria-hidden="true"><use href="#gondola"/><text y="59" text-anchor="middle" fill="#143440">佈置中</text></svg><h2>這個車廂還在佈置</h2><p>照片和故事整理好，就會放在這裡。</p></div>
+</article>
+<article class="page" id="ceremony" data-label="證婚" style="--c:#2d6575">
+<div class="bar"><h2 tabindex="-1">證婚</h2><button class="close" type="button">回到摩天輪</button></div>
+<div class="wait"><svg viewBox="-50 -8 100 104" aria-hidden="true"><use href="#gondola"/><text y="59" text-anchor="middle" fill="#143440">佈置中</text></svg><h2>這個車廂還在佈置</h2><p>證婚的時間和安排確定後，就會放在這裡。</p></div>
+</article>
+<article class="page" id="diy" data-label="手作|DIY" style="--c:#c8586b">
+<div class="bar"><h2 tabindex="-1">手作 DIY</h2><button class="close" type="button">回到摩天輪</button></div>
+<div class="wait"><svg viewBox="-50 -8 100 104" aria-hidden="true"><use href="#gondola"/><text y="59" text-anchor="middle" fill="#143440">佈置中</text></svg><h2>這個車廂還在佈置</h2><p>手作的內容確定後，就會放在這裡。</p></div>
+</article>
+<article class="page" id="dress" data-label="Dress|code" style="--c:#567d52">
+<div class="bar"><h2 tabindex="-1">Dress code</h2><button class="close" type="button">回到摩天輪</button></div>
+<div class="wait"><svg viewBox="-50 -8 100 104" aria-hidden="true"><use href="#gondola"/><text y="59" text-anchor="middle" fill="#143440">佈置中</text></svg><h2>這個車廂還在佈置</h2><p>當天的穿著建議確定後，就會放在這裡。</p></div>
+</article>
+<article class="page" id="info" data-label="婚禮|資訊" style="--c:#a8323f">
+<div class="bar"><h2 tabindex="-1">婚禮資訊</h2><button class="close" type="button">回到摩天輪</button></div>
 <section class="letter"><div class="in">
 <h2>我們要結婚了</h2>
 <p>親愛的家人與朋友：<br>我們決定在春天的尾聲結婚。<br>想請你來和我們一起吃頓飯、舉杯，<br>見證我們成為一家人。</p>
 <p class="sign">諾葳、怡靜　敬邀</p>
 </div></section>
-
-<section class="date" id="info"><div class="in">
+<section class="date"><div class="in">
 <div>
 <h2>五月二日，星期日</h2>
 <!-- 時間確定後，改下面兩個 dd，並同步改 Google 日曆連結、wedding.ics 和 app.js 的 weddingAt -->
@@ -112,12 +142,10 @@
 </div>
 <div class="cal" id="cal" role="img" aria-label="2027 年 5 月月曆，5 月 2 日星期日標示為婚期"></div>
 </div></section>
-
 <section class="count" id="count"><div class="in">
 <h2 id="cdTitle">距離這一天還有</h2>
 <div class="cd" id="cd"><p><b data-cd="d">–</b>天</p><p><b data-cd="h">–</b>時</p><p><b data-cd="m">–</b>分</p><p><b data-cd="s">–</b>秒</p></div>
 </div></section>
-
 <section class="place" id="venue"><div class="in">
 <div>
 <h2>新莊典華</h2>
@@ -131,10 +159,12 @@
 </div>
 <iframe title="新莊典華地圖" loading="lazy" src="https://maps.google.com/maps?q=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF469%E8%99%9F&amp;hl=zh-TW&amp;output=embed"></iframe>
 </div></section>
+</article>
+<!-- 出席回覆：app.js 的 rsvpEndpoint 填好才會多出這個車廂。?preview=rsvp 可以先看樣子（不會送出） -->
+<article class="page" id="rsvp" data-label="出席|回覆" style="--c:#143440" data-off>
+<div class="bar"><h2 tabindex="-1">出席回覆</h2><button class="close" type="button">回到摩天輪</button></div>
+<section class="rsvp"><div class="in">
 
-<!-- 出席回覆：app.js 的 rsvpEndpoint 填好才會顯示。?preview=rsvp 可以先看樣子（不會送出） -->
-<section class="rsvp" id="rsvp" data-rsvp hidden><div class="in">
-<h2>出席回覆</h2>
 <p>麻煩留個資料，方便我們安排座位。</p>
 <form id="form">
 <label for="name">姓名<input id="name" name="name" autocomplete="name" maxlength="40" required></label>
@@ -153,10 +183,8 @@
 <p id="msg" role="status"></p>
 </form>
 </div></section>
-</main>
-
-<footer>期待在這一天見到你<small>張諾葳 Norway、任怡靜 Ching</small></footer>
-
+</article>
+</div>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
