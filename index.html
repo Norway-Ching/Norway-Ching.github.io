@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>諾葳與怡靜的喜帖</title>
+<meta name="claude:search" content="張諾葳 Norway 與任怡靜 Ching 的電子喜帖。插畫封面是春天清晨的峽灣、蘋果花和一艘紅色小船，往下有邀請詞、婚期月曆、新莊典華的地址與交通方式。賓客可以加入行事曆或開啟地圖導航。Wedding invitation page.">
+<meta name="description" content="2027 年 5 月 2 日（日），新莊典華。誠摯邀請你來參加我們的婚禮。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="張諾葳 & 任怡靜｜我們要結婚了">
+<meta property="og:description" content="2027 年 5 月 2 日（日），新莊典華">
+<meta property="og:url" content="https://norway-ching.github.io/">
+<meta property="og:image" content="https://norway-ching.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Sans+TC:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--deep:#113c49;--ink:#143440;--pink:#f8cdc8;--pale:#fff7f5;--red:#c4202f;
+--serif:"Cactus Classical Serif","Noto Serif TC","Songti TC",PMingLiU,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400}
+h2{font-size:clamp(32px,5vw,46px);line-height:1.25}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* 封面 */
+header{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;text-align:center;--h:max(1svh,5.4px)}
+header svg{position:absolute}
+.scene{inset:0;width:100%;height:100%}
+.bough{top:0;right:0;width:clamp(118px,25vw,400px);height:auto}
+.bough.l{right:auto;left:0;width:clamp(96px,19vw,300px);transform:scaleX(-1)}
+h1{position:absolute;inset:calc(var(--h)*8) 0 auto;display:flex;flex-direction:row-reverse;justify-content:center;gap:calc(var(--h)*4.5)}
+h1 span{writing-mode:vertical-rl;font-size:calc(var(--h)*7.6);line-height:1;letter-spacing:.14em}
+.latin{position:absolute;inset:calc(var(--h)*37) 0 auto;font:calc(var(--h)*2.9)/1.2 var(--serif)}
+.when{position:absolute;inset:auto 16px calc(var(--h)*5);color:#fff;line-height:1.5}
+.when b{display:block;font:400 clamp(34px,calc(var(--h)*5.6),52px)/1.15 var(--serif)}
+.boat{animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+.petal{position:absolute;top:-20px;width:11px;height:14px;border-radius:80% 10% 80% 30%;background:#fff1ef;animation:fall 13s linear infinite}
+@keyframes fall{to{transform:translate(-90px,105vh) rotate(420deg)}}
+
+/* 內容 */
+section,footer{padding:clamp(64px,9vw,120px) max(6vw,20px)}
+.in{max-width:1040px;margin:auto}
+.letter{background:var(--deep);color:#fff;text-align:center}
+.letter p{margin-top:24px;font-size:18px;line-height:2.1}
+.letter .sign{font:24px/1.6 var(--serif);color:var(--pink);margin-top:32px}
+.date{background:var(--pink)}
+.date .in,.place .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.big{margin:20px 0 24px}
+.big b{display:block;font:400 clamp(84px,13vw,140px)/1.1 var(--serif)}
+.big small{font-size:.3em;margin-left:.2em}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px}
+dt{font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:8px 26px;border-radius:99px;background:var(--red);color:#fff;text-decoration:none;font-weight:500}
+.btn:hover{background:#a51724}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font:20px/1 var(--serif)}
+.cal>*{aspect-ratio:1;display:grid;place-items:center}
+.cal .w{font:500 15px/1 "Noto Sans TC",sans-serif}
+.cal .on{background:var(--red);color:#fff;border-radius:50%;font-size:26px}
+.place{background:var(--pale)}
+.place .in{align-items:start}
+.place address{font-style:normal;font-size:19px;margin-top:16px}
+.place a:not(.btn){color:inherit;text-underline-offset:4px;display:inline-block;padding-block:8px}
+.place dl{gap:22px 24px}
+.place dt{font:22px/1.4 var(--serif);white-space:nowrap}
+footer{background:var(--deep);color:#fff;text-align:center;font:clamp(24px,4vw,34px)/1.6 var(--serif)}
+footer small{display:block;font:15px/1.8 "Noto Sans TC",sans-serif;color:var(--pink);margin-top:8px}
+@media(max-width:720px){.date .in,.place .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boat{animation:none}.petal{display:none}}
+</style>
+</head>
+<body>
+<header>
+<svg class="scene" viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f3b3b2"/><stop offset="1" stop-color="#ffe9d6"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#f6cfc4"/><stop offset=".16" stop-color="#8fb0b4"/><stop offset=".4" stop-color="#2d6575"/><stop offset="1" stop-color="#113c49"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="m"><rect y="640" width="2000" height="230" fill="url(#fade)"/></mask>
+</defs>
+<rect width="2000" height="650" fill="url(#sky)"/>
+<circle cx="1012" cy="500" r="58" fill="#fffaf0"/>
+<g id="land">
+<path fill="#d9b3bf" d="M600 640 700 500 780 540 868 462 920 520 968 548 1030 566 1090 510 1150 456 1230 530 1330 480 1440 640Z"/>
+<path fill="#fff3ef" d="M868 462 902 500 884 496 872 512 858 492 836 490ZM1150 456 1182 486 1162 484 1150 502 1136 482 1116 488Z"/>
+<path fill="#a38ea9" d="M540 640 690 440 760 486 830 520 905 588 965 640ZM1480 640 1320 420 1262 470 1180 530 1120 590 1062 640Z"/>
+<path fill="#bda5b6" d="M690 440 760 486 830 520 905 588 965 640 800 640 748 560ZM1320 420 1262 470 1180 530 1120 590 1062 640 1230 640 1268 550Z"/>
+<!-- 左岸 -->
+<path fill="#2f6070" d="M0 640V190L90 130 190 210 270 170 400 290 480 270 590 380 680 420 760 500 820 560 850 606 900 640Z"/>
+<path fill="#4d8088" d="M90 130 190 210 236 330 200 470 262 640H120L150 420ZM270 170 400 290 440 420 420 520 500 640H350L372 470 310 330ZM480 270 590 380 680 420 760 500 820 560 850 606 900 640H640L610 520 540 420Z"/>
+<path fill="#fff3ef" d="M0 190 90 130 190 210 206 252 170 238 150 282 112 226 70 268 40 226 0 262ZM270 170 372 264 340 262 330 306 290 246 256 262 236 206ZM480 270 548 338 520 334 506 372 478 322 440 326 424 284Z"/>
+<!-- 右岸 -->
+<path fill="#28566a" d="M2000 640V150L1900 90 1790 200 1700 150 1580 280 1500 250 1400 360 1310 400 1230 476 1180 556 1140 610 1096 640Z"/>
+<path fill="#457886" d="M1900 90 1790 200 1750 330 1790 470 1720 640H1880L1850 400ZM1700 150 1580 280 1540 420 1570 520 1490 640H1640L1620 470 1690 320ZM1500 250 1400 360 1310 400 1230 476 1180 556 1140 610 1096 640H1370L1390 520 1460 410Z"/>
+<path fill="#fff3ef" d="M2000 150 1900 90 1790 200 1776 244 1822 226 1842 272 1884 210 1930 262 1960 214 2000 250ZM1700 150 1606 252 1640 246 1652 296 1692 232 1730 250 1744 176ZM1500 250 1438 318 1468 314 1480 352 1508 302 1544 312 1554 268Z"/>
+<path fill="none" stroke="#fff" stroke-width="5" d="M1262 446 1258 500 1266 540 1260 640"/>
+<!-- 岸邊草地、樹與紅木屋 -->
+<path fill="#6d9468" d="M560 640Q640 590 740 606T912 640ZM1440 640Q1350 596 1250 614T1086 640Z"/>
+<path fill="#1f4c4d" d="M700 616 714 566 728 616ZM722 620 738 576 754 620ZM676 616 688 580 700 616ZM1300 620 1316 562 1332 620ZM1326 618 1340 578 1354 618ZM1204 626 1215 590 1226 626Z"/>
+<g><path fill="#c4202f" d="M790 636V606L806 590 822 606V636Z"/><path fill="#94141f" d="M822 606H858V636H822Z"/><path fill="#37424d" d="M802 586H842L862 608H822L806 590 788 609 784 606Z"/><path fill="#fff3ef" d="M801 612H811V624H801ZM834 614H846V624H834Z"/></g>
+<g><path fill="#fff3ef" d="M1166 638V614L1178 602 1190 614V638Z"/><path fill="#d8c3c4" d="M1190 614H1216V638H1190Z"/><path fill="#37424d" d="M1176 598H1206L1220 615H1190L1178 602 1164 617 1161 614Z"/><path fill="#c4202f" d="M1174 622H1182V638H1174Z"/></g>
+</g>
+<rect y="640" width="2000" height="360" fill="url(#sea)"/>
+<g mask="url(#m)"><use href="#land" transform="matrix(1 0 0 -1 0 1280)"/><ellipse cx="1012" cy="690" rx="46" ry="60" fill="#fffaf0"/></g>
+<path stroke="#fff3ef" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round" d="M850 668h60M1090 676h74M940 690h36M1040 662h40M640 700h90M1290 706h110M420 730h130M1540 740h150M880 772h46M1080 764h58M200 690h80M1740 684h90"/>
+<!-- 小船 -->
+<g class="boat">
+<path fill="#0c3340" opacity=".45" d="M912 746Q1000 784 1090 746Q1060 772 1000 774T912 746Z"/>
+<path fill="#143440" d="M960 734Q956 694 974 686 992 694 990 734Z"/><circle cx="975" cy="676" r="11" fill="#f2c3a6"/><path fill="#2a2024" d="M963 677Q962 662 976 662 989 663 986 675 978 668 963 677Z"/>
+<path fill="#fff" d="M1006 736Q1006 698 1022 690 1042 698 1048 736Z"/><path fill="#ffe4e1" d="M1024 662Q1046 668 1056 736H1040Q1036 700 1022 690Z"/><circle cx="1020" cy="679" r="11" fill="#f7cfb4"/><path fill="#2a2024" d="M1012 670Q1020 660 1031 669 1036 682 1029 690 1028 676 1012 670Z"/>
+<circle cx="1004" cy="712" r="7" fill="#f3a5a5"/><circle cx="997" cy="708" r="5" fill="#fff"/><circle cx="1003" cy="704" r="5" fill="#c4202f"/>
+<path fill="#c4202f" d="M902 716Q930 730 1000 730T1098 712Q1084 756 1050 760H948Q916 754 902 716Z"/>
+<path fill="#94141f" d="M912 738Q1000 750 1090 736 1076 758 1050 760H948Q924 756 912 738Z"/>
+<path fill="none" stroke="#fff3ef" stroke-width="4" d="M902 716Q930 730 1000 730T1098 712"/>
+</g>
+</svg>
+<svg class="bough" viewBox="0 0 400 330" aria-hidden="true"><defs><g id="f"><g fill="#fff"><ellipse cy="-13" rx="10" ry="13"/><ellipse cy="-13" rx="10" ry="13" transform="rotate(72)"/><ellipse cy="-13" rx="10" ry="13" transform="rotate(144)"/><ellipse cy="-13" rx="10" ry="13" transform="rotate(216)"/><ellipse cy="-13" rx="10" ry="13" transform="rotate(288)"/></g><circle r="8" fill="#f3a0a4"/><circle r="3" fill="#c4202f"/></g></defs>
+<g id="boughall"><g fill="none" stroke="#5b3c3e" stroke-linecap="round"><path stroke-width="11" d="M410 36Q320 40 250 84"/><path stroke-width="7" d="M250 84Q190 116 110 112M330 48Q318 130 262 186"/><path stroke-width="4" d="M110 112Q70 112 36 134M190 112Q170 160 138 180M300 128Q330 190 318 250M262 186Q244 210 238 238M260 76Q220 40 172 34"/></g>
+<g fill="#6d9468"><path d="M60 118Q50 90 26 92 34 120 60 118ZM214 104Q226 72 206 56 190 84 214 104ZM312 170Q344 158 352 178 330 194 312 170ZM252 200Q222 190 212 208 234 224 252 200ZM150 168Q120 160 110 178 134 192 150 168Z"/></g>
+<g><use href="#f" transform="translate(36 138) scale(.9)"/><use href="#f" transform="translate(98 104) scale(1.25) rotate(20)"/><use href="#f" transform="translate(138 186) scale(1.1) rotate(40)"/><use href="#f" transform="translate(172 32) rotate(10)"/><use href="#f" transform="translate(186 122) scale(1.3) rotate(50)"/><use href="#f" transform="translate(246 74) scale(1.5)"/><use href="#f" transform="translate(286 122) scale(1.35) rotate(30)"/><use href="#f" transform="translate(238 246) scale(1.15) rotate(12)"/><use href="#f" transform="translate(272 184) scale(1.2) rotate(60)"/><use href="#f" transform="translate(318 256) scale(1.05) rotate(33)"/><use href="#f" transform="translate(328 44) scale(1.55) rotate(44)"/><use href="#f" transform="translate(378 74) scale(1.3) rotate(8)"/><use href="#f" transform="translate(350 128) scale(1) rotate(22)"/></g></g></svg>
+<svg class="bough l" viewBox="0 0 400 330" aria-hidden="true"><use href="#boughall"/></svg>
+<i class="petal" style="left:88%;animation-delay:-2s"></i><i class="petal" style="left:62%;animation-delay:-7s;animation-duration:16s"></i><i class="petal" style="left:30%;animation-delay:-11s;animation-duration:15s"></i><i class="petal" style="left:97%;animation-delay:-9s;animation-duration:18s"></i>
+<h1><span>張諾葳</span><span>任怡靜</span></h1>
+<p class="latin">Norway &amp; Ching</p>
+<p class="when"><b>2027.5.2</b>星期日，新莊典華</p>
+</header>
+
+<main>
+<section class="letter"><div class="in">
+<h2>我們要結婚了</h2>
+<p>親愛的家人與朋友：<br>我們決定在春天的尾聲結婚。<br>想請你來和我們一起吃頓飯、舉杯，<br>見證我們成為一家人。</p>
+<p class="sign">諾葳、怡靜　敬邀</p>
+</div></section>
+
+<section class="date"><div class="in">
+<div>
+<h2>五月二日，星期日</h2>
+<p class="big" id="left"></p>
+<dl><dt>農曆</dt><dd>三月廿六</dd><dt>時間</dt><dd>確定後會更新在這裡</dd></dl>
+<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E8%AB%BE%E8%91%B3%E8%88%87%E6%80%A1%E9%9D%9C%E7%9A%84%E5%A9%9A%E7%A6%AE&amp;dates=20270502/20270503&amp;location=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF%EF%BC%8C%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF469%E8%99%9F">加入 Google 日曆</a>
+</div>
+<div class="cal" id="cal" role="img" aria-label="2027 年 5 月月曆，5 月 2 日星期日標示為婚期"></div>
+</div></section>
+
+<section class="place"><div class="in">
+<div>
+<h2>新莊典華</h2>
+<address>新北市新莊區中央路 469 號<br><a href="tel:+886285228555">02-8522-8555</a></address>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF469%E8%99%9F">開啟地圖導航</a>
+</div>
+<dl>
+<dt>捷運</dt><dd>機場捷運 A4 新莊副都心站，2 號出口步行約 3 分鐘。</dd>
+<dt>開車</dt><dd>典華 B2 停車場車位有限，也可以停宏匯廣場的付費停車場，由中央路或新北大道進出。</dd>
+<dt>公車</dt><dd>617、622、982 至「捷運新莊副都心站（中央路）」。</dd>
+</dl>
+</div></section>
+</main>
+
+<footer>期待在這一天見到你<small>張諾葳 Norway、任怡靜 Ching</small></footer>
+
+<script>
+{
+  // 2027 年 5 月 1 日是星期六，所以月曆前面空 6 格
+  const days = ['日','一','二','三','四','五','六'].map(d => `<span class="w">${d}</span>`);
+  const blanks = Array(6).fill('<span></span>');
+  const dates = Array.from({length: 31}, (_, i) => `<span${i === 1 ? ' class="on"' : ''}>${i + 1}</span>`);
+  document.getElementById('cal').innerHTML = [...days, ...blanks, ...dates].join('');
+
+  // 以台灣時間計算倒數天數
+  const today = Math.floor((Date.now() + 8 * 36e5) / 864e5);
+  const left = Date.UTC(2027, 4, 2) / 864e5 - today;
+  document.getElementById('left').innerHTML = left > 0 ? `距離婚禮還有<b>${left}<small>天</small></b>` : left === 0 ? '<b>今天</b>' : '';
+}
+</script>
+</body>
+</html>
