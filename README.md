@@ -1,6 +1,15 @@
 # 諾葳與怡靜的電子喜帖
 
-單頁靜態網站，全部內容都在 `index.html`，`og.jpg` 是分享到 LINE 等通訊軟體時的預覽圖。
-直接用瀏覽器打開 `index.html` 就能看。
+正式網址：https://norway-ching.github.io （推上目前的分支就會更新）
+
+- `index.html`：內容文字
+- `assets/css/app.css`：樣式
+- `assets/js/app.js`：最上面的 `CONFIG` 是婚禮設定（倒數、月曆、出席回覆網址）
+- `wedding.ics`：Apple 行事曆檔
+- `og.jpg`：分享到 LINE 時的預覽圖
+
+看版面用的網址參數：`?skip=1` 跳過開場信封，`?preview=rsvp` 預覽出席回覆表單（不會送出）。
+
+婚宴時間確定後要改四個地方：`index.html` 的入席與開席、Google 日曆連結、`wedding.ics`、`app.js` 的 `weddingAt`。
 
 這個 repo 是公開的，請不要放賓客名單、私人電話或住家地址。
