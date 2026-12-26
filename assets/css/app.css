@@ -180,3 +180,20 @@ h1{font-size:clamp(30px,min(9vw,var(--H)*.06),54px);line-height:1.2;white-space:
 @keyframes tear{0%{transform:none;animation-timing-function:ease-in}35%{transform:rotate(-9deg);animation-timing-function:ease-in}100%{transform:translate(-3em,34em) rotate(-48deg)}}
 @keyframes lift{to{transform:translateY(-4em) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.boat,.wait svg,.stub,.stubless,.js .page.grow{animation:none!important}.petal{display:none}#env{transition-delay:0s}}
+
+/* 選字型工具列（?fonts=1 才會出現，見 fonts.js） */
+#fontbar{position:fixed;inset:auto 0 0;z-index:30;padding:10px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:#fff;color:var(--ink);box-shadow:0 -4px 18px #0c334055;text-align:center}
+#fontbar div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:560px;margin:auto}
+#fontbar button{min-height:48px;padding:2px;border:2px solid #14344030;border-radius:10px;background:#fff;color:var(--ink);font-size:15px;line-height:1.2;font-family:inherit;white-space:nowrap;cursor:pointer}
+#fontbar button b{display:block;font-size:17px}
+#fontbar button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+#fontbar button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#fontbar p{margin-top:6px;font-size:14px;line-height:1.4}
+.fonts #env{padding-bottom:104px}
+.fonts .ticket{font-size:min(4.35vw,(100svh - 134px)/36,19px)}
+@media(min-aspect-ratio:1/1){.fonts .ticket{font-size:min(2.13vw,(100svh - 130px)/19,24px)}}
+.fonts .next{padding-bottom:124px}
+.casual .script,.casual .letter p.script{font-size:clamp(26px,7.6vw,40px);line-height:1.4}
+.casual .latin{font-size:20px;line-height:1.4}
+.casual .facts b{font-size:1em}
+.casual .facts .times b{font-size:1.15em}
