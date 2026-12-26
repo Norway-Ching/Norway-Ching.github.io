@@ -1,7 +1,7 @@
 /* 英文和數字一律用 Mansalva（新人選的 C4）。
-   新版樣式：淡雅的水彩遊樂園、白紙、大張照片。水彩圖都在 img/，是自己畫的。
+   新版樣式：白底、糖果色的清新遊樂園、大張照片。插圖都在 img/，是自己畫的。
    --k 是英文大字的縮放 */
-:root{color-scheme:light;--ink:#36453f;--soft:#5d6b64;--hair:#ccd8cc;--red:#ad4b45;--white:#fffefa;--paper:#fbf9f1 url(img/paper.jpg);--sky:linear-gradient(#d3e7ec,#eef3ea 70%,#d9e9c6 86%);--k:.47;
+:root{color-scheme:light;--ink:#3f4559;--soft:#666c80;--hair:#e4dfea;--red:#c73f68;--white:#fff;--paper:#fffdfc;--k:.47;
 --serif:"Mansalva","Noto Serif TC","Songti TC",PMingLiU,serif;--hand:"Mansalva","Iansui","Noto Serif TC",cursive;--script:"Mansalva",cursive;--body:"Mansalva","Noto Serif TC","Songti TC",PMingLiU,serif}
 *{box-sizing:border-box;min-width:0;font-synthesis:none}
 [hidden]{display:none!important}
@@ -17,7 +17,7 @@ button{font-family:inherit;color:inherit;border-radius:0;-webkit-tap-highlight-c
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* 摩天輪主畫面：--d 是輪子直徑，--g 是車廂高度，岸邊在畫面 84% 的位置 */
-#home{position:relative;background:var(--sky);height:100vh;height:100svh;min-height:480px;overflow:hidden;--H:max(100svh,480px);--g:86px;--w:78px;--d:min(100vw - 88px,var(--H)*.82 - var(--g) - 150px)}
+#home{position:relative;background:linear-gradient(#fff 84%,#c5ec9c 84%);height:100vh;height:100svh;min-height:480px;overflow:hidden;--H:max(100svh,480px);--g:86px;--w:78px;--d:min(100vw - 88px,var(--H)*.82 - var(--g) - 150px)}
 .scene{--W:max(1400px,100vw,var(--H)*1.2);position:absolute;left:50%;top:calc(var(--H)*.84 - var(--W)*.4571);width:var(--W);max-width:none;margin-left:calc(var(--W)/-2)}
 .names{position:absolute;inset:0 12px auto;height:calc(var(--H)*.82 - var(--g) - var(--d) - 4px);display:grid;align-content:center;justify-items:center;text-align:center;line-height:1.6}
 .names .script{font-size:calc(var(--k)*clamp(56px,min(17vw,var(--H)*.1),92px))}
@@ -34,19 +34,20 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 #wheel>*{position:absolute}
 .sun{width:calc(var(--d)*.8);aspect-ratio:1;transform:translate(-50%,-50%)}
 .legs{left:calc(var(--d)*-.38);width:calc(var(--d)*.76);height:calc(var(--d)/2 + var(--g) + var(--H)*.02);overflow:visible}
-.legs path{fill:none;stroke:#8fb9c0;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.legs path{fill:none;stroke:#f28bab;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .bal{width:calc(var(--d)*.15);left:calc(var(--d)*-.6);top:calc(var(--d)*-.6);animation:float 5s ease-in-out infinite alternate}
 .bal+.bal{width:calc(var(--d)*.12);left:calc(var(--d)*.47);top:calc(var(--d)*-.52);animation-delay:-2s}
 @keyframes float{to{transform:translateY(-8px)}}
 .rim{max-width:none;width:calc(var(--d)*1.1);height:calc(var(--d)*1.1);left:calc(var(--d)*-.55);top:calc(var(--d)*-.55);will-change:transform}
-.hub{width:calc(var(--d)*.45);height:calc(var(--d)*.45);left:calc(var(--d)*-.225);top:calc(var(--d)*-.225);max-width:none;border-radius:50%;object-fit:cover;object-position:54% 50%;outline:3px solid #f0aa9c;outline-offset:4px;box-shadow:0 0 0 5px #fffefa}
+.hub{width:calc(var(--d)*.45);height:calc(var(--d)*.45);left:calc(var(--d)*-.225);top:calc(var(--d)*-.225);max-width:none;border-radius:50%;object-fit:cover;object-position:54% 50%;outline:3px solid #f28bab;outline-offset:4px;box-shadow:0 0 0 5px #fff}
+.mini{width:calc(var(--w)*.38);left:calc(var(--w)*-.19);top:-2px;will-change:transform}
 .gon{left:calc(var(--w)/-2);top:-6px;width:var(--w);height:var(--g);padding:0;border:0;background:none;cursor:pointer;will-change:transform}
 .gon img{position:absolute;inset:0;width:100%;height:100%}
 .gon span{position:absolute;inset:42% 0 auto;height:39%;display:grid;place-content:center;font:600 14.5px/1.14 var(--body);text-align:center}
 .gon.one span{font-size:18px}
 @media(min-width:700px) and (min-height:760px){#home{--g:112px;--w:102px;--d:min(100vw - 140px,var(--H)*.82 - var(--g) - 190px)}.gon span{font-size:19px}.gon.one span{font-size:23px}}
 /* 橫拿手機：名字放左邊，摩天輪放右邊 */
-@media(max-height:560px) and (min-aspect-ratio:8/5){#home{min-height:340px;--H:max(100svh,340px);--g:74px;--w:67px;--d:calc(var(--H)*.82 - var(--g) - 14px)}.gon span{font-size:13px}.names{inset:calc(var(--H)*.2) auto auto max(28px,env(safe-area-inset-left,0px));height:auto;padding:10px 0;border-radius:50%;background:radial-gradient(closest-side,#fbf9f1d9 60%,#fbf9f100)}.names .script{font-size:calc(var(--k)*76px)}h1{font-size:24px}#wheel{left:70%}.scene{left:28%}}
+@media(max-height:560px) and (min-aspect-ratio:8/5){#home{min-height:340px;--H:max(100svh,340px);--g:74px;--w:67px;--d:calc(var(--H)*.82 - var(--g) - 14px)}.gon span{font-size:13px}.names{inset:calc(var(--H)*.2) auto auto max(28px,env(safe-area-inset-left,0px));height:auto;padding:10px 0;border-radius:50%;background:radial-gradient(closest-side,#ffffffd9 60%,#fff0)}.names .script{font-size:calc(var(--k)*76px)}h1{font-size:24px}#wheel{left:70%}.scene{left:28%}}
 
 /* 車廂頁 */
 .js .page{display:none}
@@ -139,15 +140,15 @@ legend{margin-bottom:8px}
 #msg:empty{display:none}
 
 /* 開場票券。所有尺寸用 em，跟著 .ticket 的字級一起縮放 */
-#env{position:fixed;inset:0;z-index:20;display:none;place-items:center;width:100%;padding:0;border:0;background:url(img/scene.webp) 50% 100%/max(1400px,100vw) auto no-repeat,var(--sky);cursor:pointer;touch-action:none;transition:opacity .7s 1s}
+#env{position:fixed;inset:0;z-index:20;display:none;place-items:center;width:100%;padding:0;border:0;background:url(img/scene.svg) 50% 100%/max(1400px,100vw) auto no-repeat,linear-gradient(#e6f4fd,#fff 80%);cursor:pointer;touch-action:none;transition:opacity .7s 1s}
 .closed #env,.opening #env{display:grid}
 .closed,.closed body,.opening,.opening body{overflow:hidden}
 #env i{font-style:normal}
 #env b{font-weight:400}
-.ticket{display:flex;flex-direction:column;width:20em;height:35.4em;font-size:min(4.6vw,2.68svh,20px);line-height:1.5;text-align:center;filter:drop-shadow(0 .05em .1em #36453f40) drop-shadow(0 .8em 1.1em #36453f38)}
+.ticket{display:flex;flex-direction:column;width:20em;height:35.4em;font-size:min(4.6vw,2.68svh,20px);line-height:1.5;text-align:center;filter:drop-shadow(0 .05em .1em #3f455933) drop-shadow(0 .8em 1.1em #3f45592e)}
 .stubless,.stub{--n:.55em;display:block;position:relative;background:var(--white);-webkit-mask-composite:source-in;mask-composite:intersect}
 .stubless{flex:1;display:flex;flex-direction:column;-webkit-mask-image:radial-gradient(circle at 0 100%,#0000 var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .5px));mask-image:radial-gradient(circle at 0 100%,#0000 var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .5px))}
-.stub{height:7em;display:grid;align-content:center;justify-items:center;-webkit-mask-image:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px));mask-image:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px));transform-origin:100% 0}
+.stub{height:7em;background:#fff1f5;display:grid;align-content:center;justify-items:center;-webkit-mask-image:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px));mask-image:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px));transform-origin:100% 0}
 .stub::before{content:"";position:absolute;inset:0 1em auto;border-top:1px dashed var(--soft)}
 .stub i{font-size:.85em;color:var(--soft)}
 .stub b{font:400 1.5em/1.5 var(--hand);color:var(--red)}

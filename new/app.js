@@ -45,7 +45,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = words.length === 1 ? 'gon one' : 'gon';
-    b.innerHTML = `<img src="img/cabin${n % 6 + 1}.webp" width="360" height="400" alt=""><span></span>`;
+    b.innerHTML = `<img src="img/cabin${n % 6 + 1}.svg" width="90" height="100" alt=""><span></span>`;
     words.forEach((w, i) => b.lastChild.append(...(i ? [document.createElement('br'), w] : [w])));
     b.setAttribute('aria-label', page.querySelector('h2').textContent);
     b.addEventListener('click', () => ride(page));
@@ -53,13 +53,25 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return b;
   });
 
+  // 兩個車廂之間掛兩個小車廂，只是裝飾
+  const minis = Array.from({ length: pages.length * 2 }, (_, i) => {
+    const m = new Image(32, 36);
+    m.src = `img/mini${(i * 5 + 2) % 6 + 1}.svg`;
+    m.alt = '';
+    m.className = 'mini';
+    rim.after(m);
+    return m;
+  });
+
   let angle = 0, radius = 0, current = null, turning = false, resting = false, pushed = false;
   const place = () => {
     rim.style.transform = `rotate(${angle}deg)`;
-    cabins.forEach((b, i) => {
-      const t = (angle + i * gap) * rad;
-      b.style.transform = `translate(${(Math.sin(t) * radius).toFixed(2)}px,${(-Math.cos(t) * radius).toFixed(2)}px)`;
-    });
+    const hang = (el, deg) => {
+      const t = (angle + deg) * rad;
+      el.style.transform = `translate(${(Math.sin(t) * radius).toFixed(2)}px,${(-Math.cos(t) * radius).toFixed(2)}px)`;
+    };
+    cabins.forEach((b, i) => hang(b, i * gap));
+    minis.forEach((m, i) => hang(m, ((i >> 1) + (i % 2 ? .64 : .36)) * gap));
   };
   const measure = () => { radius = sun.offsetWidth / 1.6; place(); };
   new ResizeObserver(measure).observe(sun);
