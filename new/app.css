@@ -190,6 +190,7 @@ legend{margin-bottom:8px}
 #fontbar button b{display:block;font-size:17px}
 #fontbar button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
 #fontbar p{margin-top:6px;font-size:min(14px,4vw);white-space:nowrap;line-height:1.4}
+#fontbar a{color:inherit}
 .fonts #env{padding-bottom:164px}
 .fonts .ticket{font-size:min(4.6vw,(100svh - 184px)/35.4,20px)}
 .fonts .next{padding-bottom:204px}
