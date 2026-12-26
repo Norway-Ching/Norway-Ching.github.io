@@ -1,10 +1,10 @@
 'use strict';
 
-/* 選中文字型用的工具列，只有網址加 ?fonts=1 才會載入（賓客平常看不到）。首頁和 new/ 共用。
+/* 選中文字型用的工具列，只有網址加 ?fonts=1 才會載入（賓客平常看不到）。
    英文和數字新人已經選定 Mansalva，這裡只換中文。選好的號碼會寫進網址，例如 ?fonts=3。
    字型檔在 assets/fonts/，只含喜帖用到的字；喜帖加了新的字，要重做字型檔（見 assets/fonts/README.md）。
    七款並排的對照頁是 fonts/index.html，號碼要一致。
-   定案後：把字型寫進兩個 app.css 的 --serif、--hand、--script，再刪掉這個檔案、fonts/ 和 index.html 裡載入它的那行 */
+   定案後：把字型寫進 app.css 的 --serif、--hand、--script，再刪掉這個檔案、fonts/ 和 index.html 裡載入它的那行 */
 {
   const FONTS = {
     1: ['', '粉圓', '原本 C4 的中文'],

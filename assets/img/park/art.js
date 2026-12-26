@@ -1,5 +1,5 @@
-// 畫新版喜帖的遊樂園插圖。用法：在 new/ 裡執行 node art.js img，會重新輸出 img/ 的 SVG（盧比的照片不受影響）
-const fs=require("fs"),out=process.argv[2]||"img";
+// 畫喜帖的遊樂園插圖。用法：node assets/img/park/art.js，會重新輸出這個資料夾的 SVG
+const fs=require("fs"),out=process.argv[2]||__dirname;
 let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647,r=(a,b)=>a+(b-a)*R(),f=n=>+n.toFixed(1);
 let grads={};
 // [亮, 主色, 暗]
@@ -41,9 +41,6 @@ save('scene',[-700,-640,1400,840],
  [[-440,.62,'lime'],[-250,.62],[-72,.44],[66,.42,'lime'],[204,.62,'lime'],[440,.6,'lime'],[664,.7,'lime']].map(([x,s,c])=>round(x,s,c)).join('')+bush(-114,.5)+bush(116,.5)+bush(-620,.9)+bush(610,.8)+
  p('M-760 210V0H760V210Z','grass','y')+b(-760,-3,1520,9,4,'#8fd07a')+p('M-760 210V70C-560 40-380 96-180 70S200 44 380 74 620 92 760 60V210Z','#c5ec9c')+flowers(-690,690,85));
 save('balloon1',[-40,-48,80,116],hot('pink','yellow'));save('balloon2',[-40,-48,80,116],hot('blue','white'));
-['pink','blue','yellow','mint','lilac','orange'].forEach((c,i)=>{
- save('cabin'+(i+1),[-45,-6,90,100],l('M0-5V10','#c3cfe0',3.4)+p('M-40 66H40C40 84 28 93 0 93S-40 84-40 66Z',c)+b(-40,30,80,50,2,'#ffffff')+b(-40,30,4,50,1,c)+b(36,30,4,50,1,c)+p('M-43 31C-41 15-24 6 0 6S41 15 43 31Q43 33 40 33H-40Q-43 33-43 31Z',c)+p('M-30 24C-27 17-19 12-10 10L-13 15C-20 17-25 20-30 24Z','#ffffff80')+l('M-40 79H40','#ffffff',2.4)+star(0,86,4.5,'#fff')+star(0,20,6,'#fff')+l('M-41 32.5H41',K[c][2],1.4));
- save('mini'+(i+1),[-16,-3,32,36],mini(c))});
 const pol=(a,k)=>`${f(Math.sin(a/57.29578)*k)} ${f(-Math.cos(a/57.29578)*k)}`;
 let sp='',z1='',z2='';for(let i=0;i<30;i++)sp+=`M${pol(i*12,44)}L${pol(i*12,98)}`;for(let i=0;i<=60;i++){z1+=(i?'L':'M')+pol(i*6,i%2?96:78);if(i<=30)z2+=(i?'L':'M')+pol(i*12,i%2?76:60)}
 save('rim',[-110,-110,220,220],l(sp,'#fbdbe5',.9)+l(z2,'#d3ecfc',1.4)+l(z1,'#ffe18f',1.8)+`<g fill="none"><circle r="77" stroke="#f9b3c7" stroke-width="2"/><circle r="98.5" stroke="#f28bab" stroke-width="4.4"/><circle r="98.5" stroke="#ffd3df" stroke-width="1.2"/></g>`);
