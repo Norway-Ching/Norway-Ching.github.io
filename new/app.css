@@ -24,8 +24,13 @@ button{font-family:inherit;color:inherit;border-radius:0;-webkit-tap-highlight-c
 .names .script{font-size:calc(var(--k)*clamp(56px,min(17vw,var(--H)*.1),92px))}
 .names p:last-child{font-size:16px}
 h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:nowrap}
-.hint{position:absolute;inset:calc(var(--H)*.915) 0 auto;text-align:center;font-size:16px;line-height:1.5}
-.hint{width:max-content;margin:auto;padding:0 12px;background:#f4efe5}
+/* 盧比坐在岸邊，旁邊是牠說的話 */
+.guide{position:absolute;z-index:1;inset:auto 0 calc(var(--H)*.018);display:flex;align-items:center;justify-content:center;gap:16px;pointer-events:none}
+.guide img{width:auto;height:min(calc(var(--H)*.175),150px)}
+.hint{position:relative;padding:5px 16px;border:1px solid var(--ink);background:#fffdf8;font-size:16px;line-height:1.6}
+.hint::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid var(--ink);border-width:0 0 1px 1px;background:#fffdf8;transform:rotate(45deg)}
+.guide img,.wait img,.dog{transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.012,1.022)}}
 #wheel{position:absolute;left:50%;top:calc(var(--H)*.82 - var(--g) - var(--d)/2);width:0;height:0}
 #wheel>*{position:absolute}
 .sun{width:calc(var(--d)*.8);aspect-ratio:1;transform:translate(-50%,-50%)}
@@ -66,7 +71,9 @@ section{padding:72px 28px}
 .rite{text-align:center}
 .hour{margin:4px 0 20px;font:400 clamp(64px,20vw,104px)/1.2 var(--serif);color:var(--red)}
 .wait{min-height:calc(100vh - 160px);min-height:calc(100svh - 160px);display:grid;align-content:center;justify-items:center;gap:10px;padding:32px 28px;text-align:center}
-.wait svg{width:min(48vw,210px);overflow:visible;margin-bottom:28px;transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate}
+.wait .pair{display:flex;align-items:flex-end;justify-content:center;gap:20px;margin-bottom:28px}
+.wait img{width:auto;height:min(52vw,230px)}
+.wait svg{width:min(34vw,150px);align-self:flex-start;overflow:visible;transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate}
 .wait text{font:600 17px var(--body);fill:var(--ink)}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .next{padding:0 28px calc(56px + env(safe-area-inset-bottom,0px));text-align:center}
@@ -106,6 +113,7 @@ address{margin-top:12px;font-style:normal}
 .place iframe{width:100%;height:100%;min-height:340px;border:1px solid var(--hair);filter:grayscale(.7) sepia(.15)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 22px;margin-top:36px}
 dt{font-weight:600;white-space:nowrap}
+.dog{width:170px;margin:44px auto 0}
 .last img{max-height:90vh;object-fit:cover;object-position:50% 75%}
 @media(max-width:480px){.btns .btn{flex:1;padding-inline:10px;white-space:nowrap}}
 @media(max-width:720px){.date .in,.place .in{grid-template-columns:minmax(0,1fr)}}
@@ -179,7 +187,7 @@ legend{margin-bottom:8px}
 .opening .stubless{animation:lift 1.4s .35s ease-in both}
 @keyframes tear{0%{transform:none;animation-timing-function:ease-in}35%{transform:rotate(-9deg);animation-timing-function:ease-in}100%{transform:translate(-3em,34em) rotate(-48deg)}}
 @keyframes lift{to{transform:translateY(-4em) rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){.wait svg,.stub,.stubless,.js .page.grow{animation:none!important}#env{transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){.wait svg,.guide img,.wait img,.dog,.stub,.stubless,.js .page.grow{animation:none!important}#env{transition-delay:0s}}
 
 /* 選字型工具列（?fonts=1 才會出現，見 ../assets/js/fonts.js） */
 #fontbar{position:fixed;inset:auto 0 0;z-index:30;padding:10px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--white);border-top:1px solid var(--hair);text-align:center}
