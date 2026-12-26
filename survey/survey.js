@@ -52,16 +52,18 @@ const draw = () => {
     const top = key === 'seats' || count.seats === null ? +max : Math.min(+max, count.seats);
     if (count[key] !== null) count[key] = Math.min(count[key], top);
     const n = count[key], [minus, plus] = all('button', el);
-    el.querySelector('output').textContent = n === null ? '按＋選擇' : `${n} ${unit}`;
+    el.querySelector('output').textContent = n === null ? '請選擇' : `${n} ${unit}`;
     minus.disabled = n === null || n <= +min;
     plus.disabled = n !== null && n >= top;
   });
 
   const list = shown();
-  list.forEach((q, i) => { q.querySelector('legend').dataset.n = String(i + 1).padStart(2, '0'); });
+  list.forEach((q, i) => { q.querySelector('legend').dataset.n = i + 1; });
   // 素食和兒童椅預設 0，等座位填了才算完成；留言是選填，不計入
+  const ok = q => (['veg', 'kidChairs'].includes(q.dataset.q) ? count.seats !== null : filled(q));
+  list.forEach(q => q.classList.toggle('done', ok(q)));
   const need = list.filter(q => q.dataset.q !== 'wish');
-  const done = need.filter(q => (['veg', 'kidChairs'].includes(q.dataset.q) ? count.seats !== null : filled(q))).length;
+  const done = need.filter(ok).length;
   document.querySelector('.track').style.setProperty('--p', done / need.length);
   $('left').textContent = done === need.length ? '可以發車了' : `還有 ${need.length - done} 題`;
 };
@@ -114,7 +116,7 @@ const finish = d => {
   }));
   $('note').hidden = !!ENDPOINT;
   $('before').hidden = true;
-  document.querySelector('header').hidden = true;
+  document.body.classList.add('finished');
   $('after').hidden = false;
   scrollTo(0, 0);
   $('thanks').focus({ preventScroll: true });
