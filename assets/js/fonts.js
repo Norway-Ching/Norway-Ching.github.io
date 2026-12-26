@@ -1,65 +1,48 @@
 'use strict';
 
-/* 選字型用的工具列，只有網址加 ?fonts=1 才會載入（賓客平常看不到）。
-   選好的代號會寫進網址，例如 ?fonts=C2，把網址傳出去，對方看到的就是那一組。
-   定案後：把字型寫進 app.css 的 --serif、--hand、--script，再刪掉這個檔案和 index.html 裡載入它的那行 */
+/* 選中文字型用的工具列，只有網址加 ?fonts=1 才會載入（賓客平常看不到）。首頁和 new/ 共用。
+   英文和數字新人已經選定 Mansalva，這裡只換中文。選好的號碼會寫進網址，例如 ?fonts=3。
+   字型檔在 assets/fonts/，只含喜帖用到的字；喜帖加了新的字，要重做字型檔（見 assets/fonts/README.md）。
+   定案後：把字型寫進兩個 app.css 的 --serif、--hand、--script，再刪掉這個檔案和 index.html 裡載入它的那行 */
 {
-  // 新人在「喜帖構想」列的三款英文字型。原字型是 Windows／Office 內建，手機上沒有，
-  // 所以網頁用風格相近的免費字型，中文配相似風格。每種風格的第一個代號（A、B、C）已經傳給新人，不要改
-  const STYLES = { A: 'Kristen ITC', B: 'Lucida Handwriting', C: 'MV Boli' };
-  const HUNINN = ['Huninn', '粉圓'], WENKAI = ['LXGW WenKai TC', '霞鶩文楷'], IANSUI = ['Iansui', '芫荽'],
-    MARKER = ['LXGW Marker Gothic', '霞鶩漫黑'], GOROUND = ['Chiron GoRound TC', '昭源環方'];
-  const SETS = {
-    A: ['Short Stack', HUNINN], A2: ['Schoolbell', MARKER], A3: ['Playpen Sans', GOROUND], A4: ['Mali', IANSUI],
-    B: ['Courgette', WENKAI], B2: ['Merienda', IANSUI], B3: ['Lemonada', HUNINN], B4: ['Charm', WENKAI],
-    C: ['Kalam', IANSUI], C2: ['Sriracha', MARKER], C3: ['Handlee', WENKAI], C4: ['Mansalva', HUNINN]
+  const FONTS = {
+    1: ['', '粉圓', '原本 C4 的中文'],
+    2: ['xiaolai', '小賴', '圓胖可愛'],
+    3: ['yozai', '悠哉', '工整好讀'],
+    4: ['tsuipita', 'Tsuipita', '清秀細筆'],
+    5: ['round', '清松 1', '圓潤'],
+    6: ['flow', '清松 7', '飄逸'],
+    7: ['casual', '清松 8', '隨性']
   };
   const root = document.documentElement;
-  const loaded = new Set();
-  const load = names => {
-    const fresh = names.filter(n => !loaded.has(n));
-    if (!fresh.length) return;
-    fresh.forEach(n => loaded.add(n));
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?' + fresh.map(f => 'family=' + f.replaceAll(' ', '+')).join('&') + '&display=swap';
-    document.head.append(link);
-  };
-  load(Object.values(SETS).map(([en]) => en)); // 英文檔案小，先全部載入；中文等選到才載入
+  const base = new URL('../fonts/', document.currentScript.src);
+  const family = key => (FONTS[key][0] ? `"NC-${FONTS[key][0]}",` : '') + '"Huninn","Noto Sans TC",sans-serif';
+
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Huninn&display=swap';
+  const faces = document.createElement('style');
+  faces.textContent = Object.values(FONTS).filter(([file]) => file).map(([file]) =>
+    `@font-face{font-family:"NC-${file}";src:url("${new URL(file + '.woff2', base)}") format("woff2");font-display:swap}`).join('');
+  document.head.append(link, faces);
   root.classList.add('fonts');
 
-  const button = (attr, key, label) =>
-    `<button type="button" data-${attr}="${key}" style="font-family:'${SETS[key][0]}',sans-serif"><b>${key}</b>${label}</button>`;
   const bar = document.createElement('div');
   bar.id = 'fontbar';
-  bar.innerHTML = '<div class="styles" role="group" aria-label="選風格">' +
-    Object.entries(STYLES).map(([key, name]) => button('style', key, name)).join('') +
-    '</div><div class="picks" role="group" aria-label="選字型"></div><p role="status"></p>';
+  bar.innerHTML = '<div role="group" aria-label="選中文字型">' + Object.keys(FONTS).map(key =>
+    `<button type="button" data-key="${key}" style='font-family:"Mansalva",${family(key)}'><b>${key}</b>諾葳怡靜</button>`).join('') +
+    '</div><p role="status"></p>';
   document.body.append(bar);
-  const picks = bar.querySelector('.picks');
 
-  let current = '';
   const pick = key => {
-    const [en, [zh, zhName]] = SETS[key];
-    load([zh]);
-    if (key[0] !== current[0]) {
-      picks.innerHTML = Object.keys(SETS).filter(k => k[0] === key[0]).map(k => button('key', k, 'Norway')).join('');
-    }
-    current = key;
-    for (const v of ['--serif', '--hand', '--script']) root.style.setProperty(v, `"${en}","${zh}","Noto Sans TC",sans-serif`);
-    bar.querySelectorAll('button').forEach(b =>
-      b.setAttribute('aria-pressed', b.dataset.key ? b.dataset.key === key : b.dataset.style === key[0]));
-    bar.querySelector('p').textContent = `英文用相近字型，中文配${zhName}。喜歡就記下 ${key}`;
+    for (const v of ['--serif', '--hand']) root.style.setProperty(v, `"Mansalva",${family(key)}`);
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.key === key));
+    bar.querySelector('p').textContent = `${key} 號：${FONTS[key][1]}，${FONTS[key][2]}`;
     const url = new URL(location.href);
     url.searchParams.set('fonts', key);
     history.replaceState(history.state, '', url);
   };
-  bar.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    if (b.dataset.key) pick(b.dataset.key);
-    else if (b.dataset.style !== current[0]) pick(b.dataset.style);
-  });
-  const first = (new URLSearchParams(location.search).get('fonts') || '').toUpperCase();
-  pick(Object.hasOwn(SETS, first) ? first : 'A');
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.key); });
+  const first = new URLSearchParams(location.search).get('fonts');
+  pick(Object.hasOwn(FONTS, first) ? first : '1');
 }

@@ -1,9 +1,9 @@
 :root{color-scheme:light;--deep:#113c49;--ink:#143440;--pink:#f8cdc8;--pale:#fff7f5;--red:#c4202f;
---serif:"Cactus Classical Serif","Noto Serif TC","Songti TC",PMingLiU,serif;--script:"Kalam","Iansui",cursive;--hand:"Iansui","Kaiti TC","BiauKai",cursive}
-*{box-sizing:border-box;min-width:0}
+--serif:"Mansalva","Cactus Classical Serif","Noto Serif TC","Songti TC",PMingLiU,serif;--script:"Mansalva","Iansui",cursive;--hand:"Mansalva","Iansui","Kaiti TC","BiauKai",cursive}
+*{box-sizing:border-box;min-width:0;font-synthesis:none}
 html{-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.8 "Mansalva","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,p,dl,dd{margin:0}
 h1,h2{font-family:var(--serif);font-weight:400}
 h2{font-size:clamp(32px,5vw,46px);line-height:1.25}
@@ -30,7 +30,7 @@ dt{font-weight:500}
 @media(hover:hover){.btn:hover{background:#a51724;border-color:#a51724;color:#fff}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font:20px/1 var(--serif)}
 .cal>*{aspect-ratio:1;display:grid;place-items:center}
-.cal .w{font:500 15px/1 "Noto Sans TC",sans-serif}
+.cal .w{font:500 15px/1 "Mansalva","Noto Sans TC",sans-serif}
 .cal .on{background:var(--red);color:#fff;border-radius:50%;font-size:26px}
 .place{background:var(--pale)}
 .place .in{align-items:stretch}
@@ -89,7 +89,7 @@ h1{font-size:clamp(30px,min(9vw,var(--H)*.06),54px);line-height:1.2;white-space:
 .hub text,.stamp text{font-family:var(--serif)}
 .gon{left:calc(var(--w)/-2);top:-6px;width:var(--w);height:var(--g);padding:0;border:0;background:none;color:var(--ink);cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
 .gon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.gon span{position:absolute;inset:37.1% 0 auto;height:42%;display:grid;place-content:center;font:500 15px/1.13 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-align:center}
+.gon span{position:absolute;inset:37.1% 0 auto;height:42%;display:grid;place-content:center;font:500 15px/1.13 "Mansalva","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-align:center}
 .gon.one span{font-size:18px}
 .gon:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:12px}
 @media(min-width:700px) and (min-height:760px){#home{--g:112px;--w:102px;--d:min(100vw - 140px,var(--H)*.82 - var(--g) - 196px)}.gon span{font-size:19px}.gon.one span{font-size:23px}}
@@ -107,7 +107,7 @@ h1{font-size:clamp(30px,min(9vw,var(--H)*.06),54px);line-height:1.2;white-space:
 .close{min-height:44px;padding:4px 18px;border:2px solid #fff;border-radius:99px;background:none;color:#fff;font-weight:500;font-size:16px;line-height:1.4;font-family:inherit;cursor:pointer}
 .close:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wait{min-height:calc(100vh - 140px);min-height:calc(100svh - 140px);display:grid;align-content:center;justify-items:center;gap:12px;padding:32px 24px;text-align:center}
-.wait text{font:500 17px "Noto Sans TC","PingFang TC",sans-serif}
+.wait text{font:500 17px "Mansalva","Noto Sans TC","PingFang TC",sans-serif}
 .wait svg{width:min(46vw,200px);overflow:visible;margin-bottom:20px;transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate}
 .wait h2{font-size:clamp(26px,7vw,36px)}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
@@ -158,7 +158,7 @@ h1{font-size:clamp(30px,min(9vw,var(--H)*.06),54px);line-height:1.2;white-space:
 .facts b{font-size:1.12em}
 .facts .times{grid-template-columns:repeat(3,1fr);margin-top:.15em;padding-top:.55em;border-top:1px solid #14344040}
 .times b{line-height:1.3;font-size:1.35em}
-.times i{display:block;font-size:.68em;font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.times i{display:block;font-size:.68em;font-family:"Mansalva","Noto Sans TC","PingFang TC",sans-serif}
 .stamp{position:absolute;right:.7em;top:15.1em;width:5.2em;height:5.2em;transform:rotate(-14deg);opacity:.85}
 @media(min-aspect-ratio:1/1){
 .ticket{flex-direction:row;width:43em;height:17.5em;font-size:min(2.13vw,4.6svh,24px)}
@@ -183,18 +183,15 @@ h1{font-size:clamp(30px,min(9vw,var(--H)*.06),54px);line-height:1.2;white-space:
 
 /* 選字型工具列（?fonts=1 才會出現，見 fonts.js） */
 #fontbar{position:fixed;inset:auto 0 0;z-index:30;padding:10px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:#fff;color:var(--ink);box-shadow:0 -4px 18px #0c334055;text-align:center}
-#fontbar div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px;max-width:560px;margin:auto}
-#fontbar .picks{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
-#fontbar button{min-height:48px;padding:3px 4px;border:2px solid #14344030;border-radius:10px;background:#fff;color:var(--ink);font-size:clamp(11px,3.1vw,15px);line-height:1.25;white-space:nowrap;cursor:pointer}
+#fontbar div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;margin:auto}
+#fontbar button{min-height:48px;padding:3px 4px;border:2px solid #14344030;border-radius:10px;background:#fff;color:var(--ink);font-size:clamp(14px,4.2vw,18px);line-height:1.25;white-space:nowrap;cursor:pointer}
 #fontbar button b{display:block;font-size:17px}
-#fontbar .styles button{min-height:44px}
-#fontbar .styles button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
-#fontbar .picks button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+#fontbar button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
 #fontbar button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #fontbar p{margin-top:6px;font-size:min(14px,4vw);white-space:nowrap;line-height:1.4}
 .fonts #env{padding-bottom:164px}
 .fonts .ticket{font-size:min(4.35vw,(100svh - 194px)/36,19px)}
 .fonts .next{padding-bottom:184px}
-@media(min-aspect-ratio:1/1){#fontbar{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#fontbar div{width:100%}#fontbar .picks{margin-top:0}#fontbar p{grid-column:1/-1}.fonts #env{padding-bottom:104px}.fonts .next{padding-bottom:124px}.fonts .ticket{font-size:min(2.13vw,(100svh - 130px)/19,24px)}}
+@media(min-aspect-ratio:1/1){#fontbar div{grid-template-columns:repeat(7,minmax(0,1fr));max-width:760px}.fonts #env{padding-bottom:104px}.fonts .next{padding-bottom:124px}.fonts .ticket{font-size:min(2.13vw,(100svh - 130px)/19,24px)}}
 .fonts .facts b{font-size:1em}
 .fonts .facts .times b{font-size:1.15em}
