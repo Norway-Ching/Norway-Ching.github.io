@@ -31,6 +31,7 @@ const drop=(x,y,s,c)=>at(x,y,s,l('M0 22Q-4 34 1 46','#cfc8da',1.4)+p('M0-20C16-2
 const hot=(a,c)=>l('M-11 32L-7 52M11 32L7 52M0 34V52','#c9a77e',1.6)+b(-9,51,18,13,3,'wood')+p('M0-42C38-42 44-4 13 34H-13C-44-4-38-42 0-42Z',a)+p('M0-42C-26-40-28-4-9 34H-13C-44-4-38-42 0-42Z','#ffffff40')+p('M0-42C20-42 22-4 6 34H-6C-22-4-20-42 0-42Z',c)+b(-14,31,28,5,2.5,'yellow');
 const flowers=(x0,x1,n)=>Array.from({length:n},()=>{const c=['#ffffff','#ffd0de','#ffe796','#d9cdf7'][R()*4|0],x=f(r(x0,x1)),y=f(r(26,185));return `<g transform="translate(${x} ${y})" fill="${c}">${[0,72,144,216,288].map(a=>`<circle r="2.6" cx="${f(2.9*Math.sin(a/57.3))}" cy="${f(-2.9*Math.cos(a/57.3))}"/>`).join('')}<circle r="1.7" fill="#ffc862"/></g>`}).join('');
 
+const mini=c=>l('M0-2V4','#c3cfe0',1.8)+o(0,17,14,c)+p('M-13 13Q-12 24 0 24T13 13Q8 11 0 11T-13 13Z','#eaf6ff')+l('M0 11V24','#ffffff',1.6)+l('M-13.6 14Q0 9 13.6 14',K[c][2],1.2);
 save('scene',[-700,-640,1400,840],
  fire(-158,-505,48,F.b)+fire(160,-540,42,F.p,14)+fire(-330,-455,82,F.y,18)+fire(330,-430,86,F.l,18)+fire(-555,-520,66,F.p)+fire(560,-520,74,F.b,18)+fire(455,-585,40,F.m,12)+fire(-450,-590,38,F.l,12)+
  at(-620,-380,1,hot('pink','yellow'))+at(620,-340,1.1,hot('blue','white'))+at(-420,-330,.7,hot('mint','white'))+at(450,-310,.65,hot('lilac','yellow'))+
@@ -42,7 +43,21 @@ save('scene',[-700,-640,1400,840],
 save('balloon1',[-40,-48,80,116],hot('pink','yellow'));save('balloon2',[-40,-48,80,116],hot('blue','white'));
 ['pink','blue','yellow','mint','lilac','orange'].forEach((c,i)=>{
  save('cabin'+(i+1),[-45,-6,90,100],l('M0-5V10','#c3cfe0',3.4)+p('M-40 66H40C40 84 28 93 0 93S-40 84-40 66Z',c)+b(-40,30,80,50,2,'#ffffff')+b(-40,30,4,50,1,c)+b(36,30,4,50,1,c)+p('M-43 31C-41 15-24 6 0 6S41 15 43 31Q43 33 40 33H-40Q-43 33-43 31Z',c)+p('M-30 24C-27 17-19 12-10 10L-13 15C-20 17-25 20-30 24Z','#ffffff80')+l('M-40 79H40','#ffffff',2.4)+star(0,86,4.5,'#fff')+star(0,20,6,'#fff')+l('M-41 32.5H41',K[c][2],1.4));
- save('mini'+(i+1),[-16,-3,32,36],l('M0-2V4','#c3cfe0',1.8)+o(0,17,14,c)+p('M-13 13Q-12 24 0 24T13 13Q8 11 0 11T-13 13Z','#eaf6ff')+l('M0 11V24','#ffffff',1.6)+l('M-13.6 14Q0 9 13.6 14',K[c][2],1.2))});
+ save('mini'+(i+1),[-16,-3,32,36],mini(c))});
 const pol=(a,k)=>`${f(Math.sin(a/57.29578)*k)} ${f(-Math.cos(a/57.29578)*k)}`;
 let sp='',z1='',z2='';for(let i=0;i<30;i++)sp+=`M${pol(i*12,44)}L${pol(i*12,98)}`;for(let i=0;i<=60;i++){z1+=(i?'L':'M')+pol(i*6,i%2?96:78);if(i<=30)z2+=(i?'L':'M')+pol(i*12,i%2?76:60)}
 save('rim',[-110,-110,220,220],l(sp,'#fbdbe5',.9)+l(z2,'#d3ecfc',1.4)+l(z1,'#ffe18f',1.8)+`<g fill="none"><circle r="77" stroke="#f9b3c7" stroke-width="2"/><circle r="98.5" stroke="#f28bab" stroke-width="4.4"/><circle r="98.5" stroke="#ffd3df" stroke-width="1.2"/></g>`);
+
+/* 園區地圖（?map=1）：每個設施一張圖，底邊中點是 0,0 */
+const box=[-70,-134,140,140],shade=w=>e(0,0,w,6,'#8fbf6a55');
+const spire=(x,w,h,k,c)=>b(x-w/2,-h,w,h,2,'white')+p(`M${x-w/2-5} ${-h}Q${x-3} ${-h-k*.35} ${x} ${-h-k}Q${x+3} ${-h-k*.35} ${x+w/2+5} ${-h}Q${x} ${-h+7} ${x-w/2-5} ${-h}Z`,c)+p(`M${x-4} ${-h+27}V${-h+17}Q${x} ${-h+10} ${x+4} ${-h+17}V${-h+27}Z`,'#9bd0f4')+l(`M${x} ${-h-k}V${-h-k-9}`,'#c9b8a0',1.6)+p(`M${x} ${-h-k-9}L${x+11} ${-h-k-5.5} ${x} ${-h-k-2}Z`,'yellow');
+save('ride-ceremony',box,shade(60)+spire(-24,20,72,28,'lilac')+spire(24,20,72,28,'lilac')+spire(0,28,86,34,'pink')+b(-46,-48,92,48,2,'white')+[-46,-32,-18,-4,10,24,38].map(x=>b(x,-55,8,9,1,'white')).join('')+spire(-48,22,56,28,'pink')+spire(48,22,56,28,'pink')+p('M-14 0V-20Q-14-35 0-35T14-20V0Z','orange')+l('M0-34V0','#ffffff99',1.5)+heart(0,-66,1,'pink')+heart(-27,-24,.7,'pink')+heart(27,-24,.7,'pink')+b(-62,-4,124,5,2,'#d9d0ee'));
+save('ride-dress',box,shade(60)+at(0,0,.78,carousel(0,1)));
+save('ride-diy',box,shade(56)+at(0,0,1.28,booth(0,1,'blue'))+at(-52,0,1,b(-9,-13,18,13,3,'orange')+l('M0-13V-26M0-16L-7-24M0-16L7-24','#7cc67a',2)+o(0,-29,5,'pink')+o(-8,-26,4,'yellow')+o(8,-26,4,'lilac'))+at(54,0,1,b(-8,-16,16,16,2,'mint')+l('M-4-16L-7-34M3-16L6-36','#c58f5b',2.4)+p('M-9-33Q-10-42-5-44-4-38-5-33Z','pink')+p('M4-36Q3-44 8-46 10-40 8-35Z','blue')));
+save('ride-rsvp',box,shade(62)+at(0,0,.6,teacups(0,1)));
+save('ride-info',box,shade(60)+['#f7a1a8','#ffc59c','#ffe18f','#a5e2c3','#9bd0f4','#c9b7ef'].map((c,i)=>`<path d="M${-51+i*6}-44V-58A${51-i*6} ${51-i*6} 0 0 1 ${51-i*6}-58V-44" fill="none" stroke="${c}" stroke-width="6.4"/>`).join('')+[-38,38].map(x=>b(x-17,-50,34,50,3,'white')+b(x-20,-56,40,8,3,'pink')+star(x,-32,8,'yellow')+b(x-20,-6,40,6,2,'lilac')).join('')+bunting(-20,-40,20,-40,5,4)+[-7,0,7].map(x=>o(x,-3,0,'pink')).join(''));
+save('ride-story',box,shade(44)+l('M-3-68L-30-2M3-68L30-2M-21-24H21','#f28bab',4)+['orange','blue','yellow','mint','lilac','pink','blue','mint'].map((c,i)=>{const a=(i*45+22.5)/57.29578;return at(f(Math.sin(a)*52),f(-70-Math.cos(a)*52),.5,mini(c))}).join(''));
+save('tree1',[-36,-108,72,112],shade(24)+cone(0,1));save('tree2',[-36,-108,72,112],shade(26)+round(0,1,'lime'));
+save('parasol',[-44,-100,88,106],shade(36)+parasol(0,1,'coral'));
+save('fountain',[-50,-70,100,80],e(0,0,46,13,'#ffffff')+e(0,-1,41,10,'blue')+b(-5,-34,10,32,3,'white')+p('M-22-34Q0-20 22-34Z','white')+[-1,1].map(q=>l(`M0-52Q${q*15}-60 ${q*17}-38M0-52Q${q*26}-58 ${q*30}-6`,'#9bd0f4',2.6)).join('')+star(0,-56,7,'yellow'));
+save('firework1',[-50,-50,100,100],fire(0,0,46,F.b));save('firework2',[-50,-50,100,100],fire(0,0,46,F.p,14));

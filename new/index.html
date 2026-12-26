@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Iansui&family=Noto+Serif+TC:wght@400;600&display=swap">
-<link rel="stylesheet" href="app.css?v=7">
-<script>document.documentElement.classList.add("js",/[?&]skip=1/.test(location.search)||location.hash?"open":"closed")</script>
+<link rel="stylesheet" href="app.css?v=8">
+<script>document.documentElement.classList.add("js",/[?&]skip=1/.test(location.search)||location.hash?"open":"closed");/[?&]map=1/.test(location.search)&&document.documentElement.classList.add("map")</script>
 </head>
 <body>
 <!-- 開場：遊樂園入園券，點一下撕開票根。網址加 ?skip=1 可以直接看摩天輪 -->
@@ -50,6 +50,11 @@
 <svg class="legs" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M48 0C36 34 22 68 8 100M51 3C40 36 27 68 14 100M52 0c12 34 26 68 40 100M49 3c11 33 24 65 37 97M27 63c15 1 31 0 46 0M25 67c17 1 33 1 50 0M2 100h96"/></svg>
 <img class="rim" src="img/rim.svg" width="220" height="220" alt="">
 <img class="hub" src="../assets/img/funny.jpg" width="1200" height="800" alt="諾葳扮鬼臉，怡靜靠在旁邊大笑">
+</nav>
+<!-- 園區地圖版：網址加 ?map=1 才會出現，用來取代摩天輪主畫面。設施由 app.js 依照 #pages 產生 -->
+<nav id="park" aria-label="園區地圖">
+<svg class="roads tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 112V92C66 70 28 78 27 62S74 60 74 48 52 40 46 36 27 34 27 28M46 36C56 32 74 32 74 26"/><path d="M66 112V92C66 70 28 78 27 62S74 60 74 48 52 40 46 36 27 34 27 28M46 36C56 32 74 32 74 26"/></svg>
+<svg class="roads wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 112V92C66 70 50 70 50 60S50 50 50 44M50 60C30 60 17 60 17 46M50 60C70 60 83 60 83 46M50 62C40 66 34 74 34 87"/><path d="M66 112V92C66 70 50 70 50 60S50 50 50 44M50 60C30 60 17 60 17 46M50 60C70 60 83 60 83 46M50 62C40 66 34 74 34 87"/></svg>
 </nav>
 </main>
 
@@ -146,7 +151,7 @@
 </div></section>
 </article>
 </div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <!-- 選字型用，定案後刪掉這行 -->
 <script>if(new URLSearchParams(location.search).has("fonts"))document.body.append(Object.assign(document.createElement("script"),{src:"../assets/js/fonts.js?v=5"}))</script>
 </body>

@@ -49,6 +49,68 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 /* 橫拿手機：名字放左邊，摩天輪放右邊 */
 @media(max-height:560px) and (min-aspect-ratio:8/5){#home{min-height:340px;--H:max(100svh,340px);--g:74px;--w:67px;--d:calc(var(--H)*.82 - var(--g) - 14px)}.gon span{font-size:13px}.names{inset:calc(var(--H)*.2) auto auto max(28px,env(safe-area-inset-left,0px));height:auto;padding:10px 0;border-radius:50%;background:radial-gradient(closest-side,#ffffffd9 60%,#fff0)}.names .script{font-size:calc(var(--k)*76px)}h1{font-size:24px}#wheel{left:70%}.scene{left:28%}}
 
+/* 園區地圖版（?map=1）。設施的位置是 --x --y，百分比從地圖左上角算起，對準設施的底邊 */
+#park{display:none}
+.map #wheel,.map .scene{display:none}
+.map #home{--T:clamp(104px,var(--H)*.17,170px);background:linear-gradient(#fff,#fff calc(var(--T) - 10px),#e3f4cd calc(var(--T) + 60px),#cfeaaf)}
+.map .names{height:var(--T)}
+.map #park{display:block;position:absolute;inset:var(--T) 0 0;--s:min(35vw,var(--H)*.19)}
+#park>*{position:absolute}
+.roads{inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.roads path{vector-effect:non-scaling-stroke;stroke:#fff;stroke-width:34px}
+.roads path+path{stroke:#fdeed3;stroke-width:26px}
+.roads.wide{display:none}
+.ride{left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:var(--s);padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-100%)}
+.ride img{width:100%;height:auto;transition:transform .25s;transform-origin:50% 95%}
+.ride:active img{transform:scale(1.06)}
+@media(hover:hover){.ride:hover>img{transform:scale(1.05)}}
+.ride span{position:relative;display:block;width:max-content;margin:calc(var(--s)*-.06) auto 0;padding:2px 13px 3px;border:2px solid var(--c);border-radius:99px;background:#fff;font:600 clamp(15px,var(--s)*.13,20px)/1.5 var(--body);white-space:nowrap}
+.big{display:block;position:relative}
+.big .turn{position:absolute;left:8%;top:3.7%;width:84%;transform-origin:50%;animation:turn 60s linear infinite}
+.big>img{position:relative}
+.big .face{position:absolute;left:32%;top:28%;width:36%;height:36%;border-radius:50%;object-fit:cover;object-position:54% 50%;box-shadow:0 0 0 3px #fff,0 0 0 5px #f28bab}
+@keyframes turn{to{transform:rotate(1turn)}}
+.at-story{--px:27;--py:30;--c:#f08fae}
+.at-ceremony{--px:74;--py:27;--c:#b09be2}
+.at-diy{--px:24;--py:62;--c:#79baea}
+.at-dress{--px:75;--py:55;--c:#f9cd66}
+.at-info{--px:66;--py:85;--c:#80d0a7}
+.at-rsvp{--px:24;--py:79;--c:#f8ae7c}
+/* 有「出席回覆」時多一個設施，間距收緊 */
+#park.six{--s:min(32vw,var(--H)*.168)}
+.six .at-diy{--py:52}.six .at-dress{--py:51}.six .at-info{--px:70;--py:80}
+.deco{left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--s)*var(--w));transform:translate(-50%,-100%);pointer-events:none}
+.tree1{--w:.26}.tree2{--w:.28}.parasol{--w:.36}.fountain{--w:.42}.balloon1,.balloon2{--w:.26}.firework1,.firework2{--w:.55}
+.tree1.n1{--px:5;--py:36}.tree1.n2{--px:96;--py:62}.tree1.n3{--px:50;--py:21}
+.tree2.n1{--px:95;--py:34}.tree2.n2{--px:4;--py:67}.tree2.n3{--px:95;--py:90}.tree2.n4{--px:50;--py:74}
+.parasol{--px:92;--py:72}.fountain{--px:50;--py:52}
+.balloon1{--px:51;--py:11}.balloon2{--px:6;--py:47}
+.firework1{--px:7;--py:0}.firework2{--px:94;--py:-3}
+.ride-wait{width:min(60vw,250px);margin-bottom:12px}
+.map .guide{justify-content:flex-start;gap:12px;padding:0 0 0 10px}
+.map .guide img{height:min(calc(var(--H)*.15),130px)}
+.map .hint{margin-bottom:calc(var(--H)*.02);padding:3px 13px}
+@media(min-aspect-ratio:1/1){
+.map #park{--s:min(20vw,var(--H)*.33)}
+.six .at-diy{--py:46}.six .at-dress{--py:90}.six .at-info{--px:66;--py:90}
+.roads.tall{display:none}.roads.wide{display:block}
+.roads path{stroke-width:44px}.roads path+path{stroke-width:34px}
+.at-story{--px:17;--py:46}.at-ceremony{--px:50;--py:42}.at-diy{--px:83;--py:46}.at-dress{--px:34;--py:90}.at-info{--px:66;--py:90}.at-rsvp{--px:88;--py:92}
+.tree1.n1{--px:4;--py:48}.tree1.n2{--px:96;--py:60}.tree1.n3{--px:34;--py:36}
+.tree2.n1{--px:97;--py:40}.tree2.n2{--px:5;--py:72}.tree2.n3{--px:78;--py:78}.tree2.n4{--px:67;--py:38}
+.parasol{--px:21;--py:82}.fountain{--px:50;--py:74}
+.balloon1{--px:32;--py:14}.balloon2{--px:68;--py:16}
+.firework1{--px:20;--py:0}.firework2{--px:80;--py:0}
+}
+/* 橫拿手機：名字放左邊，地圖用右邊 */
+@media(max-height:560px) and (min-aspect-ratio:8/5){
+.map #home{background:linear-gradient(90deg,#fff 20%,#e3f4cd 38%,#cfeaaf)}
+.map .names{inset:16% auto auto max(20px,env(safe-area-inset-left,0px));height:auto;background:none}
+.map .names .script{font-size:calc(var(--k)*62px)}.map h1{font-size:21px}.map .names p:last-child{font-size:14px}
+.map #park{inset:0 0 0 29%;--s:min(19vw,var(--H)*.36)}
+.firework1,.firework2{display:none}
+}
+
 /* 車廂頁 */
 .js .page{display:none}
 .page{background:var(--paper)}
@@ -185,7 +247,7 @@ legend{margin-bottom:8px}
 .opening .stubless{animation:lift 1.4s .35s ease-in both}
 @keyframes tear{0%{transform:none;animation-timing-function:ease-in}35%{transform:rotate(-9deg);animation-timing-function:ease-in}100%{transform:translate(-3em,34em) rotate(-48deg)}}
 @keyframes lift{to{transform:translateY(-4em) rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){.cabin,.bal,.guide img,.stub,.stubless,.js .page.grow{animation:none!important}#env{transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){.cabin,.bal,.turn,.guide img,.stub,.stubless,.js .page.grow{animation:none!important}#env{transition-delay:0s}}
 
 /* 選字型工具列（?fonts=1 才會出現，見 ../assets/js/fonts.js） */
 #fontbar{position:fixed;inset:auto 0 0;z-index:30;padding:10px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--white);border-top:1px solid var(--hair);text-align:center}

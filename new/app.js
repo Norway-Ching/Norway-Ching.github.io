@@ -53,6 +53,45 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return b;
   });
 
+  // 園區地圖版（?map=1）：不用摩天輪，每個主題是地圖上的一個設施
+  const map = root.classList.contains('map');
+  const spots = map && pages.map(page => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ride at-' + page.id;
+    const art = `<img src="img/ride-${page.id}.svg" width="140" height="140" alt="">`;
+    b.innerHTML = (page.id === 'story' ? `<i class="big"><img class="turn" src="img/rim.svg" width="220" height="220" alt="">${art}<img class="face" src="../assets/img/funny.jpg" width="1200" height="800" alt=""></i>` : art) + '<span></span>';
+    b.lastChild.textContent = page.querySelector('h2').textContent;
+    b.addEventListener('click', () => {
+      if (current) return;
+      pushed = true;
+      location.hash = page.id;
+    });
+    const wait = page.querySelector('.cabin');
+    if (wait) {
+      wait.className = 'ride-wait';
+      wait.innerHTML = art;
+      page.querySelector('.wait h2').textContent = '這個設施還在佈置';
+    }
+    page.querySelector('.close').textContent = '回到園區地圖';
+    $('park').append(b);
+    return b;
+  });
+  if (map) {
+    if (pages.length > 5) $('park').classList.add('six');
+    document.querySelector('.hint').textContent = '點一個設施看看';
+    [['tree1', 3], ['tree2', 4], ['parasol', 1], ['fountain', 1], ['balloon1', 1], ['balloon2', 1], ['firework1', 1], ['firework2', 1]].forEach(([name, n]) => {
+      for (let i = 1; i <= n; i++) {
+        const d = new Image();
+        d.src = `img/${name}.svg`;
+        d.alt = '';
+        d.className = `deco ${name} n${i}`;
+        $('park').prepend(d);
+      }
+    });
+    $('park').prepend(...document.querySelectorAll('.roads'));
+  }
+
   // 兩個車廂之間掛兩個小車廂，只是裝飾
   const minis = Array.from({ length: pages.length * 2 }, (_, i) => {
     const m = new Image(32, 36);
@@ -82,7 +121,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const spin = now => {
     const dt = Math.min(now - last, 50);
     last = now;
-    if (!turning && !resting && !current && root.classList.contains('open')) { angle = (angle + dt * 0.0036) % 360; place(); }
+    if (!map && !turning && !resting && !current && root.classList.contains('open')) { angle = (angle + dt * 0.0036) % 360; place(); }
     requestAnimationFrame(spin);
   };
   if (!still) requestAnimationFrame(spin);
@@ -118,7 +157,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     home.inert = !!page;
     if (page) {
       if (!old) {
-        const r = cabins[pages.indexOf(page)].getBoundingClientRect();
+        const r = (spots || cabins)[pages.indexOf(page)].getBoundingClientRect();
         page.style.setProperty('--x', r.left + r.width / 2 + 'px');
         page.style.setProperty('--y', r.top + r.height / 2 + 'px');
         page.classList.add('grow');
@@ -128,7 +167,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       page.querySelector('h2').focus({ preventScroll: true });
     } else {
       pushed = false;
-      if (old) cabins[pages.indexOf(old)].focus({ preventScroll: true });
+      if (old) (spots || cabins)[pages.indexOf(old)].focus({ preventScroll: true });
     }
   };
   const close = () => {
@@ -143,7 +182,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const box = document.createElement('div'), b = document.createElement('button');
     box.className = 'next';
     b.type = 'button';
-    b.textContent = '下一個車廂：' + next.querySelector('h2').textContent;
+    b.textContent = (map ? '下一站：' : '下一個車廂：') + next.querySelector('h2').textContent;
     b.addEventListener('click', () => { history.replaceState(null, '', '#' + next.id); show(); });
     box.append(b);
     page.append(box);
