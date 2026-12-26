@@ -19,4 +19,4 @@
 
 這個 repo 是公開的，請不要放賓客名單、私人電話或住家地址。
 
-`new/` 是問卷風格的新版喜帖（https://norway-ching.github.io/new/ ），等確認後才取代首頁。照片、`wedding.ics` 和 `fonts.js` 跟首頁共用；時間或地點有變動時，兩邊都要改。
+`new/` 是淡雅水彩遊樂園風格的新版喜帖（https://norway-ching.github.io/new/ ），等確認後才取代首頁。照片、`wedding.ics` 和 `fonts.js` 跟首頁共用；時間或地點有變動時，兩邊都要改。 水彩圖是 `new/img/` 的 scene、rim、cabin1–6、balloon1–2，繪圖程式在 Google 雲端的 v6 資料夾。

@@ -40,34 +40,12 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gap = 360 / pages.length;
   const rad = Math.PI / 180;
 
-  // 輪框和輪輻用細線畫，加一點起伏，看起來才像手畫的
-  const at = (deg, r) => `${(Math.sin(deg * rad) * r).toFixed(2)} ${(-Math.cos(deg * rad) * r).toFixed(2)}`;
-  const ring = (r, seed) => 'M' + Array.from({ length: 72 }, (_, i) => {
-    const t = i * 5 * rad;
-    return at(i * 5, r + .45 * Math.sin(3 * t + seed) + .3 * Math.sin(7 * t + seed * 2));
-  }).join('L') + 'Z';
-  const spokes = pages.length * 2;
-  let lines = ring(100, 1) + ring(97.6, 4) + ring(86, 2), ties = '', dots = '';
-  for (let i = 0; i < spokes; i++) {
-    const a = i * 360 / spokes, b = a + 360 / spokes;
-    lines += `M${at(a - .7, 44)}L${at(a - .5, 97)}M${at(a + .9, 44)}L${at(a + .6, 97)}`;
-    for (let k = 0; k < 3; k++) {
-      const c = a + (b - a) * k / 3, d = a + (b - a) * (k + 1) / 3;
-      ties += `M${at(c, 86)}L${at((c + d) / 2, 97.6)}L${at(d, 86)}`;
-    }
-  }
-  for (let i = 0; i < 40; i++) {
-    const [x, y] = at(i * 9 + 4.5, 103.4).split(' ');
-    dots += `<circle cx="${x}" cy="${y}" r="1.1"/>`;
-  }
-  rim.innerHTML = `<g fill="none" stroke="#2c2623" stroke-linejoin="round"><path stroke-width=".7" d="${lines}"/><path stroke-width=".45" d="${ties}"/></g><g fill="#9b1c25">${dots}</g>`;
-
-  const cabins = pages.map(page => {
+  const cabins = pages.map((page, n) => {
     const words = page.dataset.label.split('|');
     const b = document.createElement('button');
     b.type = 'button';
     b.className = words.length === 1 ? 'gon one' : 'gon';
-    b.innerHTML = '<svg viewBox="-45 -6 90 100" aria-hidden="true"><use href="#gondola"/></svg><span></span>';
+    b.innerHTML = `<img src="img/cabin${n % 6 + 1}.webp" width="360" height="400" alt=""><span></span>`;
     words.forEach((w, i) => b.lastChild.append(...(i ? [document.createElement('br'), w] : [w])));
     b.setAttribute('aria-label', page.querySelector('h2').textContent);
     b.addEventListener('click', () => ride(page));
