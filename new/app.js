@@ -73,7 +73,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       wait.innerHTML = art;
       page.querySelector('.wait h2').textContent = '這個設施還在佈置';
     }
-    page.querySelector('.close').textContent = '回到園區地圖';
+    page.querySelector('.close').textContent = '回到導覽圖';
     $('park').append(b);
     return b;
   });
