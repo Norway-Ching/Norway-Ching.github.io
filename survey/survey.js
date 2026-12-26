@@ -152,30 +152,3 @@ form.addEventListener('submit', async e => {
   finish(data);
 });
 $('again').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch {} location.reload(); });
-
-/* 預覽用的字型切換，正式網站不會出現 */
-if (location.hostname !== 'norway-ching.github.io') {
-  const css = {
-    b: 'Courgette&family=LXGW+WenKai+TC:wght@700',
-    c: 'Kalam&family=Iansui',
-    d: 'Playpen+Sans&family=LXGW+Marker+Gothic'
-  };
-  const pick = f => {
-    if (css[f]) {
-      const l = document.createElement('link');
-      l.rel = 'stylesheet';
-      l.href = `https://fonts.googleapis.com/css2?family=${css[f]}&display=swap`;
-      document.head.append(l);
-      delete css[f];
-    }
-    document.documentElement.dataset.font = f;
-    all('#fonts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
-    try { localStorage.setItem('happy-train-font', f); } catch {}
-  };
-  $('fonts').hidden = false;
-  document.body.classList.add('previewing');
-  all('#fonts button').forEach(b => b.addEventListener('click', () => pick(b.dataset.f)));
-  let f = 'a';
-  try { f = localStorage.getItem('happy-train-font') || f; } catch {}
-  pick(/^[abcd]$/.test(f) ? f : 'a');
-}
