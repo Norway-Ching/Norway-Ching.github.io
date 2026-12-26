@@ -1,6 +1,6 @@
 'use strict';
 
-/* 收問卷的 Google Apps Script 網址。空白時只能預覽，資料不會送出 */
+/* 收問卷的 Google Apps Script 網址。空白時只能預覽，資料不會送出，頁面會註明還在測試 */
 const ENDPOINT = '';
 
 const $ = id => document.getElementById(id);
@@ -12,6 +12,11 @@ const wants = kind => {
   const t = val('ticket');
   return t === '電子＋紙本' || t === (kind === 'digital' ? '電子喜帖' : '紙本喜帖');
 };
+
+if (!ENDPOINT) {
+  all('.trial').forEach(el => { el.hidden = false; });
+  $('send').textContent = '試填完成，看看車票';
+}
 
 /* 只看題目自己有沒有被收起來 */
 const questions = all('[data-q]');
@@ -97,7 +102,7 @@ const answers = () => {
 
 const finish = d => {
   const going = d.attend === '會出席';
-  $('thanks').textContent = going ? '登記完成，車票請收好！' : '收到您的祝福了！';
+  $('thanks').textContent = !ENDPOINT ? '車票長這樣' : going ? '登記完成，車票請收好！' : '收到您的祝福了！';
   $('see').hidden = !going;
   const rows = going
     ? [['乘客', d.name], ['班次', d.train], ['座位', `${d.seats} 位`], d.veg && ['素食', `${d.veg} 位`], d.kidChairs && ['兒童椅', `${d.kidChairs} 張`], ['月台', '新莊典華「北歐光境」廳']]

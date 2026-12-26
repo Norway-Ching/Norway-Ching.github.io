@@ -63,6 +63,9 @@
 <p>諾葳跟怡靜即將搭上人生的新旅程，這趟幸福列車，誠摯邀請你們一起同行！請各位親愛的乘客完成以下乘車登記，讓我們提前為你保留專屬座位吧！</p>
 </div></section>
 
+<!-- survey.js 的 ENDPOINT 還沒填時才會出現 -->
+<p class="trial" hidden>問卷還在測試，現在填的資料不會送出。正式開放後，再請您填寫。</p>
+
 <!-- 進度：小火車會隨著填寫往樂園前進 -->
 <div class="rail" id="rail"><div class="in"><div class="track" aria-hidden="true"><i id="loco"><svg viewBox="512 205 206 152"><use href="#train"/></svg></i></div><span id="left" role="status"></span></div></div>
 
@@ -151,6 +154,7 @@
 <!-- 送出後的車票 -->
 <main id="after" hidden>
 <div class="in">
+<p class="trial" hidden>這是測試畫面，剛剛填的資料沒有送出。</p>
 <h2 tabindex="-1" id="thanks"></h2>
 <div class="pass">
 <div class="pic"><svg viewBox="262 205 456 158" aria-hidden="true"><path fill="#6d9468" d="M200 352h600v20h-600z"/><use href="#train"/></svg></div>
@@ -159,7 +163,7 @@
 </div>
 <p>謝謝你願意參與我們人生中如此重要的一站。<br><span id="see">期待在 2027.05.02 與您們見面，一起創造屬於這一天的美好回憶。</span></p>
 <p class="latin" lang="en">With Love,<br>Norway &amp; Ching ♡</p>
-<p id="note" class="small" hidden>這是預覽畫面，資料沒有送出。<button type="button" id="again">再填一次</button></p>
+<p id="note" class="small" hidden><button type="button" id="again">再填一次</button></p>
 </div>
 </main>
 
