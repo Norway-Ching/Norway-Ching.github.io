@@ -14,4 +14,6 @@
 
 婚宴時間確定後要改五個地方：`index.html` 的票券時間、入席與開席、Google 日曆連結、`wedding.ics`、`app.js` 的 `weddingAt`。
 
+`survey/` 是「幸福列車」賓客問卷，會在 https://norway-ching.github.io/survey/ 。題目文字在 `index.html`，收資料的 Google Apps Script 網址填在 `survey.js` 最上面的 `ENDPOINT`，空白時只能預覽。換字型改 `index.html` 的 `data-font`（a 到 d）和 Google Fonts 連結；下方的字型切換列只在預覽時出現。
+
 這個 repo 是公開的，請不要放賓客名單、私人電話或住家地址。
