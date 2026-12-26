@@ -18,3 +18,5 @@
 `survey/` 是「幸福列車」賓客問卷，會在 https://norway-ching.github.io/survey/ 。題目文字在 `index.html`，收資料的 Google Apps Script 網址填在 `survey.js` 最上面的 `ENDPOINT`，空白時只能預覽。標題字型是芫荽（中文）和 Kalam（英文）。
 
 這個 repo 是公開的，請不要放賓客名單、私人電話或住家地址。
+
+`new/` 是問卷風格的新版喜帖（https://norway-ching.github.io/new/ ），等確認後才取代首頁。照片、`wedding.ics` 和 `fonts.js` 跟首頁共用；時間或地點有變動時，兩邊都要改。
