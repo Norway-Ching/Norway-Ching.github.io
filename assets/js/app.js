@@ -37,7 +37,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const park = $('park'), home = $('home');
   const pages = [...document.querySelectorAll('.page')];
   const art = 'assets/img/park/';
-  let current = null, pushed = false;
+  let current = null, pushed = false, resting;
   if (pages.length > 5) park.classList.add('six');
 
   const spots = pages.map(page => {
@@ -67,6 +67,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
   });
 
+  // 手機設定「減少動態效果」時，插圖改用不動的版本
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll(`img[src^="${art}"]`).forEach(img => { img.src = img.getAttribute('src') + '#still'; });
+
   // 網址的 #id 決定開哪個設施，所以手機的「上一頁」會回到地圖
   const show = () => {
     const page = pages.find(p => '#' + p.id === location.hash) || null;
@@ -75,6 +78,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     current = page;
     if (old) old.classList.remove('on', 'grow');
     home.inert = !!page;
+    clearTimeout(resting);
+    if (page) resting = setTimeout(() => home.classList.add('rest'), 900);
+    else home.classList.remove('rest');
     if (page) {
       if (!old) {
         const r = spots[pages.indexOf(page)].getBoundingClientRect();

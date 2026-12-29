@@ -59,6 +59,10 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 #park.six{--s:min(32vw,var(--H)*.168)}
 .six .at-diy{--py:52}.six .at-dress{--py:51}.six .at-info{--px:70;--py:80}
 .deco{left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--s)*var(--w));transform:translate(-50%,-100%);pointer-events:none}
+/* 設施的動作寫在各自的 SVG 裡（art.js），氣球在這裡飄。票券或設施頁蓋住地圖時先停下來，省電 */
+.closed #home,#home.rest{visibility:hidden}
+.balloon1,.balloon2{animation:float 5s ease-in-out infinite alternate}.balloon2{animation-delay:-3s}
+@keyframes float{from{transform:translate(-50%,-94%)}to{transform:translate(-50%,-108%)}}
 .tree1{--w:.26}.tree2{--w:.28}.parasol{--w:.36}.fountain{--w:.42}.balloon1,.balloon2{--w:.26}.firework1,.firework2{--w:.4}
 .tree1.n1{--px:5;--py:36}.tree1.n2{--px:96;--py:62}.tree1.n3{--px:50;--py:21}
 .tree2.n1{--px:95;--py:34}.tree2.n2{--px:4;--py:67}.tree2.n3{--px:95;--py:90}.tree2.n4{--px:50;--py:74}
@@ -228,4 +232,4 @@ legend{margin-bottom:8px}
 .opening .stubless{animation:lift 1.4s .35s ease-in both}
 @keyframes tear{0%{transform:none;animation-timing-function:ease-in}35%{transform:rotate(-9deg);animation-timing-function:ease-in}100%{transform:translate(-3em,34em) rotate(-48deg)}}
 @keyframes lift{to{transform:translateY(-4em) rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){.turn,.guide img,.stub,.stubless,.js .page.grow{animation:none!important}#env{transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){.turn,.balloon1,.balloon2,.guide img,.stub,.stubless,.js .page.grow{animation:none!important}#env{transition-delay:0s}}
