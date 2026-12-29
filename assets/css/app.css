@@ -99,14 +99,9 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 }
 
 /* 設施頁 */
-.js .page{display:none}
 .page{background:var(--paper)}
-.js .page.on{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.js .page.grow{animation:grow .7s ease-in both}
-@keyframes grow{from{clip-path:circle(34px at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
 .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(6px + env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-right,0px)) 6px max(28px,env(safe-area-inset-left,0px));background:var(--paper);border-bottom:1px solid var(--hair)}
 .bar h2{font-size:19px;outline:0}
-.close{min-height:44px;padding:4px 0;border:0;background:none;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
 section{padding:72px 28px}
 .in{max-width:960px;margin:auto}
 
@@ -115,9 +110,7 @@ section{padding:72px 28px}
 .top .script{position:relative;z-index:1;margin-bottom:.35em;font-size:calc(var(--k)*min(17vw,120px))}
 .top .long{font-size:calc(var(--k)*min(14.6vw,120px))}
 .top img{max-height:76vh;object-fit:cover;object-position:50% 40%}
-#ceremony .top img{object-position:80% 40%}
 .album{display:grid;gap:44px;padding-top:44px}
-.album img:first-child{width:calc(100% - 84px);margin-left:56px}
 .soon{padding:64px 28px 72px;text-align:center}
 .rite{text-align:center}
 .land{padding:44px 28px 24px;text-align:center}
@@ -130,9 +123,7 @@ section{padding:72px 28px}
 .wait p{text-wrap:balance}
 .wait{min-height:calc(100vh - 160px);min-height:calc(100svh - 160px);display:grid;align-content:center;justify-items:center;gap:10px;padding:32px 28px;text-align:center}
 .wait img{width:min(60vw,250px);margin-bottom:12px}
-.next{padding:0 28px calc(56px + env(safe-area-inset-bottom,0px));text-align:center}
-.next button,.btn{min-height:52px;border:1px solid var(--mauve);background:var(--mauve);color:#fff;font-weight:600;font-size:17px;line-height:1.4;cursor:pointer}
-.next button{width:100%;max-width:420px;padding:6px 20px;background:none;color:var(--mauve)}
+.btn{min-height:52px;border:1px solid var(--mauve);background:var(--mauve);color:#fff;font-weight:600;font-size:17px;line-height:1.4;cursor:pointer}
 
 /* 婚禮資訊 */
 .letter{text-align:center}
@@ -150,7 +141,7 @@ h3{margin:0;font:400 23px/1.5 var(--hand)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 26px;text-decoration:none}
 .btn.line{background:none;color:var(--mauve)}
-.btn:active,.next button:active{background:#7d3f5f;color:#fff}
+.btn:active{background:#7d3f5f;color:#fff}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font:400 19px/1 var(--serif)}
 .cal>*{aspect-ratio:1;display:grid;place-items:center}
 .cal .w{font:400 15px/1 var(--body);color:var(--soft)}
@@ -233,25 +224,23 @@ legend{margin-bottom:8px}
 #plan .trail{fill:none;stroke:var(--mauve);stroke-width:1.6;stroke-dasharray:1 6;stroke-linecap:round;opacity:.6}
 #plan .paw{fill:var(--mauve)}
 
-/* 往下滑的版本（?scroll=1）：導覽圖下面接著所有設施 */
+/* 導覽圖下面接著所有設施。右下角可以切換，側邊有選單 */
 #mode,#menu{display:none}
-.scroll{scroll-behavior:smooth}
-.js.scroll .page{display:block}
-.scroll .next,.scroll .close{display:none}
-.scroll .bar{justify-content:center;min-height:52px}
-.scroll .page{padding-bottom:40px}
-.scroll #info{padding-bottom:110px}
-.scroll .wait{min-height:0;padding:48px 28px 56px}
+html{scroll-behavior:smooth}
+html .bar{justify-content:center;min-height:52px}
+html .page{padding-bottom:40px}
+html #info{padding-bottom:110px}
+html .wait{min-height:0;padding:48px 28px 56px}
 .mini{display:none}
 /* 照片縮小，四邊慢慢淡出 */
-.scroll .top img,.scroll .album img,.scroll .mini,.scroll .last img{--f:#0000,#000 15%,#000 85%,#0000;display:block;width:74vw;max-height:none;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,var(--f)),linear-gradient(var(--f));-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,var(--f)),linear-gradient(var(--f));mask-composite:intersect}
-.scroll .album{gap:20px;padding-top:28px}
-.scroll .album img:nth-child(n){width:64vw}
-.scroll .mini{width:64vw}
-.scroll .mini+.date{padding-top:44px}
-.scroll .last img{width:56vw}
-.scroll .hint{margin-bottom:62px}
-.open.scroll #mode,.opening.scroll #mode{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;padding:3px;border:1px solid var(--violet);border-radius:99px;background:var(--white)}
+html .top img,html .album img,html .mini,html .last img{--f:#0000,#000 15%,#000 85%,#0000;display:block;width:74vw;max-height:none;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,var(--f)),linear-gradient(var(--f));-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,var(--f)),linear-gradient(var(--f));mask-composite:intersect}
+html .album{gap:20px;padding-top:28px}
+html .album img:nth-child(n){width:64vw}
+html .mini{width:64vw}
+html .mini+.date{padding-top:44px}
+html .last img{width:56vw}
+html .hint{margin-bottom:62px}
+html.open #mode,html.opening #mode{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;padding:3px;border:1px solid var(--violet);border-radius:99px;background:var(--white)}
 #mode button{min-height:40px;padding:2px 14px;border:0;border-radius:99px;background:none;font-size:16px;line-height:1.4;white-space:nowrap;cursor:pointer}
 #mode button[aria-pressed=true]{background:var(--violet);color:#fff}
 /* 手機：右側一個小標籤，點了才拉出選單 */
@@ -263,20 +252,20 @@ legend{margin-bottom:8px}
 #menu a img{width:44px;height:44px}
 #menu .wheel{background:url(../img/park/rim.svg) 50% 23%/84% no-repeat}
 #menu [aria-current]{background:#e4d8f2}
-@media(min-aspect-ratio:1/1){.open.scroll #mode,.opening.scroll #mode{right:auto;left:calc(24px + min(12svh,104px) + env(safe-area-inset-left,0px))}}
+@media(min-aspect-ratio:1/1){html.open #mode,html.opening #mode{right:auto;left:calc(24px + min(12svh,104px) + env(safe-area-inset-left,0px))}}
 /* 電腦：選單固定在左側，照片縮小 */
 @media(min-width:900px) and (min-height:561px){
 .reading #menu{right:auto;left:0}
 #menuTab{display:none}
 #menuList{display:block;width:204px;border:0;padding:8px 12px;background:none}
-.scroll #pages{padding-left:204px;background:var(--paper)}
+html #pages{padding-left:204px;background:var(--paper)}
 }
 @media(min-width:760px){
-.scroll .top img{width:440px}
-.scroll .album{grid-template-columns:1fr 1fr;width:min(100% - 56px,640px);margin:auto;gap:20px}
-.scroll .album img:nth-child(n){width:100%}
-.scroll .mini{width:360px}
-.scroll .last img{width:280px}
+html .top img{width:440px}
+html .album{grid-template-columns:1fr 1fr;width:min(100% - 56px,640px);margin:auto;gap:20px}
+html .album img:nth-child(n){width:100%}
+html .mini{width:360px}
+html .last img{width:280px}
 }
 
 /* 開場票券。所有尺寸用 em，跟著 .ticket 的字級一起縮放 */
@@ -325,4 +314,4 @@ legend{margin-bottom:8px}
 .opening .stubless{animation:lift 1.4s .35s ease-in both}
 @keyframes tear{0%{transform:none;animation-timing-function:ease-in}35%{transform:rotate(-9deg);animation-timing-function:ease-in}100%{transform:translate(-3em,34em) rotate(-48deg)}}
 @keyframes lift{to{transform:translateY(-4em) rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){.turn,.balloon1,.balloon2,.guide img,.stub,.stubless,.js .page.grow{animation:none!important}.scroll{scroll-behavior:auto}#env{transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){.turn,.balloon1,.balloon2,.guide img,.stub,.stubless{animation:none!important}html{scroll-behavior:auto}#env{transition-delay:0s}}

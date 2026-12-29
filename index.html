@@ -13,18 +13,18 @@
 <meta property="og:title" content="張諾葳 & 任怡靜｜我們要結婚了">
 <meta property="og:description" content="2027 年 5 月 2 日（日），新莊典華 北歐光境">
 <meta property="og:url" content="https://norway-ching.github.io/">
-<meta property="og:image" content="https://norway-ching.github.io/og.jpg?v=6">
+<meta property="og:image" content="https://norway-ching.github.io/og.jpg?v=7">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Noto+Serif+TC:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=28">
-<script>{const q=new URLSearchParams(location.search),c=document.documentElement.classList,skip=q.get("skip")==="1";
-/* 往下滑的版本每次打開都從票券和導覽圖開始：不理會網址裡上次看到的段落，也不回到上次的捲動位置 */
-if(q.get("scroll")==="1"){c.add("scroll");history.scrollRestoration="manual";if(!skip&&location.hash)history.replaceState(null,"",location.pathname+location.search)}
-c.add("js",skip||location.hash?"open":"closed")}</script>
+<link rel="stylesheet" href="assets/css/app.css?v=29">
+<script>{const c=document.documentElement.classList,skip=new URLSearchParams(location.search).get("skip")==="1";
+/* 每次打開都從票券和導覽圖開始：不理會網址裡上次看到的段落，也不回到上次的捲動位置 */
+history.scrollRestoration="manual";if(!skip&&location.hash)history.replaceState(null,"",location.pathname+location.search);
+c.add("js",skip?"open":"closed")}</script>
 </head>
 <body>
 <!-- 開場：遊樂園入園券，點一下撕開票根。網址加 ?skip=1 可以直接看園區地圖 -->
@@ -57,24 +57,18 @@ c.add("js",skip||location.hash?"open":"closed")}</script>
 
 <!-- 設施內容。每個 article 就是地圖上的一個設施。
      要加設施：複製一段 article，改 id 和內容，再到 app.css 加一條 .at-id（位置和顏色），圖放 assets/img/park/ride-id.svg -->
-<!-- 往下滑的版本（網址加 ?scroll=1）：右下角的切換和側邊選單，平常不出現 -->
+<!-- 切換導覽圖和往下滑，還有側邊的設施選單 -->
 <div id="mode" role="group" aria-label="瀏覽方式"><button type="button" id="toMap" aria-pressed="true">導覽圖</button><button type="button" id="toScroll" aria-pressed="false">往下滑</button></div>
 <nav id="menu" aria-label="設施選單"><button type="button" id="menuTab" aria-expanded="false" aria-controls="menuList">選單</button><ul id="menuList"></ul></nav>
 <div id="pages">
 <article class="page" id="story">
-<div class="bar"><h2 tabindex="-1">我們的故事</h2><button class="close" type="button">回到導覽圖</button></div>
+<div class="bar"><h2 tabindex="-1">我們的故事</h2></div>
 <header class="top"><p class="script" lang="en">Our story</p><img src="assets/img/balloons.jpg" width="1080" height="720" alt="怡靜舉著一串氣球，和諾葳戴著墨鏡對望" loading="lazy"></header>
 <div class="album"><img src="assets/img/funny.jpg" width="1200" height="800" alt="諾葳扮鬼臉，怡靜靠在旁邊大笑" loading="lazy"><img src="assets/img/red.jpg" width="1400" height="933" alt="怡靜穿著紅色蓬裙禮服，和諾葳站在山前的河灘上" loading="lazy"></div>
 <p class="soon">故事整理好，就會放在這裡。</p>
 </article>
-<article class="page" id="ceremony">
-<div class="bar"><h2 tabindex="-1">證婚</h2><button class="close" type="button">回到導覽圖</button></div>
-<header class="top"><p class="script" lang="en">The ceremony</p><img src="assets/img/studio.jpg" width="1200" height="800" alt="諾葳和怡靜笑著秀出婚戒" loading="lazy"></header>
-<section class="rite"><h2>證婚儀式</h2><p class="hour">10:30</p>
-<p>2027 年 5 月 2 日，星期日<br>新莊典華　北歐光境<br>新北市新莊區中央路 469 號頂樓</p></section>
-</article>
 <article class="page" id="diy">
-<div class="bar"><h2 tabindex="-1">幸福收藏樂園</h2><button class="close" type="button">回到導覽圖</button></div>
+<div class="bar"><h2 tabindex="-1">幸福收藏樂園</h2></div>
 <div class="land"><p class="script" lang="en">Memory Land</p>
 <ul>
 <li><img src="assets/img/park/station-photo.svg" width="140" height="140" alt=""><h3>幸福打卡站</h3><p>拍貼體驗</p></li>
@@ -82,11 +76,58 @@ c.add("js",skip||location.hash?"open":"closed")}</script>
 </ul></div>
 </article>
 <article class="page" id="dress">
-<div class="bar"><h2 tabindex="-1">Dress code</h2><button class="close" type="button">回到導覽圖</button></div>
+<div class="bar"><h2 tabindex="-1">Dress code</h2></div>
 <div class="wait"><img src="assets/img/park/ride-dress.svg" width="140" height="140" alt=""><h2>這個設施還在佈置</h2><p>當天的穿著建議確定後，就會放在這裡。</p></div>
 </article>
-<article class="page" id="info">
-<div class="bar"><h2 tabindex="-1">婚禮資訊</h2><button class="close" type="button">回到導覽圖</button></div>
+<!-- 座位查詢：程式在 assets/js/seat.js。app.js 的 seatEndpoint 填好才能真的查；?preview=seat 用假名單示範 -->
+<article class="page" id="seat">
+<div class="bar"><h2 tabindex="-1">座位查詢</h2></div>
+<div class="wait" id="seatWait"><img src="assets/img/park/ride-seat.svg" width="140" height="140" alt=""><h2>座位還在安排中</h2><p>排好之後，在這裡輸入姓名就能找到你的桌次。</p></div>
+<section class="seat" id="seatApp" hidden><div class="in">
+<p class="demo" id="seatDemo" hidden>示範畫面，名單和桌位都是假的。可以試試「王小明」或「小美」。</p>
+<div class="seat-step" id="seatAsk">
+<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint" id="seatSay">我幫你找座位</p></div>
+<form class="card" id="seatForm" novalidate>
+<label for="seatName">姓名<input id="seatName" name="name" autocomplete="off" enterkeyhint="search" maxlength="20"></label>
+<button class="btn" id="seatGo">查詢座位</button>
+<p id="seatMsg" role="status"></p>
+</form>
+</div>
+<div class="seat-step" id="seatPick" hidden><h3 tabindex="-1">是哪一位呢？</h3><div class="picks" id="seatList"></div><button class="again" type="button">重新輸入</button></div>
+<div class="seat-step" id="seatHit" hidden>
+<div class="card"><p><span class="plain" id="hitName"></span>，你好</p><p class="table-no" id="hitTable" tabindex="-1"></p><p id="hitNote"></p><p class="mates" id="hitMates"></p></div>
+<div id="seatMap" hidden><h3>跟著盧比走</h3><svg id="plan" role="img" aria-label="會場平面圖"></svg><button class="btn line" id="walkAgain" type="button">再走一次</button></div>
+<button class="again" type="button">重新查詢</button>
+</div>
+</div></section>
+</article>
+<!-- 出席回覆：app.js 的 rsvpEndpoint 填好才會多出這個設施。?preview=rsvp 可以先看樣子（不會送出） -->
+<article class="page" id="rsvp" data-off>
+<div class="bar"><h2 tabindex="-1">出席回覆</h2></div>
+<section class="rsvp"><div class="in">
+
+<p>麻煩留個資料，方便我們安排座位。</p>
+<form id="form">
+<label for="name">姓名<input id="name" name="name" autocomplete="name" maxlength="40" required></label>
+<label for="phone">聯絡電話<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+<fieldset><legend>是否出席</legend>
+<label class="pick"><input type="radio" name="attend" id="yes" value="會出席" required><span>會出席</span></label>
+<label class="pick"><input type="radio" name="attend" id="no" value="無法出席"><span>無法出席</span></label>
+</fieldset>
+<div id="extra" hidden>
+<div class="step" data-key="seats" data-min="1" data-max="10"><span>出席人數<small>含自己，需要座位的都算</small></span></div>
+<div class="step" data-key="veg" data-min="0" data-max="10"><span>其中幾位吃素</span></div>
+<div class="step" data-key="kidChairs" data-min="0" data-max="5"><span>兒童座椅</span></div>
+</div>
+<label for="wish">想跟新人說的話（選填）<textarea id="wish" name="wish" rows="3" maxlength="300"></textarea></label>
+<button class="btn" id="send">送出</button>
+<p id="msg" role="status"></p>
+</form>
+</div></section>
+</article>
+<!-- 婚禮資訊排在最後，整頁結束在感謝的話。地圖上的圖是城堡（data-ride） -->
+<article class="page" id="info" data-ride="ceremony">
+<div class="bar"><h2 tabindex="-1">婚禮資訊</h2></div>
 <header class="top"><p class="script long" lang="en">We’re getting married</p><img src="assets/img/bubbles.jpg" width="1200" height="800" alt="諾葳和怡靜在泡泡裡舉手歡呼" loading="lazy"></header>
 <section class="letter"><div class="in">
 <h2>我們要結婚啦！</h2>
@@ -98,7 +139,7 @@ c.add("js",skip||location.hash?"open":"closed")}</script>
 <div>
 <h2>五月二日，星期日</h2>
 <p class="lunar">農曆三月廿六</p>
-<!-- 時間有變動時，票券、證婚設施、這裡、Google 日曆連結、wedding.ics 和 app.js 的 weddingAt 都要改 -->
+<!-- 時間有變動時，票券、這裡、Google 日曆連結、wedding.ics 和 app.js 的 weddingAt 都要改 -->
 <h3>樂園遊玩指南</h3>
 <ol class="plan"><li><b>10:30</b>證婚儀式</li><li><b>11:30</b>迎賓</li><li><b>12:00</b>幸福饗宴</li></ol>
 <div class="btns">
@@ -132,55 +173,9 @@ c.add("js",skip||location.hash?"open":"closed")}</script>
 <p class="script" lang="en">With Love,<br>Norway &amp; Ching</p>
 </div></section>
 </article>
-<!-- 座位查詢：程式在 assets/js/seat.js。app.js 的 seatEndpoint 填好才能真的查；?preview=seat 用假名單示範 -->
-<article class="page" id="seat">
-<div class="bar"><h2 tabindex="-1">座位查詢</h2><button class="close" type="button">回到導覽圖</button></div>
-<div class="wait" id="seatWait"><img src="assets/img/park/ride-seat.svg" width="140" height="140" alt=""><h2>座位還在安排中</h2><p>排好之後，在這裡輸入姓名就能找到你的桌次。</p></div>
-<section class="seat" id="seatApp" hidden><div class="in">
-<p class="demo" id="seatDemo" hidden>示範畫面，名單和桌位都是假的。可以試試「王小明」或「小美」。</p>
-<div class="seat-step" id="seatAsk">
-<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint" id="seatSay">我幫你找座位</p></div>
-<form class="card" id="seatForm" novalidate>
-<label for="seatName">姓名<input id="seatName" name="name" autocomplete="off" enterkeyhint="search" maxlength="20"></label>
-<button class="btn" id="seatGo">查詢座位</button>
-<p id="seatMsg" role="status"></p>
-</form>
 </div>
-<div class="seat-step" id="seatPick" hidden><h3 tabindex="-1">是哪一位呢？</h3><div class="picks" id="seatList"></div><button class="again" type="button">重新輸入</button></div>
-<div class="seat-step" id="seatHit" hidden>
-<div class="card"><p><span class="plain" id="hitName"></span>，你好</p><p class="table-no" id="hitTable" tabindex="-1"></p><p id="hitNote"></p><p class="mates" id="hitMates"></p></div>
-<div id="seatMap" hidden><h3>跟著盧比走</h3><svg id="plan" role="img" aria-label="會場平面圖"></svg><button class="btn line" id="walkAgain" type="button">再走一次</button></div>
-<button class="again" type="button">重新查詢</button>
-</div>
-</div></section>
-</article>
-<!-- 出席回覆：app.js 的 rsvpEndpoint 填好才會多出這個設施。?preview=rsvp 可以先看樣子（不會送出） -->
-<article class="page" id="rsvp" data-off>
-<div class="bar"><h2 tabindex="-1">出席回覆</h2><button class="close" type="button">回到導覽圖</button></div>
-<section class="rsvp"><div class="in">
-
-<p>麻煩留個資料，方便我們安排座位。</p>
-<form id="form">
-<label for="name">姓名<input id="name" name="name" autocomplete="name" maxlength="40" required></label>
-<label for="phone">聯絡電話<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
-<fieldset><legend>是否出席</legend>
-<label class="pick"><input type="radio" name="attend" id="yes" value="會出席" required><span>會出席</span></label>
-<label class="pick"><input type="radio" name="attend" id="no" value="無法出席"><span>無法出席</span></label>
-</fieldset>
-<div id="extra" hidden>
-<div class="step" data-key="seats" data-min="1" data-max="10"><span>出席人數<small>含自己，需要座位的都算</small></span></div>
-<div class="step" data-key="veg" data-min="0" data-max="10"><span>其中幾位吃素</span></div>
-<div class="step" data-key="kidChairs" data-min="0" data-max="5"><span>兒童座椅</span></div>
-</div>
-<label for="wish">想跟新人說的話（選填）<textarea id="wish" name="wish" rows="3" maxlength="300"></textarea></label>
-<button class="btn" id="send">送出</button>
-<p id="msg" role="status"></p>
-</form>
-</div></section>
-</article>
-</div>
-<script src="assets/js/app.js?v=24"></script>
-<script src="assets/js/seat.js?v=2"></script>
+<script src="assets/js/app.js?v=25"></script>
+<script src="assets/js/seat.js?v=3"></script>
 <!-- 選字型用，定案後刪掉這行 -->
 </body>
 </html>
