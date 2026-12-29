@@ -4,7 +4,10 @@
    它去讀雲端的 Excel，只回傳查到的人和會場平面圖。
    平面圖是 Excel 的「平面圖」工作表，一格就是會場的一個位置，寫桌號、舞台、入口。 */
 {
-  const demo = query.get('preview') === 'seat';
+  const preview = query.get('preview') === 'seat';
+  const opens = new Date(CONFIG.seatOpensAt);
+  const waiting = !preview && CONFIG.seatOpensAt && (Date.now() < opens || !CONFIG.seatEndpoint);
+  const demo = preview || !CONFIG.seatEndpoint;
   const NS = 'http://www.w3.org/2000/svg';
   const steps = ['seatAsk', 'seatPick', 'seatHit'];
   const form = $('seatForm'), input = $('seatName'), go = $('seatGo'), msg = $('seatMsg'), svg = $('plan');
@@ -23,11 +26,12 @@
     ]
   };
 
-  const opens = new Date(CONFIG.seatOpensAt);
-  const [month, day] = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' }).format(opens).split('/');
-  $('seatDay').textContent = `${month} 月 ${day} 日`;
+  if (CONFIG.seatOpensAt) {
+    const [month, day] = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' }).format(opens).split('/');
+    $('seatDay').textContent = `${month} 月 ${day} 日`;
+  }
 
-  if (demo || (CONFIG.seatEndpoint && Date.now() >= opens)) {
+  if (!waiting) {
     $('seatWait').hidden = true;
     $('seatApp').hidden = false;
     $('seatDemo').hidden = !demo;

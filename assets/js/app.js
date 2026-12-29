@@ -11,9 +11,12 @@ const CONFIG = {
   // 出席回覆的 Google Apps Script 網址。空白時，不會出現「出席回覆」設施
   rsvpEndpoint: '',
 
-  // 座位查詢的 Google Apps Script 網址。空白時，或還沒到 seatOpensAt，頁面只寫「婚禮前一週開放查詢」
+  // 座位查詢的 Google Apps Script 網址。空白時用假名單示範，頁面上會註明
   seatEndpoint: '',
-  seatOpensAt: '2027-04-25T00:00:00+08:00'
+
+  // 座位查詢的開放時間。空白時直接可以查。
+  // 填 '2027-04-25T00:00:00+08:00' 就會改成「婚禮前一週開放查詢」，時間到了而且 seatEndpoint 有填，才開放
+  seatOpensAt: ''
 };
 
 const $ = id => document.getElementById(id);
