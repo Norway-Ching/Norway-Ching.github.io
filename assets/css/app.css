@@ -58,8 +58,9 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 .at-seat{--px:24;--py:79;--c:#8b93d6}
 /* 有「出席回覆」時多一個設施，間距收緊 */
 #park.six{--s:min(32vw,var(--H)*.168)}
-.six .at-story{--py:27}.six .at-ceremony{--py:25}.six .at-diy{--py:52}.six .at-dress{--py:51}.six .at-info{--px:25;--py:77}.six .at-seat{--px:71;--py:80}
-.ride-info{--w:1;--px:25;--py:74}
+.ride b{margin-right:.4em;font-weight:400;color:var(--violet)}
+.six .at-story{--py:25}.six .at-ceremony{--py:29}.six .at-diy{--py:50}.six .at-dress{--py:54}.six .at-info{--px:25;--py:75}.six .at-seat{--px:71;--py:80}
+.ride-info{--w:1;--px:25;--py:73}
 /* 七個設施（座位查詢和出席回覆都在） */
 #park.seven{--s:min(29vw,var(--H)*.146)}
 .seven .at-story{--py:24}.seven .at-ceremony{--py:21}.seven .at-diy{--py:44}.seven .at-dress{--py:41}.seven .at-rsvp{--px:26;--py:64}.seven .at-info{--px:72;--py:63}.seven .at-seat{--px:68;--py:85}
@@ -72,7 +73,7 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 .tree1{--w:.26}.tree2{--w:.28}.parasol{--w:.36}.fountain{--w:.42}.balloon1,.balloon2{--w:.26}.firework1,.firework2{--w:.4}
 .tree1.n1{--px:5;--py:36}.tree1.n2{--px:96;--py:62}.tree1.n3{--px:50;--py:21}
 .tree2.n1{--px:95;--py:34}.tree2.n2{--px:4;--py:67}.tree2.n3{--px:95;--py:90}.tree2.n4{--px:50;--py:74}
-.parasol{--px:92;--py:72}.fountain{--px:50;--py:52}
+.parasol{--px:93;--py:71}.fountain{--px:50;--py:51}
 .balloon1{--px:51;--py:11}.balloon2{--px:6;--py:47}
 .firework1{--px:6;--py:-10}.firework2{--px:95;--py:-11}
 @media(min-aspect-ratio:1/1){
@@ -94,6 +95,7 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 .names{inset:16% auto auto max(20px,env(safe-area-inset-left,0px));height:auto;background:none}
 .names .script{font-size:17px}h1{font-size:23px}.names p:last-child{width:11.5em;font-size:14px}
 #park{inset:0 0 0 29%}#park,#park.six{--s:min(19vw,var(--H)*.36)}#park.seven{--s:min(15vw,var(--H)*.33)}.six .at-seat,.seven .at-seat{--px:87}
+.six .at-dress{--px:29}.six .at-info,.six .ride-info{--px:56}.six .at-diy{--px:81}.fountain{display:none}
 .firework1,.firework2{display:none}
 }
 

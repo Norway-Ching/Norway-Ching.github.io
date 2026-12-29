@@ -46,13 +46,15 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gate = pages.some(p => p.id === 'notes');
   park.classList.add($('rsvp') ? 'seven' : 'six');
 
-  const spots = pages.map(page => {
+  const spots = pages.map((page, n) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'ride at-' + rideOf(page);
     const ride = `<img src="${art}ride-${rideOf(page)}.svg" width="140" height="140" alt="">`;
     b.innerHTML = (page.id === 'story' ? `<i class="big"><img class="turn" src="${art}rim.svg" width="220" height="220" alt="">${ride}<img class="face" src="assets/img/funny.jpg" width="1200" height="800" alt=""></i>` : ride) + '<span></span>';
-    b.lastChild.textContent = page.querySelector('h2').textContent;
+    // 號碼就是往下滑的順序
+    b.lastChild.innerHTML = `<b>${n + 1}</b>`;
+    b.lastChild.append(page.querySelector('h2').textContent);
     b.addEventListener('click', () => goTo(page));
     park.append(b);
     return b;
