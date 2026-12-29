@@ -30,6 +30,10 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 .guide img{width:auto;height:min(calc(var(--H)*.15),130px);transform-origin:50% 100%}
 .open .guide img{animation:peek .8s .5s cubic-bezier(.2,.9,.3,1.15) both}
 @keyframes peek{from{transform:translateY(100%)}}
+/* 盧比先探出頭，站好了才冒出對話框 */
+.opening .guide{visibility:hidden}
+.open .guide .hint{transform-origin:-6px 50%;animation:say .35s 1.5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes say{from{opacity:0;transform:scale(.6)}}
 .hint{position:relative;margin-bottom:calc(var(--H)*.02);padding:3px 13px;border:1px solid var(--ink);background:var(--white);font-size:16px;line-height:1.6}
 .hint::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid var(--ink);border-width:0 0 1px 1px;background:var(--white);transform:rotate(45deg)}
 /* 設施的位置是 --px --py，百分比從地圖左上角算起，對準設施的底邊中間 */
@@ -329,4 +333,4 @@ html .last img{width:280px}
 .opening .stubless{animation:lift 1.4s .35s ease-in both}
 @keyframes tear{0%{transform:none;animation-timing-function:ease-in}35%{transform:rotate(-9deg);animation-timing-function:ease-in}100%{transform:translate(-3em,34em) rotate(-48deg)}}
 @keyframes lift{to{transform:translateY(-4em) rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){.turn,.balloon1,.balloon2,.guide img,.stub,.stubless{animation:none!important}html{scroll-behavior:auto}#env{transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){.turn,.balloon1,.balloon2,.guide img,.guide .hint,.stub,.stubless{animation:none!important}html{scroll-behavior:auto}#env{transition-delay:0s}}
