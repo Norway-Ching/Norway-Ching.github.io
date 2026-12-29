@@ -231,6 +231,42 @@ legend{margin-bottom:8px}
 #plan .trail{fill:none;stroke:var(--mauve);stroke-width:1.6;stroke-dasharray:1 6;stroke-linecap:round;opacity:.6}
 #plan .paw{fill:var(--mauve)}
 
+/* 往下滑的版本（?scroll=1）：導覽圖下面接著所有設施 */
+#mode,#menu{display:none}
+.scroll{scroll-behavior:smooth}
+.js.scroll .page{display:block}
+.scroll .next,.scroll .close{display:none}
+.scroll .bar{justify-content:center;min-height:52px}
+.scroll .page{padding-bottom:40px}
+.scroll #info{padding-bottom:110px}
+.scroll .wait{min-height:0;padding:48px 28px 56px}
+.scroll .hint{margin-bottom:62px}
+.open.scroll #mode,.opening.scroll #mode{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;padding:3px;border:1px solid var(--violet);border-radius:99px;background:var(--white)}
+#mode button{min-height:40px;padding:2px 14px;border:0;border-radius:99px;background:none;font-size:16px;line-height:1.4;white-space:nowrap;cursor:pointer}
+#mode button[aria-pressed=true]{background:var(--violet);color:#fff}
+/* 手機：右側一個小標籤，點了才拉出選單 */
+.reading #menu{position:fixed;z-index:5;top:50%;right:0;display:flex;align-items:center;transform:translateY(-50%)}
+#menuTab{width:28px;min-height:76px;padding:6px 0;border:1px solid var(--violet);border-right:0;border-radius:10px 0 0 10px;background:var(--white);font-size:16px;line-height:1.3;writing-mode:vertical-rl;text-align:center;cursor:pointer}
+#menuList{display:none;margin:0;padding:8px 14px 8px 8px;border:1px solid var(--violet);border-right:0;background:var(--white);list-style:none}
+#menu.open #menuList{display:block}
+#menu a{display:flex;align-items:center;gap:8px;min-height:50px;padding:2px 10px 2px 4px;border-radius:99px;color:inherit;font-size:17px;line-height:1.3;text-decoration:none;white-space:nowrap}
+#menu a img{width:44px;height:44px}
+#menu .wheel{background:url(../img/park/rim.svg) 50% 23%/84% no-repeat}
+#menu [aria-current]{background:#e4d8f2}
+@media(min-aspect-ratio:1/1){.open.scroll #mode,.opening.scroll #mode{right:auto;left:calc(24px + min(12svh,104px) + env(safe-area-inset-left,0px))}}
+/* 電腦：選單固定在左側，照片縮小 */
+@media(min-width:900px) and (min-height:561px){
+.reading #menu{right:auto;left:0}
+#menuTab{display:none}
+#menuList{display:block;width:204px;border:0;padding:8px 12px;background:none}
+.scroll #pages{padding-left:204px;background:var(--paper)}
+}
+@media(min-width:760px){
+.scroll .top img{width:min(100% - 56px,560px);max-height:52vh}
+.scroll .album{width:min(100% - 56px,680px);gap:24px}
+.scroll .last img{width:min(100% - 56px,360px)}
+}
+
 /* 開場票券。所有尺寸用 em，跟著 .ticket 的字級一起縮放 */
 #env{position:fixed;inset:0;z-index:20;display:none;place-items:center;width:100%;padding:0;border:0;background:url(../img/park/scene.svg) 50% 100%/max(1400px,100vw) auto no-repeat,linear-gradient(#ddd0ef,#f6f1fc 80%);cursor:pointer;touch-action:none;transition:opacity .7s 1s}
 .closed #env,.opening #env{display:grid}
@@ -277,4 +313,4 @@ legend{margin-bottom:8px}
 .opening .stubless{animation:lift 1.4s .35s ease-in both}
 @keyframes tear{0%{transform:none;animation-timing-function:ease-in}35%{transform:rotate(-9deg);animation-timing-function:ease-in}100%{transform:translate(-3em,34em) rotate(-48deg)}}
 @keyframes lift{to{transform:translateY(-4em) rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){.turn,.balloon1,.balloon2,.guide img,.stub,.stubless,.js .page.grow{animation:none!important}#env{transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){.turn,.balloon1,.balloon2,.guide img,.stub,.stubless,.js .page.grow{animation:none!important}.scroll{scroll-behavior:auto}#env{transition-delay:0s}}

@@ -19,6 +19,8 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const query = new URLSearchParams(location.search);
 
+// 往下滑的版本：導覽圖下面接著所有設施，網址加 ?scroll=1
+const onePage = root.classList.contains('scroll');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 開場：點一下或滑一下，撕開票根 */
@@ -38,6 +40,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.page[data-off]').forEach(p => p.remove());
 
   const park = $('park'), home = $('home');
+  // 往下滑時，婚禮資訊（結尾有感謝的話）排在最後
+  if (onePage) $('pages').append($('info'));
   const pages = [...document.querySelectorAll('.page')];
   const art = 'assets/img/park/';
   let current = null, pushed = false, resting;
@@ -51,6 +55,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     b.innerHTML = (page.id === 'story' ? `<i class="big"><img class="turn" src="${art}rim.svg" width="220" height="220" alt="">${ride}<img class="face" src="assets/img/funny.jpg" width="1200" height="800" alt=""></i>` : ride) + '<span></span>';
     b.lastChild.textContent = page.querySelector('h2').textContent;
     b.addEventListener('click', () => {
+      if (onePage) { goTo(page); return; }
       if (current) return;
       pushed = true;
       location.hash = page.id;
@@ -72,6 +77,59 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 手機設定「減少動態效果」時，插圖改用不動的版本
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll(`img[src^="${art}"]`).forEach(img => { img.src = img.getAttribute('src') + '#still'; });
+
+  /* 往下滑的版本 */
+  const goTo = page => {
+    if (location.hash === '#' + page.id) page.scrollIntoView();
+    else location.hash = page.id;
+  };
+  if (onePage) {
+    const menu = $('menu'), tab = $('menuTab'), list = $('menuList');
+    let last = pages[0];
+    const fold = open => {
+      menu.classList.toggle('open', open);
+      tab.setAttribute('aria-expanded', open);
+      tab.textContent = open ? '收起' : '選單';
+    };
+    const links = pages.map(page => {
+      const li = document.createElement('li'), a = document.createElement('a'), img = new Image(70, 70);
+      a.href = '#' + page.id;
+      img.src = `${art}ride-${page.id}.svg#still`;
+      img.alt = '';
+      if (page.id === 'story') img.className = 'wheel';
+      a.append(img, page.querySelector('h2').textContent);
+      a.addEventListener('click', e => { e.preventDefault(); fold(false); goTo(page); });
+      li.append(a);
+      list.append(li);
+      return a;
+    });
+    tab.addEventListener('click', () => fold(!menu.classList.contains('open')));
+    addEventListener('pointerdown', e => { if (!menu.contains(e.target)) fold(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') fold(false); });
+
+    $('toScroll').addEventListener('click', () => goTo(last));
+    $('toMap').addEventListener('click', () => {
+      history.replaceState(null, '', location.pathname + location.search);
+      scrollTo(0, 0);
+    });
+
+    // 畫面中間是哪一段，就標示哪一段
+    const mark = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = pages.indexOf(e.target);
+      if (i >= 0) last = pages[i];
+      root.classList.toggle('reading', i >= 0);
+      $('toMap').setAttribute('aria-pressed', i < 0);
+      $('toScroll').setAttribute('aria-pressed', i >= 0);
+      links.forEach((a, n) => { if (n === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (i < 0) fold(false);
+    }), { rootMargin: '-45% 0px -54%' });
+    [home, ...pages].forEach(el => mark.observe(el));
+    // 導覽圖滑出畫面後先停下動畫，省電
+    new IntersectionObserver(es => home.classList.toggle('rest', !es[0].isIntersecting)).observe(home);
+    const start = pages.find(p => '#' + p.id === location.hash);
+    if (start) start.scrollIntoView({ behavior: 'instant' });
+  }
 
   // 網址的 #id 決定開哪個設施，所以手機的「上一頁」會回到地圖
   const show = () => {
@@ -104,7 +162,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     history.replaceState(null, '', location.pathname + location.search);
     show();
   };
-  pages.forEach((page, i) => {
+  if (!onePage) pages.forEach((page, i) => {
     page.addEventListener('animationend', e => { if (e.target === page) page.classList.remove('grow'); });
     page.querySelector('.close').addEventListener('click', close);
     const next = pages[(i + 1) % pages.length];
@@ -116,10 +174,12 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     box.append(b);
     page.append(box);
   });
-  addEventListener('hashchange', show);
-  addEventListener('popstate', show);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && current) close(); });
-  show();
+  if (!onePage) {
+    addEventListener('hashchange', show);
+    addEventListener('popstate', show);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && current) close(); });
+    show();
+  }
 }
 
 /* 月曆 */

@@ -20,8 +20,8 @@
 <link rel="preload" href="assets/fonts/luoyan.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Noto+Serif+TC:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=26">
-<script>document.documentElement.classList.add("js",/[?&]skip=1/.test(location.search)||location.hash?"open":"closed")</script>
+<link rel="stylesheet" href="assets/css/app.css?v=27">
+<script>document.documentElement.classList.add("js",/[?&]skip=1/.test(location.search)||location.hash?"open":"closed");if(/[?&]scroll=1/.test(location.search))document.documentElement.classList.add("scroll")</script>
 </head>
 <body>
 <!-- 開場：遊樂園入園券，點一下撕開票根。網址加 ?skip=1 可以直接看園區地圖 -->
@@ -54,6 +54,9 @@
 
 <!-- 設施內容。每個 article 就是地圖上的一個設施。
      要加設施：複製一段 article，改 id 和內容，再到 app.css 加一條 .at-id（位置和顏色），圖放 assets/img/park/ride-id.svg -->
+<!-- 往下滑的版本（網址加 ?scroll=1）：右下角的切換和側邊選單，平常不出現 -->
+<div id="mode" role="group" aria-label="瀏覽方式"><button type="button" id="toMap" aria-pressed="true">導覽圖</button><button type="button" id="toScroll" aria-pressed="false">往下滑</button></div>
+<nav id="menu" aria-label="設施選單"><button type="button" id="menuTab" aria-expanded="false" aria-controls="menuList">選單</button><ul id="menuList"></ul></nav>
 <div id="pages">
 <article class="page" id="story">
 <div class="bar"><h2 tabindex="-1">我們的故事</h2><button class="close" type="button">回到導覽圖</button></div>
@@ -172,8 +175,8 @@
 </div></section>
 </article>
 </div>
-<script src="assets/js/app.js?v=22"></script>
-<script src="assets/js/seat.js?v=1"></script>
+<script src="assets/js/app.js?v=23"></script>
+<script src="assets/js/seat.js?v=2"></script>
 <!-- 選字型用，定案後刪掉這行 -->
 </body>
 </html>

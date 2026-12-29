@@ -33,7 +33,8 @@
     run++;
     cancelAnimationFrame(frame);
     steps.forEach(s => { $(s).hidden = s !== id; });
-    $('seat').scrollTop = 0;
+    if (onePage) $('seat').scrollIntoView();
+    else $('seat').scrollTop = 0;
   };
   const restart = () => { show('seatAsk'); input.value = ''; input.focus({ preventScroll: true }); };
   document.querySelectorAll('#seat .again').forEach(b => b.addEventListener('click', restart));
@@ -110,7 +111,7 @@
     const mine = run, seen = new IntersectionObserver(es => {
       if (mine !== run) seen.disconnect();
       else if (es.some(e => e.isIntersecting)) { seen.disconnect(); walk(at); }
-    }, { root: $('seat'), threshold: .5 });
+    }, { root: onePage ? null : $('seat'), threshold: .5 });
     seen.observe(svg);
   };
   $('walkAgain').addEventListener('click', () => { const at = draw(); if (at) walk(at); });
