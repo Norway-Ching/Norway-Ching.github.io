@@ -13,14 +13,14 @@
 <meta property="og:title" content="張諾葳 & 任怡靜｜我們要結婚了">
 <meta property="og:description" content="2027 年 5 月 2 日（日），新莊典華 北歐光境">
 <meta property="og:url" content="https://norway-ching.github.io/">
-<meta property="og:image" content="https://norway-ching.github.io/og.jpg?v=5">
+<meta property="og:image" content="https://norway-ching.github.io/og.jpg?v=6">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Noto+Serif+TC:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=25">
+<link rel="stylesheet" href="assets/css/app.css?v=26">
 <script>document.documentElement.classList.add("js",/[?&]skip=1/.test(location.search)||location.hash?"open":"closed")</script>
 </head>
 <body>
@@ -125,6 +125,28 @@
 <p class="script" lang="en">With Love,<br>Norway &amp; Ching</p>
 </div></section>
 </article>
+<!-- 座位查詢：程式在 assets/js/seat.js。app.js 的 seatEndpoint 填好才能真的查；?preview=seat 用假名單示範 -->
+<article class="page" id="seat">
+<div class="bar"><h2 tabindex="-1">座位查詢</h2><button class="close" type="button">回到導覽圖</button></div>
+<div class="wait" id="seatWait"><img src="assets/img/park/ride-seat.svg" width="140" height="140" alt=""><h2>座位還在安排中</h2><p>排好之後，在這裡輸入姓名就能找到你的桌次。</p></div>
+<section class="seat" id="seatApp" hidden><div class="in">
+<p class="demo" id="seatDemo" hidden>示範畫面，名單和桌位都是假的。可以試試「王小明」或「小美」。</p>
+<div class="seat-step" id="seatAsk">
+<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint" id="seatSay">我幫你找座位</p></div>
+<form class="card" id="seatForm" novalidate>
+<label for="seatName">姓名<input id="seatName" name="name" autocomplete="off" enterkeyhint="search" maxlength="20"></label>
+<button class="btn" id="seatGo">查詢座位</button>
+<p id="seatMsg" role="status"></p>
+</form>
+</div>
+<div class="seat-step" id="seatPick" hidden><h3 tabindex="-1">是哪一位呢？</h3><div class="picks" id="seatList"></div><button class="again" type="button">重新輸入</button></div>
+<div class="seat-step" id="seatHit" hidden>
+<div class="card"><p><span class="plain" id="hitName"></span>，你好</p><p class="table-no" id="hitTable" tabindex="-1"></p><p id="hitNote"></p><p class="mates" id="hitMates"></p></div>
+<div id="seatMap" hidden><h3>跟著盧比走</h3><svg id="plan" role="img" aria-label="會場平面圖"></svg><button class="btn line" id="walkAgain" type="button">再走一次</button></div>
+<button class="again" type="button">重新查詢</button>
+</div>
+</div></section>
+</article>
 <!-- 出席回覆：app.js 的 rsvpEndpoint 填好才會多出這個設施。?preview=rsvp 可以先看樣子（不會送出） -->
 <article class="page" id="rsvp" data-off>
 <div class="bar"><h2 tabindex="-1">出席回覆</h2><button class="close" type="button">回到導覽圖</button></div>
@@ -150,7 +172,8 @@
 </div></section>
 </article>
 </div>
-<script src="assets/js/app.js?v=21"></script>
+<script src="assets/js/app.js?v=22"></script>
+<script src="assets/js/seat.js?v=1"></script>
 <!-- 選字型用，定案後刪掉這行 -->
 </body>
 </html>

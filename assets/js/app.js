@@ -9,7 +9,10 @@ const CONFIG = {
   calendar: { days: 31, blanks: 6, highlight: 2 },
 
   // 出席回覆的 Google Apps Script 網址。空白時，不會出現「出席回覆」設施
-  rsvpEndpoint: ''
+  rsvpEndpoint: '',
+
+  // 座位查詢的 Google Apps Script 網址。空白時，座位查詢頁只寫「座位還在安排中」
+  seatEndpoint: ''
 };
 
 const $ = id => document.getElementById(id);
@@ -38,7 +41,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pages = [...document.querySelectorAll('.page')];
   const art = 'assets/img/park/';
   let current = null, pushed = false, resting;
-  if (pages.length > 5) park.classList.add('six');
+  if (pages.length > 5) park.classList.add(pages.length > 6 ? 'seven' : 'six');
 
   const spots = pages.map(page => {
     const b = document.createElement('button');

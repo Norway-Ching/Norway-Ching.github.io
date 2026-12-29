@@ -55,9 +55,14 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 .at-dress{--px:75;--py:55;--c:#d3bd86}
 .at-info{--px:66;--py:85;--c:#9fb8a7}
 .at-rsvp{--px:24;--py:79;--c:#d49d96}
+.at-seat{--px:24;--py:79;--c:#8b93d6}
 /* 有「出席回覆」時多一個設施，間距收緊 */
 #park.six{--s:min(32vw,var(--H)*.168)}
-.six .at-diy{--py:52}.six .at-dress{--py:51}.six .at-info{--px:70;--py:80}
+.six .at-story{--py:27}.six .at-ceremony{--py:25}.six .at-diy{--py:52}.six .at-dress{--py:51}.six .at-info{--px:70;--py:80}
+.seven .at-seat{--px:24;--py:79}
+/* 七個設施（座位查詢和出席回覆都在） */
+#park.seven{--s:min(29vw,var(--H)*.146)}
+.seven .at-story{--py:24}.seven .at-ceremony{--py:21}.seven .at-diy{--py:44}.seven .at-dress{--py:41}.seven .at-rsvp{--px:26;--py:64}.seven .at-info{--px:72;--py:63}.seven .at-seat{--px:68;--py:85}
 .deco{left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--s)*var(--w));transform:translate(-50%,-100%);pointer-events:none}
 /* 設施的動作寫在各自的 SVG 裡（art.js），氣球在這裡飄。票券或設施頁蓋住地圖時先停下來，省電 */
 .closed #home,#home.rest{visibility:hidden}
@@ -71,10 +76,11 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 .firework1{--px:6;--py:-10}.firework2{--px:95;--py:-11}
 @media(min-aspect-ratio:1/1){
 #park{--s:min(20vw,var(--H)*.33)}
-.six .at-diy{--py:46}.six .at-dress{--py:90}.six .at-info{--px:66;--py:90}
+#park.six{--s:min(20vw,var(--H)*.33)}.six .at-story{--py:46}.six .at-ceremony{--py:42}.six .at-diy{--py:46}.six .at-dress{--py:90}.six .at-info{--px:66;--py:90}
 .roads.tall{display:none}.roads.wide{display:block}
 .roads path{stroke-width:44px}.roads path+path{stroke-width:34px}
-.at-story{--px:17;--py:46}.at-ceremony{--px:50;--py:42}.at-diy{--px:83;--py:46}.at-dress{--px:34;--py:90}.at-info{--px:66;--py:90}.at-rsvp{--px:88;--py:92}
+.at-story{--px:17;--py:46}.at-ceremony{--px:50;--py:42}.at-diy{--px:83;--py:46}.at-dress{--px:34;--py:90}.at-info{--px:66;--py:90}.at-rsvp{--px:88;--py:92}.at-seat{--px:88;--py:92}
+.seven .at-diy{--py:46}.seven .at-story{--py:46}.seven .at-ceremony{--py:42}.seven .at-dress{--px:36;--py:90}.seven .at-info{--px:62;--py:90}.seven .at-rsvp{--px:12;--py:92}.seven .at-seat{--px:88;--py:92}#park.seven{--s:min(18vw,var(--H)*.31)}
 .tree1.n1{--px:4;--py:48}.tree1.n2{--px:96;--py:60}.tree1.n3{--px:34;--py:36}
 .tree2.n1{--px:97;--py:40}.tree2.n2{--px:5;--py:72}.tree2.n3{--px:78;--py:78}.tree2.n4{--px:67;--py:38}
 .parasol{--px:21;--py:82}.fountain{--px:50;--py:74}
@@ -86,7 +92,7 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 #home{min-height:340px;--H:max(100svh,340px);background:linear-gradient(90deg,#f8f5fd 20%,#eae0f6 38%,#d9c9ec)}
 .names{inset:16% auto auto max(20px,env(safe-area-inset-left,0px));height:auto;background:none}
 .names .script{font-size:17px}h1{font-size:23px}.names p:last-child{width:11.5em;font-size:14px}
-#park{inset:0 0 0 29%;--s:min(19vw,var(--H)*.36)}
+#park{inset:0 0 0 29%}#park,#park.six{--s:min(19vw,var(--H)*.36)}#park.seven{--s:min(15vw,var(--H)*.33)}.six .at-seat,.seven .at-seat{--px:87}
 .firework1,.firework2{display:none}
 }
 
@@ -185,6 +191,45 @@ legend{margin-bottom:8px}
 .step button{width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;background:none;font-size:20px;line-height:1;cursor:pointer}
 .step button:disabled{opacity:.3}
 #msg:empty{display:none}
+
+/* 座位查詢。名字來自雲端名單，字型檔不一定有，所以用 Noto Serif TC（.plain） */
+.seat{padding-top:36px}
+.seat .in{max-width:460px}
+.plain,.picks{font-family:"Mansalva","Noto Serif TC",serif}
+.demo,#hitNote,#hitMates{text-wrap:balance}
+#hitNote{word-break:keep-all}
+.demo{margin-bottom:28px;padding:8px 14px;border:1px dashed var(--red);color:var(--red);font-size:16px;line-height:1.7;text-align:center}
+.seat-step{display:grid;gap:22px;justify-items:center;text-align:center}
+.card{width:100%;padding:28px 22px;background:var(--white)}
+.ruby{display:flex;align-items:flex-end;gap:12px;margin-bottom:-22px}
+.ruby img{width:112px}
+.ruby.look img{animation:sniff .42s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sniff{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.ruby .hint{margin-bottom:46px}
+#seatForm{margin:0;gap:20px}
+#seatForm input{text-align:center}
+#seatMsg:empty,#hitNote:empty,#hitMates:empty{display:none}
+#seatMsg{color:var(--red);line-height:1.7}
+.again{min-height:44px;border:0;background:none;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.picks{display:grid;gap:12px;width:100%}
+.picks button{min-height:56px;padding:8px 16px;border:1px solid var(--mauve);background:var(--white);font-size:19px;line-height:1.5;cursor:pointer}
+.picks small{display:block;font-size:15px;color:var(--soft)}
+.table-no{margin:2px 0 8px;font:400 clamp(56px,18vw,84px)/1.25 var(--serif);color:var(--red);outline:0}
+.mates{margin-top:14px;padding-top:14px;border-top:1px solid var(--hair);font-size:16px}
+#seatMap{display:grid;gap:14px;justify-items:center;width:100%}
+#plan{display:block;width:100%;height:auto;max-height:78vh;background:var(--white)}
+#plan text{text-anchor:middle;dominant-baseline:central;font-family:"Mansalva","Noto Serif TC",serif;fill:var(--ink)}
+#plan .tb circle{fill:#e4d8f2;stroke:var(--violet);stroke-width:1.2}
+#plan .tb text{font-size:17px}
+#plan .tb text.long{font-size:13px}
+#plan .tb{transition:opacity .5s}
+#plan.there .tb:not(.me){opacity:.4}
+#plan .me circle{fill:var(--red);stroke:var(--red)}
+#plan .me text{fill:#fff}
+#plan .spot rect{fill:#f6efdc;stroke:#d3bd86}
+#plan .spot text{font-size:14px}
+#plan .trail{fill:none;stroke:var(--mauve);stroke-width:1.6;stroke-dasharray:1 6;stroke-linecap:round;opacity:.6}
+#plan .paw{fill:var(--mauve)}
 
 /* 開場票券。所有尺寸用 em，跟著 .ticket 的字級一起縮放 */
 #env{position:fixed;inset:0;z-index:20;display:none;place-items:center;width:100%;padding:0;border:0;background:url(../img/park/scene.svg) 50% 100%/max(1400px,100vw) auto no-repeat,linear-gradient(#ddd0ef,#f6f1fc 80%);cursor:pointer;touch-action:none;transition:opacity .7s 1s}
