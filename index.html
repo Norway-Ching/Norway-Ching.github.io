@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/luoyan.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Noto+Serif+TC:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=32">
+<link rel="stylesheet" href="assets/css/app.css?v=33">
 <script>{const c=document.documentElement.classList,skip=new URLSearchParams(location.search).get("skip")==="1";
 /* 每次打開都從票券和導覽圖開始：不理會網址裡上次看到的段落，也不回到上次的捲動位置 */
 history.scrollRestoration="manual";if(!skip&&location.hash)history.replaceState(null,"",location.pathname+location.search);
@@ -184,25 +184,38 @@ c.add("js",skip?"open":"closed")}</script>
 <div class="bar"><h2 tabindex="-1">座位查詢</h2></div>
 <div class="wait" id="seatWait"><img src="assets/img/park/ride-seat.svg" width="140" height="140" alt=""><h2>婚禮前一週開放查詢</h2><p><span id="seatDay">4 月 25 日</span>起，在這裡輸入姓名就能找到你的桌次。</p></div>
 <section class="seat" id="seatApp" hidden><div class="in">
+<p class="script" lang="en">Find your seat</p>
 <p class="demo" id="seatDemo" hidden>示範畫面，名單和桌位都是假的。可以試試「王小明」或「小美」。</p>
+<!-- 1 輸入姓名：遊樂園的小攤，盧比從棚頂探頭 -->
 <div class="seat-step" id="seatAsk">
-<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint" id="seatSay">我幫你找座位</p></div>
-<form class="card" id="seatForm" novalidate>
+<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint"><span id="seatSay">我幫你找座位</span><i class="dots" aria-hidden="true"><i></i><i></i><i></i></i></p><img class="float" src="assets/img/park/balloon1.svg" width="140" height="140" alt=""></div>
+<form class="card booth" id="seatForm" novalidate>
 <label for="seatName">姓名<input id="seatName" name="name" autocomplete="off" enterkeyhint="search" maxlength="20"></label>
 <button class="btn" id="seatGo">查詢座位</button>
 <p id="seatMsg" role="status"></p>
 </form>
 </div>
-<div class="seat-step" id="seatPick" hidden><h3 tabindex="-1">是哪一位呢？</h3><div class="picks" id="seatList"></div><button class="again" type="button">重新輸入</button></div>
+<!-- 2 同名的人 -->
+<div class="seat-step" id="seatPick" hidden><h3 tabindex="-1">是哪一位呢？</h3><p id="pickSub"></p><div class="picks" id="seatList"></div><button class="again" type="button" data-reset>重新輸入</button></div>
+<!-- 3 座位票：撕下票根就看平面圖 -->
 <div class="seat-step" id="seatHit" hidden>
-<div class="card"><p><span class="plain" id="hitName"></span>，你好</p><p class="table-no" id="hitTable" tabindex="-1"></p><p id="hitNote"></p><p class="mates" id="hitMates"></p></div>
-<div id="seatMap" hidden><h3>跟著盧比走</h3><svg id="plan" role="img" aria-label="會場平面圖"></svg><button class="btn line" id="walkAgain" type="button">再走一次</button></div>
-<button class="again" type="button">重新查詢</button>
+<div class="pass" id="pass">
+<div class="pass-main"><p class="script" lang="en">Your table</p><div class="roll"><p class="table-no" id="hitTable" tabindex="-1"></p><div id="burst" aria-hidden="true"></div></div><p><span class="plain" id="hitName"></span>，你好</p><p class="tags" id="hitNote"></p><p class="mates" id="hitMates"></p></div>
+<button class="pass-stub" type="button" id="seeMap"><img src="assets/img/ruby.webp" width="360" height="450" alt=""><span><small>跟我來，帶你去</small>撕票看平面圖</span></button>
+</div>
+<button class="again" type="button" data-reset>重新查詢</button>
+</div>
+<!-- 4 平面圖：盧比帶路 -->
+<div class="seat-step" id="seatWalk" hidden>
+<div><h3 tabindex="-1"><span class="plain" id="walkName"></span>，跟著盧比走</h3><p id="walkSub"></p></div>
+<svg id="plan" role="img" aria-label="會場平面圖"></svg>
+<button class="btn" id="walkAgain" type="button">再走一次</button>
+<div class="links"><button class="again" type="button" id="toPass">回座位票</button><button class="again" type="button" data-reset>重新查詢</button></div>
 </div>
 </div></section>
 </article>
 </div>
 <script src="assets/js/app.js?v=28"></script>
-<script src="assets/js/seat.js?v=5"></script>
+<script src="assets/js/seat.js?v=6"></script>
 </body>
 </html>

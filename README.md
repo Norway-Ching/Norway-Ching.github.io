@@ -13,7 +13,7 @@
 
 看版面用的網址參數：`?skip=1` 跳過開場票券，`?preview=rsvp` 預覽出席回覆表單（不會送出），`?preview=seat#seat` 用假名單示範座位查詢。
 
-座位查詢（`assets/js/seat.js`）：名單放在雲端硬碟的「座位表.xlsx」，不在這個 repo 裡。Google Apps Script 讀那個檔案，只回傳查到的賓客，網址填在 `app.js` 的 `seatEndpoint`；空白時用假名單示範。`seatOpensAt` 填日期（例如 2027/4/25）就改寫「婚禮前一週開放查詢」，時間到才開放。平面圖是 Excel 的「平面圖」工作表，一格是會場的一個位置。
+座位查詢（`assets/js/seat.js`）：流程是輸入姓名、座位票、撕票根看平面圖、盧比帶路。平面圖裡寫「舞台」的位置畫城堡，寫「入口」的畫彩虹大門。名單放在雲端硬碟的「座位表.xlsx」，不在這個 repo 裡。Google Apps Script 讀那個檔案，只回傳查到的賓客，網址填在 `app.js` 的 `seatEndpoint`；空白時用假名單示範。`seatOpensAt` 填日期（例如 2027/4/25）就改寫「婚禮前一週開放查詢」，時間到才開放。平面圖是 Excel 的「平面圖」工作表，一格是會場的一個位置。
 
 婚禮時間有變動時要改：`index.html` 的票券、婚禮資訊的時間表和 Google 日曆連結，還有 `wedding.ics` 和 `app.js` 的 `weddingAt`。行事曆的結束時間 15:00 是估計值。
 

@@ -9,9 +9,9 @@
   const waiting = !preview && CONFIG.seatOpensAt && (Date.now() < opens || !CONFIG.seatEndpoint);
   const demo = preview || !CONFIG.seatEndpoint;
   const NS = 'http://www.w3.org/2000/svg';
-  const steps = ['seatAsk', 'seatPick', 'seatHit'];
+  const steps = ['seatAsk', 'seatPick', 'seatHit', 'seatWalk'];
   const form = $('seatForm'), input = $('seatName'), go = $('seatGo'), msg = $('seatMsg'), svg = $('plan');
-  let plan = [], hit = null, frame = 0, run = 0;
+  let plan = [], hit = null, frame = 0, run = 0, timer = 0;
 
   // 示範用的假資料，格式和 Apps Script 回傳的一樣
   const SAMPLE = {
@@ -40,11 +40,13 @@
   const show = id => {
     run++;
     cancelAnimationFrame(frame);
+    clearTimeout(timer);
     steps.forEach(s => { $(s).hidden = s !== id; });
-    $('seat').scrollIntoView();
+    // 查到之後把那一步捲到最上面，帶路時整張平面圖都在畫面裡
+    (id === 'seatAsk' ? $('seat') : id === 'seatWalk' ? svg : $(id)).scrollIntoView();
   };
   const restart = () => { show('seatAsk'); input.value = ''; input.focus({ preventScroll: true }); };
-  document.querySelectorAll('#seat .again').forEach(b => b.addEventListener('click', restart));
+  document.querySelectorAll('#seat [data-reset]').forEach(b => b.addEventListener('click', restart));
 
   const find = async name => {
     if (demo) {
@@ -72,7 +74,7 @@
     input.blur();
     go.disabled = true;
     msg.textContent = '';
-    $('seatSay').textContent = '聞聞看⋯';
+    $('seatSay').textContent = '聞聞看';
     document.querySelector('.ruby').classList.add('look');
     try {
       const data = await find(name);
@@ -98,33 +100,70 @@
       b.addEventListener('click', () => open(g));
       return b;
     }));
+    $('pickSub').textContent = `名字相近的有 ${guests.length} 位，點一下你自己`;
     show('seatPick');
     $('seatPick').querySelector('h3').focus({ preventScroll: true });
   };
 
+  // 桌號像轉盤一樣跳幾下，愈跳愈慢，停下來時灑出彩紙
+  const COLORS = ['#dfa9c0', '#bcc7e8', '#efe1b8', '#bfd2c4', '#bda3d9'];
+  const title = t => /^\d+[A-Za-z]?$/.test(t) ? t + ' 桌' : t;
+  const roll = to => {
+    const box = $('hitTable'), pool = [...new Set(plan.flat())].filter(v => /^\d+$/.test(v));
+    box.setAttribute('aria-label', to);
+    box.classList.remove('landed');
+    const land = () => { box.textContent = to; box.classList.add('landed'); };
+    if (still || pool.length < 2) { land(); return; }
+    let n = 0, gap = 45;
+    const next = () => {
+      if (++n > 11) { land(); burst(); return; }
+      box.textContent = title(pool[Math.floor(Math.random() * pool.length)]);
+      timer = setTimeout(next, gap *= 1.13);
+    };
+    next();
+  };
+  const burst = () => {
+    $('burst').replaceChildren(...Array.from({ length: 18 }, (_, i) => {
+      const p = document.createElement('i');
+      p.style.cssText = `background:${COLORS[i % 5]};--x:${Math.round(Math.random() * 260 - 130)}px;--y:${Math.round(-40 - Math.random() * 90)}px;--r:${Math.round(Math.random() * 540 - 270)}deg;animation-delay:${(Math.random() * .15).toFixed(2)}s`;
+      return p;
+    }));
+  };
+
   const open = g => {
     hit = g;
-    $('hitName').textContent = g.name;
-    $('hitTable').textContent = /^\d+$/.test(g.table) ? g.table + ' 桌' : g.table;
-    $('hitNote').textContent = [`為你留了 ${g.seats || 1} 個位子`, g.kids ? `兒童座椅 ${g.kids} 張` : '', g.veg ? `素食 ${g.veg} 份` : ''].filter(Boolean).join('，');
+    $('hitName').textContent = $('walkName').textContent = g.name;
+    $('hitNote').replaceChildren(...[`為你留了 ${g.seats || 1} 個位子`, g.kids ? `兒童座椅 ${g.kids} 張` : '', g.veg ? `素食 ${g.veg} 份` : ''].filter(Boolean).map(t => Object.assign(document.createElement('span'), { textContent: t })));
     $('hitMates').textContent = g.mates && g.mates.length ? '同桌還有 ' + g.mates.join('、') : '';
     $('hitMates').classList.add('plain');
+    $('walkSub').textContent = `沿著腳印走到 ${title(g.table)}`;
+    // 名單上的桌號不在平面圖裡，就沒有票根可以撕
+    $('seeMap').hidden = !plan.flat().includes(g.table);
+    $('pass').classList.remove('torn');
     show('seatHit');
+    $('burst').replaceChildren();
     $('hitTable').focus({ preventScroll: true });
-    const at = draw();
-    $('seatMap').hidden = !at;
-    if (!at) return;
-    // 平面圖捲進畫面，盧比才出發
-    const mine = run, seen = new IntersectionObserver(es => {
-      if (mine !== run) seen.disconnect();
-      else if (es.some(e => e.isIntersecting)) { seen.disconnect(); walk(at); }
-    }, { threshold: .5 });
-    seen.observe(svg);
+    roll(title(g.table));
   };
+
+  const go2 = () => {
+    const at = draw();   // 先畫好，捲動的位置才算得準
+    show('seatWalk');
+    $('seatWalk').querySelector('h3').focus({ preventScroll: true });
+    if (at) walk(at);
+  };
+  $('seeMap').addEventListener('click', () => {
+    if ($('pass').classList.contains('torn')) return;
+    $('pass').classList.add('torn');
+    clearTimeout(timer);
+    timer = setTimeout(go2, still ? 0 : 750);
+  });
+  $('toPass').addEventListener('click', () => open(hit));
   $('walkAgain').addEventListener('click', () => { const at = draw(); if (at) walk(at); });
 
   /* 平面圖 */
-  const W = 60, H = 80, R = 21, PAD = 16;
+  const W = 60, H = 96, R = 27, PAD = 16, ART = 'assets/img/park/';
+  const pic = (name, x, y, w, parent = svg) => el('image', { href: `${ART}${name}.svg${still ? '#still' : ''}`, x: x - w / 2, y: y - w, width: w, height: w }, parent);
   const el = (tag, attrs, parent = svg) => {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -154,19 +193,30 @@
     const me = tables.find(t => t.v === hit.table);
     if (!me) return null;
     svg.setAttribute('viewBox', `${-PAD} ${-PAD} ${cols * W + PAD * 2} ${plan.length * H + PAD * 2}`);
-    const spots = [...areas.values()].map(a => ({ v: a.v, x: a.c0 * W + 5, y: a.r0 * H + 20, w: (a.c1 - a.c0 + 1) * W - 10, h: (a.r1 - a.r0 + 1) * H - 40 }));
+    const spots = [...areas.values()].map(a => ({ v: a.v, x: a.c0 * W + 5, y: a.r0 * H + 28, w: (a.c1 - a.c0 + 1) * W - 10, h: (a.r1 - a.r0 + 1) * H - 56 }));
+    const ground = el('g', {});
+    // 舞台是城堡，入口是彩虹大門，其他地方是米色牌子
     spots.forEach(s => {
-      const g = el('g', { class: 'spot' });
-      el('rect', { x: s.x, y: s.y, width: s.w, height: s.h, rx: 4 }, g);
-      el('text', { x: s.x + s.w / 2, y: s.y + s.h / 2 }, g).textContent = s.v;
+      const g = el('g', { class: 'spot' }), x = s.x + s.w / 2, y = s.y + s.h / 2;
+      const art = { 舞台: 'ride-ceremony', 入口: 'ride-info' }[s.v];
+      if (art) pic(art, x, y + 26, 84, g);
+      const w = art ? 52 : s.w, h = art ? 22 : s.h, cy = art ? y + 32 : y;
+      el('rect', { x: x - w / 2, y: cy - h / 2, width: w, height: h, rx: 11 }, g);
+      el('text', { x, y: cy + 1 }, g).textContent = s.v;
     });
-    tables.forEach(t => {
-      t.g = el('g', { class: 'tb' });
-      el('circle', { cx: t.x, cy: t.y, r: R }, t.g);
+    // 桌子是從上面看的條紋棚頂
+    tables.forEach((t, i) => {
+      t.g = el('g', { class: 'tb', style: `--c:${COLORS[i % 5]};animation-delay:${i * .04}s` });
+      el('circle', { cx: t.x, cy: t.y, r: R, class: 'top' }, t.g);
+      for (let k = 0; k < 6; k++) {
+        const p = a => `${(t.x + Math.cos(a) * R).toFixed(1)} ${(t.y + Math.sin(a) * R).toFixed(1)}`, a = k * Math.PI / 3;
+        el('path', { d: `M${t.x} ${t.y}L${p(a)}A${R} ${R} 0 0 1 ${p(a + Math.PI / 6)}Z` }, t.g);
+      }
+      el('circle', { cx: t.x, cy: t.y, r: 16.5, class: 'no' }, t.g);
       el('text', { x: t.x, y: t.y + 1, class: t.v.length > 2 || t.v.endsWith('桌') ? 'long' : '' }, t.g).textContent = t.v;
     });
     const d = spots.find(s => s.v === '入口');
-    return { me, tables, spots, door: d && { x: d.x + d.w / 2, y: d.y + d.h / 2 }, cols };
+    return { me, tables, spots, ground, door: d && { x: d.x + d.w / 2, y: d.y + d.h / 2 + 6 }, cols };
   };
 
   // 從入口走最近、沒有桌子擋住的直走道，到那一桌下方的橫走道，再走到桌前
@@ -174,7 +224,7 @@
     const lane = me.y + H / 2;
     if (!door) return [[me.x, lane + 1], [me.x, lane]];
     const [y0, y1] = [Math.min(door.y, lane), Math.max(door.y, lane)];
-    const free = x => tables.every(t => Math.abs(t.x - x) > R + 6 || t.y < y0 - R || t.y > y1 + R) &&
+    const free = x => tables.every(t => Math.abs(t.x - x) > R + 2 || t.y < y0 - R || t.y > y1 + R) &&
       spots.every(s => s.v === '入口' || x < s.x - 4 || x > s.x + s.w + 4 || s.y > y1 || s.y + s.h < y0);
     const xs = [door.x, ...Array.from({ length: cols * 2 + 1 }, (_, i) => i * W / 2)].sort((a, b) => Math.abs(a - door.x) - Math.abs(b - door.x));
     const x = xs.find(free) ?? door.x;
@@ -183,13 +233,19 @@
 
   const walk = at => {
     const mine = run, pts = route(at);
-    const path = el('path', { d: 'M' + pts.map(p => p.join(' ')).join('L'), class: 'trail' });
-    const paws = el('g', {}), long = path.getTotalLength();
-    const dw = 40, dh = 50, dog = el('image', { href: 'assets/img/ruby.webp', width: dw, height: dh });
+    const d = 'M' + pts.map(p => p.join(' ')).join('L');
+    // 小路鋪在桌子下面，兩旁的空位種樹
+    at.ground.replaceChildren();
+    el('path', { d, class: 'road edge' }, at.ground);
+    const path = el('path', { d, class: 'road' }, at.ground), long = path.getTotalLength();
+    const near = (x, y) => { for (let s = 0; s <= long; s += 8) { const p = path.getPointAtLength(s); if (Math.hypot(p.x - x, p.y - y) < 40) return true; } return false; };
+    plan.forEach((row, r) => { for (let c = 0; c < at.cols; c++) if (!row[c] && (c < 2 || c > at.cols - 3)) { const x = (c + .5) * W, y = (r + .5) * H; if (!near(x, y)) pic(c % 2 ? 'tree2' : 'tree1', x, y + 24, c % 2 ? 44 : 50, at.ground); } });
+    const aim = el('circle', { cx: at.me.x, cy: at.me.y, r: R + 4, class: 'aim' });
+    const paws = el('g', {}), dw = 38, dh = 47.5, dog = el('image', { href: 'assets/img/ruby.webp', width: dw, height: dh });
     const place = (s, hop) => {
       const p = path.getPointAtLength(s);
       dog.setAttribute('x', p.x - dw / 2);
-      dog.setAttribute('y', p.y + 14 - dh - hop);
+      dog.setAttribute('y', p.y + 13 - dh - hop);
     };
     let side = 1, last = 0;
     const paw = s => {
@@ -199,7 +255,24 @@
       [[0, 1, 2], [-2.6, -1.8, 1], [-.9, -3, 1], [.9, -3, 1], [2.6, -1.8, 1]].forEach(([cx, cy, r]) => el('circle', { cx, cy, r }, g));
       side = -side;
     };
-    const arrive = () => { place(long, 0); at.me.g.classList.add('me'); svg.classList.add('there'); };
+    const arrive = () => {
+      place(long, 0);
+      aim.remove();
+      at.me.g.classList.add('me');
+      svg.classList.add('there');
+      const { x, y } = at.me, end = path.getPointAtLength(long), dir = end.x < at.cols * W / 2 ? 1 : -1;
+      if (!still) {
+        el('circle', { cx: x, cy: y, r: R + 2, class: 'ring' });
+        pic('firework1', x - 40, y - 4, 46);
+        pic('firework2', x + 40, y - 4, 46);
+        [-14, 0, 14].forEach((dx, i) => el('path', { d: 'M0 4C-5 0-6-3-5-5-4-7-1-7 0-5 1-7 4-7 5-5 6-3 5 0 0 4Z', class: 'love', style: `animation-delay:${i * .15}s` }, el('g', { transform: `translate(${x + dx} ${y - R - 4}) scale(1.4)` })));
+        if (navigator.vibrate) navigator.vibrate(18);
+      }
+      const say = el('g', { class: 'say' }, el('g', { transform: `translate(${end.x + dir * 55} ${end.y - 2})` }));
+      el('path', { d: `M${-dir * 22} -4L${-dir * 33} 1L${-dir * 22} 6Z` }, say);
+      el('rect', { x: -26, y: -13, width: 52, height: 26, rx: 13 }, say);
+      el('text', { x: 0, y: 1 }, say).textContent = '到了！';
+    };
     if (still || long < 4) { for (let s = 12; s < long; s += 12) paw(s); arrive(); return; }
     place(0, 0);
     let from = 0;
