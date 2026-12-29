@@ -1,10 +1,12 @@
-/* 字型由新人選定：英文和數字用 Mansalva，名字和標題的中文用 NC-luoyan，內文用 Noto Serif TC。
+/* 字型由新人選定：英文和數字用 Mansalva，中文用 NC-luoyan（標題）和 NC-luoyan-text（內文），賓客自己輸入的字用 Noto Serif TC。
    樣式：白底、糖果色的清新遊樂園、大張照片。插圖在 assets/img/park/，是自己畫的。
    --k 是英文大字的縮放 */
 /* 名字和標題的中文手寫字，只含喜帖用到的字，見 ../fonts/README.md */
 @font-face{font-family:"NC-luoyan";src:url(../fonts/luoyan.woff2) format("woff2");font-display:swap;unicode-range:U+3400-9FFF}
+/* 內文用同一套字，筆畫較粗、字放大，小字才看得清楚 */
+@font-face{font-family:"NC-luoyan-text";src:url(../fonts/luoyan-text.woff2) format("woff2");font-display:swap;size-adjust:118%;unicode-range:U+3400-9FFF}
 :root{color-scheme:light;--ink:#3f4559;--soft:#666c80;--hair:#e4dfea;--red:#c73f68;--white:#fff;--paper:#fffdfc;--k:.47;
---serif:"Mansalva","NC-luoyan","Noto Serif TC","Songti TC",PMingLiU,serif;--hand:"Mansalva","NC-luoyan","Noto Serif TC",cursive;--script:"Mansalva",cursive;--body:"Mansalva","Noto Serif TC","Songti TC",PMingLiU,serif}
+--serif:"Mansalva","NC-luoyan","Noto Serif TC","Songti TC",PMingLiU,serif;--hand:"Mansalva","NC-luoyan","Noto Serif TC",cursive;--script:"Mansalva",cursive;--body:"Mansalva","NC-luoyan-text","Noto Serif TC","Songti TC",PMingLiU,serif}
 *{box-sizing:border-box;min-width:0;font-synthesis:none}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -79,7 +81,7 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 @media(max-height:560px) and (min-aspect-ratio:8/5){
 #home{min-height:340px;--H:max(100svh,340px);background:linear-gradient(90deg,#fff 20%,#e3f4cd 38%,#cfeaaf)}
 .names{inset:16% auto auto max(20px,env(safe-area-inset-left,0px));height:auto;background:none}
-.names .script{font-size:17px}h1{font-size:23px}.names p:last-child{width:9.5em;font-size:14px}
+.names .script{font-size:17px}h1{font-size:23px}.names p:last-child{width:11.5em;font-size:14px}
 #park{inset:0 0 0 29%;--s:min(19vw,var(--H)*.36)}
 .firework1,.firework2{display:none}
 }
@@ -162,7 +164,7 @@ dt{font-weight:600;white-space:nowrap}
 .rsvp .in{max-width:560px}
 form{display:grid;gap:28px;margin-top:28px}
 form>label{display:grid;gap:4px}
-input:not([type=radio]),textarea{width:100%;min-height:52px;padding:9px 2px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 18px/1.7 var(--body);resize:vertical}
+input:not([type=radio]),textarea{width:100%;min-height:52px;padding:9px 2px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 18px/1.7 "Mansalva","Noto Serif TC",serif;resize:vertical}
 input:not([type=radio]):focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 1px var(--red)}
 fieldset{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;border:0}
 legend{margin-bottom:8px}
@@ -205,7 +207,7 @@ legend{margin-bottom:8px}
 .times{display:grid;grid-template-columns:repeat(3,1fr);padding:.45em 0;border:solid var(--hair);border-width:1px 0}
 .times b{font:400 1.2em/1.4 var(--serif)}
 .times b+b{border-left:1px solid var(--hair)}
-.times i{display:block;font:400 .72em/1.5 var(--body);color:var(--soft)}
+.times i{display:block;font:400 .8em/1.5 var(--body)}
 @media(min-aspect-ratio:1/1){
 .ticket{flex-direction:row;width:43em;height:18.5em;font-size:min(2.13vw,4.6svh,24px)}
 .stubless{display:grid;grid-template-columns:15em 1fr;grid-template-rows:auto auto 1fr;-webkit-mask-image:radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .5px));mask-image:radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .5px))}
