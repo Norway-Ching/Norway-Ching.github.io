@@ -10,3 +10,6 @@
 | round.woff2 | 清松手寫體1 | Jason（Yu Ching Sung） |
 | flow.woff2 | 清松手寫體7 | Jason（Yu Ching Sung） |
 | casual.woff2 | 清松手寫體8 | Jason（Yu Ching Sung） |
+| luoyan.woff2 | 辰宇落雁體 1.0 | Wang Li-Yu、Liu Wei-Chen |
+
+辰宇落雁體原本缺「葳」「佈」「饗」，這裡用同一套字的部件組出來，筆畫也加粗了一點。
