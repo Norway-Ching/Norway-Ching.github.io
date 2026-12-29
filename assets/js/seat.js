@@ -23,7 +23,11 @@
     ]
   };
 
-  if (demo || CONFIG.seatEndpoint) {
+  const opens = new Date(CONFIG.seatOpensAt);
+  const [month, day] = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' }).format(opens).split('/');
+  $('seatDay').textContent = `${month} 月 ${day} 日`;
+
+  if (demo || (CONFIG.seatEndpoint && Date.now() >= opens)) {
     $('seatWait').hidden = true;
     $('seatApp').hidden = false;
     $('seatDemo').hidden = !demo;

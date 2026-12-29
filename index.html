@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f0eafa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f8cdc8'/%3E%3Cpath fill='%23c4202f' d='M4 15q12 5 24 0-3 9-7 9H11q-5 0-7-9z'/%3E%3C/svg%3E">
 <title>諾葳與怡靜的喜帖</title>
-<meta name="claude:search" content="張諾葳 Norway 與任怡靜 Ching 的電子喜帖。開場是一張遊樂園入園券，點一下撕開票根，就會看到怡起許諾幸福樂園的導覽圖。每個設施是一項內容：我們的故事、證婚、幸福收藏樂園、Dress code、婚禮資訊。Wedding invitation, amusement park map.">
+<meta name="claude:search" content="張諾葳 Norway 與任怡靜 Ching 的電子喜帖。開場是一張遊樂園入園券，點一下撕開票根，就會看到怡起許諾幸福樂園的導覽圖。每個設施是一項內容：我們的故事、婚禮資訊、幸福收藏樂園、Dress code、座位查詢。Wedding invitation, amusement park map.">
 <meta name="description" content="2027 年 5 月 2 日（日），新莊典華 北歐光境。10:30 證婚，11:30 迎賓，12:00 幸福饗宴。誠摯邀請你來參加我們的婚禮。">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/luoyan.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Noto+Serif+TC:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=29">
+<link rel="stylesheet" href="assets/css/app.css?v=30">
 <script>{const c=document.documentElement.classList,skip=new URLSearchParams(location.search).get("skip")==="1";
 /* 每次打開都從票券和導覽圖開始：不理會網址裡上次看到的段落，也不回到上次的捲動位置 */
 history.scrollRestoration="manual";if(!skip&&location.hash)history.replaceState(null,"",location.pathname+location.search);
@@ -50,7 +50,7 @@ c.add("js",skip?"open":"closed")}</script>
 <div class="guide"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比吐著舌頭探出頭來"><p class="hint">點一個設施看看</p></div>
 <!-- 園區地圖。設施由 app.js 依照 #pages 產生 -->
 <nav id="park" aria-label="DreamWorld 幸福樂園導覽圖">
-<svg class="roads tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 112V92C66 70 28 78 27 62S74 60 74 48 52 40 46 36 27 34 27 28M46 36C56 32 74 32 74 26"/><path d="M66 112V92C66 70 28 78 27 62S74 60 74 48 52 40 46 36 27 34 27 28M46 36C56 32 74 32 74 26"/></svg>
+<svg class="roads tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M68 112V94C68 74 28 86 27 62S74 60 74 48 52 40 46 36 27 34 27 28M46 36C56 32 74 32 74 26"/><path d="M68 112V94C68 74 28 86 27 62S74 60 74 48 52 40 46 36 27 34 27 28M46 36C56 32 74 32 74 26"/></svg>
 <svg class="roads wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 112V92C66 70 50 70 50 60S50 50 50 44M50 60C30 60 17 60 17 46M50 60C70 60 83 60 83 46M50 62C40 66 34 74 34 87"/><path d="M66 112V92C66 70 50 70 50 60S50 50 50 44M50 60C30 60 17 60 17 46M50 60C70 60 83 60 83 46M50 62C40 66 34 74 34 87"/></svg>
 </nav>
 </main>
@@ -61,11 +61,74 @@ c.add("js",skip?"open":"closed")}</script>
 <div id="mode" role="group" aria-label="瀏覽方式"><button type="button" id="toMap" aria-pressed="true">導覽圖</button><button type="button" id="toScroll" aria-pressed="false">往下滑</button></div>
 <nav id="menu" aria-label="設施選單"><button type="button" id="menuTab" aria-expanded="false" aria-controls="menuList">選單</button><ul id="menuList"></ul></nav>
 <div id="pages">
+<!-- 感謝的話，在所有設施前面。照片和文字都可以換。新郎、新娘的介紹收到後也接在這段下面 -->
+<div id="welcome">
+<div class="last"><img src="assets/img/walk.jpg" width="1024" height="1536" alt="諾葳和怡靜戴著墨鏡，牽手走過石造拱廊"></div>
+<section class="letter thanks"><div class="in">
+<p>謝謝你願意參與<br>我們人生中如此重要的一站。<br>期待在 2027.05.02 與您們見面，<br>一起創造屬於這一天的美好回憶。</p>
+<p class="script" lang="en">With Love,<br>Norway &amp; Ching</p>
+</div></section>
+</div>
 <article class="page" id="story">
 <div class="bar"><h2 tabindex="-1">我們的故事</h2></div>
 <header class="top"><p class="script" lang="en">Our story</p><img src="assets/img/balloons.jpg" width="1080" height="720" alt="怡靜舉著一串氣球，和諾葳戴著墨鏡對望" loading="lazy"></header>
 <div class="album"><img src="assets/img/funny.jpg" width="1200" height="800" alt="諾葳扮鬼臉，怡靜靠在旁邊大笑" loading="lazy"><img src="assets/img/red.jpg" width="1400" height="933" alt="怡靜穿著紅色蓬裙禮服，和諾葳站在山前的河灘上" loading="lazy"></div>
 <p class="soon">故事整理好，就會放在這裡。</p>
+</article>
+<!-- 婚禮資訊。導覽圖上的圖是城堡（data-ride） -->
+<article class="page" id="info" data-ride="ceremony">
+<div class="bar"><h2 tabindex="-1">婚禮資訊</h2></div>
+<header class="top"><p class="script long" lang="en">We’re getting married</p><img src="assets/img/bubbles.jpg" width="1200" height="800" alt="諾葳和怡靜在泡泡裡舉手歡呼" loading="lazy"></header>
+<section class="letter"><div class="in">
+<h2>我們要結婚啦！</h2>
+<p>人生即將解鎖新的身分，<br>希望在這個特別的日子，<br>有您們一起見證、一起歡笑、<br>一起留下美好的回憶。</p>
+<p class="script" lang="en">Norway &amp; Ching</p>
+</div></section>
+<img class="mini" src="assets/img/studio.jpg" width="1200" height="800" alt="諾葳和怡靜笑著秀出婚戒" loading="lazy">
+<section class="date"><div class="in">
+<div>
+<h2>五月二日，星期日</h2>
+<p class="lunar">農曆三月廿六</p>
+<!-- 時間有變動時，票券、這裡、Google 日曆連結、wedding.ics 和 app.js 的 weddingAt 都要改 -->
+<h3>樂園遊玩指南</h3>
+<ol class="plan"><li><b>10:30</b>證婚儀式</li><li><b>11:30</b>迎賓</li><li><b>12:00</b>幸福饗宴</li></ol>
+<div class="btns">
+<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E8%AB%BE%E8%91%B3%E8%88%87%E6%80%A1%E9%9D%9C%E7%9A%84%E5%A9%9A%E7%A6%AE&amp;dates=20270502T023000Z/20270502T070000Z&amp;details=10%3A30%20%E8%AD%89%E5%A9%9A%0A11%3A30%20%E8%BF%8E%E8%B3%93%0A12%3A00%20%E9%96%8B%E5%B8%AD&amp;location=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF%20%E5%8C%97%E6%AD%90%E5%85%89%E5%A2%83%EF%BC%8C%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF469%E8%99%9F%E9%A0%82%E6%A8%93" target="_blank" rel="noopener">Google 日曆</a>
+<a class="btn line" href="wedding.ics">Apple 行事曆</a>
+</div>
+</div>
+</div></section>
+<section class="place" id="venue"><div class="in">
+<div>
+<h2>新莊典華</h2>
+<p class="hall">北歐光境</p>
+<address>新北市新莊區中央路 469 號頂樓<br>02-8522-8555</address>
+<dl>
+<dt>捷運</dt><dd>機場捷運 A4 新莊副都心站，2 號出口步行約 3 分鐘。</dd>
+<dt>開車</dt><dd>典華 B2 停車場車位有限，也可以停宏匯廣場的付費停車場，由中央路或新北大道進出。</dd>
+<dt>公車</dt><dd>617、622、982 至「捷運新莊副都心站（中央路）」。</dd>
+</dl>
+</div>
+<!-- 位置圖。道路照 OpenStreetMap 的路網畫，新莊典華用導覽圖上的城堡標示 -->
+<div class="vmap">
+<svg viewBox="0 0 400 384" role="img" aria-label="新莊典華位置圖：在中央路上，靠近中信街口。從機場捷運新莊副都心站沿中信街走到中央路就到，旁邊是宏匯廣場。">
+<g class="edge"><path d="M135 108L206 217L213 236L219 307L219 426M86 289L116 346L125 351L209 310L228 305L437 305M296 169L299 305M397 148L430 305"/><path d="M-30 359L86 289L206 221L295 167L318 155L344 150L437 150" stroke-width="22"/><path d="M-49 226L39 167L135 108L213 64L262 49L340 38L437 25" stroke-width="28"/></g>
+<g class="lane"><path d="M135 108L206 217L213 236L219 307L219 426M86 289L116 346L125 351L209 310L228 305L437 305M296 169L299 305M397 148L430 305"/><path d="M-30 359L86 289L206 221L295 167L318 155L344 150L437 150" stroke-width="17"/><path d="M-49 226L39 167L135 108L213 64L262 49L340 38L437 25" stroke-width="23"/></g>
+<path class="rail" d="M-49 196L75 119L153 69L213 45L262 30L340 19L437 4"/><path class="rail tie" d="M-49 196L75 119L153 69L213 45L262 30L340 19L437 4"/>
+<image href="assets/img/park/tree1.svg" x="172" y="318" width="34" height="34"/><image href="assets/img/park/tree2.svg" x="196" y="326" width="30" height="30"/><image href="assets/img/park/tree1.svg" x="262" y="232" width="34" height="34"/><image href="assets/img/park/tree2.svg" x="284" y="246" width="30" height="30"/><image href="assets/img/park/tree1.svg" x="14" y="200" width="34" height="34"/><image href="assets/img/park/tree2.svg" x="46" y="184" width="28" height="28"/><image href="assets/img/park/tree1.svg" x="176" y="130" width="30" height="30"/><image href="assets/img/park/tree2.svg" x="340" y="260" width="34" height="34"/>
+<rect class="station" x="-46" y="-11" width="92" height="22" rx="7" transform="translate(69 119.600) rotate(-31)"/>
+<path class="mall" d="M301 57L365 48L376 126L311 135Z"/>
+<path class="walk" d="M116 127L143 142L194 221L155 244L151 260"/>
+<image href="assets/img/park/ride-ceremony.svg#still" x="106" y="236" width="94" height="94"/>
+<g class="street"><text transform="translate(268 53) rotate(-8)">新北大道</text><text transform="translate(262 185) rotate(-31)">中央路</text><text transform="translate(230 262)" class="s">中信街</text></g>
+<text x="12" y="38">機場捷運 A4</text><text x="12" y="62">新莊副都心站</text>
+<text x="338" y="94" text-anchor="middle">宏匯</text><text x="338" y="116" text-anchor="middle">廣場</text>
+<g class="here"><rect x="88" y="328" width="130" height="36" rx="18"/><text x="153" y="353" text-anchor="middle">新莊典華</text></g>
+</svg>
+<p class="credit">道路資料 © OpenStreetMap</p>
+<div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF469%E8%99%9F">Google 地圖</a><a class="btn line" href="tel:+886285228555">撥打電話</a></div>
+</div>
+</div></section>
 </article>
 <article class="page" id="diy">
 <div class="bar"><h2 tabindex="-1">幸福收藏樂園</h2></div>
@@ -79,28 +142,14 @@ c.add("js",skip?"open":"closed")}</script>
 <div class="bar"><h2 tabindex="-1">Dress code</h2></div>
 <div class="wait"><img src="assets/img/park/ride-dress.svg" width="140" height="140" alt=""><h2>這個設施還在佈置</h2><p>當天的穿著建議確定後，就會放在這裡。</p></div>
 </article>
-<!-- 座位查詢：程式在 assets/js/seat.js。app.js 的 seatEndpoint 填好才能真的查；?preview=seat 用假名單示範 -->
-<article class="page" id="seat">
-<div class="bar"><h2 tabindex="-1">座位查詢</h2></div>
-<div class="wait" id="seatWait"><img src="assets/img/park/ride-seat.svg" width="140" height="140" alt=""><h2>座位還在安排中</h2><p>排好之後，在這裡輸入姓名就能找到你的桌次。</p></div>
-<section class="seat" id="seatApp" hidden><div class="in">
-<p class="demo" id="seatDemo" hidden>示範畫面，名單和桌位都是假的。可以試試「王小明」或「小美」。</p>
-<div class="seat-step" id="seatAsk">
-<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint" id="seatSay">我幫你找座位</p></div>
-<form class="card" id="seatForm" novalidate>
-<label for="seatName">姓名<input id="seatName" name="name" autocomplete="off" enterkeyhint="search" maxlength="20"></label>
-<button class="btn" id="seatGo">查詢座位</button>
-<p id="seatMsg" role="status"></p>
-</form>
-</div>
-<div class="seat-step" id="seatPick" hidden><h3 tabindex="-1">是哪一位呢？</h3><div class="picks" id="seatList"></div><button class="again" type="button">重新輸入</button></div>
-<div class="seat-step" id="seatHit" hidden>
-<div class="card"><p><span class="plain" id="hitName"></span>，你好</p><p class="table-no" id="hitTable" tabindex="-1"></p><p id="hitNote"></p><p class="mates" id="hitMates"></p></div>
-<div id="seatMap" hidden><h3>跟著盧比走</h3><svg id="plan" role="img" aria-label="會場平面圖"></svg><button class="btn line" id="walkAgain" type="button">再走一次</button></div>
-<button class="again" type="button">重新查詢</button>
+<!-- 倒數和五月月曆。小婚紗照加短句收到後，接在這段下面 -->
+<section class="when" id="count"><div class="in">
+<div><h2 id="cdTitle">距離這一天還有</h2>
+<div class="cd" id="cd"><p><b data-cd="d">–</b>天</p><p><b data-cd="h">–</b>時</p><p><b data-cd="m">–</b>分</p><p><b data-cd="s">–</b>秒</p></div></div>
+<div><h2>2027 年 5 月</h2>
+<div class="cal" id="cal" role="img" aria-label="2027 年 5 月月曆，5 月 2 日星期日標示為婚期"></div>
 </div>
 </div></section>
-</article>
 <!-- 出席回覆：app.js 的 rsvpEndpoint 填好才會多出這個設施。?preview=rsvp 可以先看樣子（不會送出） -->
 <article class="page" id="rsvp" data-off>
 <div class="bar"><h2 tabindex="-1">出席回覆</h2></div>
@@ -125,57 +174,35 @@ c.add("js",skip?"open":"closed")}</script>
 </form>
 </div></section>
 </article>
-<!-- 婚禮資訊排在最後，整頁結束在感謝的話。地圖上的圖是城堡（data-ride） -->
-<article class="page" id="info" data-ride="ceremony">
-<div class="bar"><h2 tabindex="-1">婚禮資訊</h2></div>
-<header class="top"><p class="script long" lang="en">We’re getting married</p><img src="assets/img/bubbles.jpg" width="1200" height="800" alt="諾葳和怡靜在泡泡裡舉手歡呼" loading="lazy"></header>
-<section class="letter"><div class="in">
-<h2>我們要結婚啦！</h2>
-<p>人生即將解鎖新的身分，<br>希望在這個特別的日子，<br>有您們一起見證、一起歡笑、<br>一起留下美好的回憶。</p>
-<p class="script" lang="en">Norway &amp; Ching</p>
-</div></section>
-<img class="mini" src="assets/img/studio.jpg" width="1200" height="800" alt="諾葳和怡靜笑著秀出婚戒" loading="lazy">
-<section class="date"><div class="in">
-<div>
-<h2>五月二日，星期日</h2>
-<p class="lunar">農曆三月廿六</p>
-<!-- 時間有變動時，票券、這裡、Google 日曆連結、wedding.ics 和 app.js 的 weddingAt 都要改 -->
-<h3>樂園遊玩指南</h3>
-<ol class="plan"><li><b>10:30</b>證婚儀式</li><li><b>11:30</b>迎賓</li><li><b>12:00</b>幸福饗宴</li></ol>
-<div class="btns">
-<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E8%AB%BE%E8%91%B3%E8%88%87%E6%80%A1%E9%9D%9C%E7%9A%84%E5%A9%9A%E7%A6%AE&amp;dates=20270502T023000Z/20270502T070000Z&amp;details=10%3A30%20%E8%AD%89%E5%A9%9A%0A11%3A30%20%E8%BF%8E%E8%B3%93%0A12%3A00%20%E9%96%8B%E5%B8%AD&amp;location=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF%20%E5%8C%97%E6%AD%90%E5%85%89%E5%A2%83%EF%BC%8C%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF469%E8%99%9F%E9%A0%82%E6%A8%93" target="_blank" rel="noopener">Google 日曆</a>
-<a class="btn line" href="wedding.ics">Apple 行事曆</a>
+<!-- 溫馨小提醒：收到內容後填進來，拿掉 data-off 就會出現在導覽圖（彩虹大門）和選單。?preview=notes 可以先看位置 -->
+<article class="page" id="notes" data-ride="info" data-off>
+<div class="bar"><h2 tabindex="-1">溫馨小提醒</h2></div>
+<p class="soon">提醒整理好，就會放在這裡。</p>
+</article>
+<!-- 座位查詢：程式在 assets/js/seat.js。app.js 的 seatEndpoint 填好，而且到了 seatOpensAt 才能查；?preview=seat 用假名單示範 -->
+<article class="page" id="seat">
+<div class="bar"><h2 tabindex="-1">座位查詢</h2></div>
+<div class="wait" id="seatWait"><img src="assets/img/park/ride-seat.svg" width="140" height="140" alt=""><h2>婚禮前一週開放查詢</h2><p><span id="seatDay">4 月 25 日</span>起，在這裡輸入姓名就能找到你的桌次。</p></div>
+<section class="seat" id="seatApp" hidden><div class="in">
+<p class="demo" id="seatDemo" hidden>示範畫面，名單和桌位都是假的。可以試試「王小明」或「小美」。</p>
+<div class="seat-step" id="seatAsk">
+<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint" id="seatSay">我幫你找座位</p></div>
+<form class="card" id="seatForm" novalidate>
+<label for="seatName">姓名<input id="seatName" name="name" autocomplete="off" enterkeyhint="search" maxlength="20"></label>
+<button class="btn" id="seatGo">查詢座位</button>
+<p id="seatMsg" role="status"></p>
+</form>
 </div>
+<div class="seat-step" id="seatPick" hidden><h3 tabindex="-1">是哪一位呢？</h3><div class="picks" id="seatList"></div><button class="again" type="button">重新輸入</button></div>
+<div class="seat-step" id="seatHit" hidden>
+<div class="card"><p><span class="plain" id="hitName"></span>，你好</p><p class="table-no" id="hitTable" tabindex="-1"></p><p id="hitNote"></p><p class="mates" id="hitMates"></p></div>
+<div id="seatMap" hidden><h3>跟著盧比走</h3><svg id="plan" role="img" aria-label="會場平面圖"></svg><button class="btn line" id="walkAgain" type="button">再走一次</button></div>
+<button class="again" type="button">重新查詢</button>
 </div>
-<div class="cal" id="cal" role="img" aria-label="2027 年 5 月月曆，5 月 2 日星期日標示為婚期"></div>
-</div></section>
-<section class="count" id="count"><div class="in">
-<h2 id="cdTitle">距離這一天還有</h2>
-<div class="cd" id="cd"><p><b data-cd="d">–</b>天</p><p><b data-cd="h">–</b>時</p><p><b data-cd="m">–</b>分</p><p><b data-cd="s">–</b>秒</p></div>
-</div></section>
-<section class="place" id="venue"><div class="in">
-<div>
-<h2>新莊典華</h2>
-<p class="hall">北歐光境</p>
-<address>新北市新莊區中央路 469 號頂樓<br>02-8522-8555</address>
-<div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF469%E8%99%9F">地圖導航</a><a class="btn line" href="tel:+886285228555">撥打電話</a></div>
-<dl>
-<dt>捷運</dt><dd>機場捷運 A4 新莊副都心站，2 號出口步行約 3 分鐘。</dd>
-<dt>開車</dt><dd>典華 B2 停車場車位有限，也可以停宏匯廣場的付費停車場，由中央路或新北大道進出。</dd>
-<dt>公車</dt><dd>617、622、982 至「捷運新莊副都心站（中央路）」。</dd>
-</dl>
-</div>
-<iframe title="新莊典華地圖" loading="lazy" src="https://maps.google.com/maps?q=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF469%E8%99%9F&amp;hl=zh-TW&amp;output=embed"></iframe>
-</div></section>
-<div class="last"><img src="assets/img/walk.jpg" width="1024" height="1536" alt="諾葳和怡靜戴著墨鏡，牽手走過石造拱廊" loading="lazy"></div>
-<section class="letter thanks"><div class="in">
-<p>謝謝你願意參與<br>我們人生中如此重要的一站。<br>期待在 2027.05.02 與您們見面，<br>一起創造屬於這一天的美好回憶。</p>
-<p class="script" lang="en">With Love,<br>Norway &amp; Ching</p>
 </div></section>
 </article>
 </div>
-<script src="assets/js/app.js?v=25"></script>
-<script src="assets/js/seat.js?v=3"></script>
-<!-- 選字型用，定案後刪掉這行 -->
+<script src="assets/js/app.js?v=26"></script>
+<script src="assets/js/seat.js?v=4"></script>
 </body>
 </html>

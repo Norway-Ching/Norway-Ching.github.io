@@ -11,8 +11,9 @@ const CONFIG = {
   // 出席回覆的 Google Apps Script 網址。空白時，不會出現「出席回覆」設施
   rsvpEndpoint: '',
 
-  // 座位查詢的 Google Apps Script 網址。空白時，座位查詢頁只寫「座位還在安排中」
-  seatEndpoint: ''
+  // 座位查詢的 Google Apps Script 網址。空白時，或還沒到 seatOpensAt，頁面只寫「婚禮前一週開放查詢」
+  seatEndpoint: '',
+  seatOpensAt: '2027-04-25T00:00:00+08:00'
 };
 
 const $ = id => document.getElementById(id);
@@ -35,14 +36,15 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 園區地圖：依照 #pages 裡的 article 產生設施 */
 {
   if (CONFIG.rsvpEndpoint || query.get('preview') === 'rsvp') $('rsvp').removeAttribute('data-off');
-  document.querySelectorAll('.page[data-off]').forEach(p => p.remove());
+  document.querySelectorAll('.page[data-off]').forEach(p => { if (p.id !== query.get('preview')) p.remove(); });
 
   const park = $('park'), home = $('home');
   const rideOf = page => page.dataset.ride || page.id;
   const pages = [...document.querySelectorAll('.page')];
   const art = 'assets/img/park/';
-  // 彩虹大門是裝飾，也佔一個位置
-  park.classList.add(pages.length > 5 ? 'seven' : 'six');
+  // 彩虹大門是「溫馨小提醒」。還沒有內容時當裝飾，也佔一個位置
+  const gate = pages.some(p => p.id === 'notes');
+  park.classList.add($('rsvp') ? 'seven' : 'six');
 
   const spots = pages.map(page => {
     const b = document.createElement('button');
@@ -57,7 +59,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
   // 樹、噴水池、氣球和煙火，只是裝飾。位置在 app.css
-  [['tree1', 3], ['tree2', 4], ['parasol', 1], ['fountain', 1], ['balloon1', 1], ['balloon2', 1], ['firework1', 1], ['firework2', 1], ['ride-info', 1]].forEach(([name, n]) => {
+  [['tree1', 3], ['tree2', 4], ['parasol', 1], ['fountain', 1], ['balloon1', 1], ['balloon2', 1], ['firework1', 1], ['firework2', 1], ['ride-info', gate ? 0 : 1]].forEach(([name, n]) => {
     for (let i = 1; i <= n; i++) {
       const d = new Image();
       d.src = `${art}${name}.svg`;
@@ -75,7 +77,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     else location.hash = page.id;
   };
   const menu = $('menu'), tab = $('menuTab'), list = $('menuList');
-  let last = pages[0];
+  const welcome = $('welcome');
+  let last = welcome;
   const fold = open => {
     menu.classList.toggle('open', open);
     tab.setAttribute('aria-expanded', open);
@@ -107,18 +110,19 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mark = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const i = pages.indexOf(e.target);
-    if (i >= 0) last = pages[i];
-    root.classList.toggle('reading', i >= 0);
-    $('toMap').setAttribute('aria-pressed', i < 0);
-    $('toScroll').setAttribute('aria-pressed', i >= 0);
+    const away = e.target !== home;
+    if (away) last = e.target;
+    root.classList.toggle('reading', away);
+    $('toMap').setAttribute('aria-pressed', !away);
+    $('toScroll').setAttribute('aria-pressed', away);
     links.forEach((a, n) => { if (n === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    if (i < 0) fold(false);
+    if (!away) fold(false);
   }), { rootMargin: '-45% 0px -54%' });
-  [home, ...pages].forEach(el => mark.observe(el));
+  [home, welcome, $('count'), ...pages].forEach(el => mark.observe(el));
   // 導覽圖滑出畫面後先停下動畫，省電
   new IntersectionObserver(es => home.classList.toggle('rest', !es[0].isIntersecting)).observe(home);
   // 手機的「上一頁」：回到上一個看的段落，或回到導覽圖
-  const at = () => pages.find(p => '#' + p.id === location.hash);
+  const at = () => [welcome, $('count'), ...pages].find(p => '#' + p.id === location.hash);
   addEventListener('popstate', () => { if (at()) at().scrollIntoView(); else scrollTo(0, 0); });
   const start = at();
   if (start) start.scrollIntoView({ behavior: 'instant' });
