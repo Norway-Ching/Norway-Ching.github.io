@@ -9,9 +9,9 @@
 - `wedding.ics`：Apple 行事曆檔
 - `og.jpg`：分享到 LINE 時的預覽圖
 
-開場是票券，點一下撕開後是園區地圖，往下滑依序是感謝的話、我們的故事、婚禮資訊（含位置圖）、幸福收藏樂園、Dress code、倒數和月曆、溫馨小提醒（有內容才出現）、座位查詢；側邊有選單，下方可以切換「導覽圖／往下滑」。每次打開都從票券開始。`index.html` 裡 `#pages` 的每個 `article` 就是地圖上的一個設施。要加設施：複製一段 `article`，在 `app.css` 加一條 `.at-id`（位置和顏色），圖放 `assets/img/park/ride-id.svg`。`data-ride` 可以指定用另一張圖（婚禮資訊用城堡）。換照片：用同樣檔名蓋掉 `assets/img/` 裡的照片就好。插圖是 `assets/img/park/` 的 SVG，由同資料夾的 `art.js` 畫出來。
+開場是票券，點一下撕開後是園區地圖，往下滑依序是感謝的話、我們的故事、婚禮資訊（含位置圖）、幸福收藏樂園、Dress code、倒數和月曆、溫馨小提醒、座位查詢；側邊有選單，下方可以切換「導覽圖／往下滑」。每次打開都從票券開始。`index.html` 裡 `#pages` 的每個 `article` 就是地圖上的一個設施。要加設施：複製一段 `article`，在 `app.css` 加一條 `.at-id`（位置和顏色），圖放 `assets/img/park/ride-id.svg`。`data-ride` 可以指定用另一張圖（婚禮資訊用城堡）。換照片：用同樣檔名蓋掉 `assets/img/` 裡的照片就好。插圖是 `assets/img/park/` 的 SVG，由同資料夾的 `art.js` 畫出來。
 
-看版面用的網址參數：`?skip=1` 跳過開場票券，`?preview=rsvp` 預覽出席回覆表單（不會送出），`?preview=notes` 預覽溫馨小提醒的位置，`?preview=seat#seat` 用假名單示範座位查詢。
+看版面用的網址參數：`?skip=1` 跳過開場票券，`?preview=rsvp` 預覽出席回覆表單（不會送出），`?preview=seat#seat` 用假名單示範座位查詢。
 
 座位查詢（`assets/js/seat.js`）：名單放在雲端硬碟的「座位表.xlsx」，不在這個 repo 裡。Google Apps Script 讀那個檔案，只回傳查到的賓客，網址填在 `app.js` 的 `seatEndpoint`；空白時，或還沒到 `seatOpensAt`（2027/4/25），頁面只寫「婚禮前一週開放查詢」。平面圖是 Excel 的「平面圖」工作表，一格是會場的一個位置。
 

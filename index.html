@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f0eafa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f8cdc8'/%3E%3Cpath fill='%23c4202f' d='M4 15q12 5 24 0-3 9-7 9H11q-5 0-7-9z'/%3E%3C/svg%3E">
 <title>諾葳與怡靜的喜帖</title>
-<meta name="claude:search" content="張諾葳 Norway 與任怡靜 Ching 的電子喜帖。開場是一張遊樂園入園券，點一下撕開票根，就會看到怡起許諾幸福樂園的導覽圖。每個設施是一項內容：我們的故事、婚禮資訊、幸福收藏樂園、Dress code、座位查詢。Wedding invitation, amusement park map.">
+<meta name="claude:search" content="張諾葳 Norway 與任怡靜 Ching 的電子喜帖。開場是一張遊樂園入園券，點一下撕開票根，就會看到怡起許諾幸福樂園的導覽圖。每個設施是一項內容：我們的故事、婚禮資訊、幸福收藏樂園、Dress code、溫馨小提醒、座位查詢。Wedding invitation, amusement park map.">
 <meta name="description" content="2027 年 5 月 2 日（日），新莊典華 北歐光境。10:30 證婚，11:30 迎賓，12:00 幸福饗宴。誠摯邀請你來參加我們的婚禮。">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -174,10 +174,10 @@ c.add("js",skip?"open":"closed")}</script>
 </form>
 </div></section>
 </article>
-<!-- 溫馨小提醒：收到內容後填進來，拿掉 data-off 就會出現在導覽圖（彩虹大門）和選單。?preview=notes 可以先看位置 -->
-<article class="page" id="notes" data-ride="info" data-off>
+<!-- 溫馨小提醒，導覽圖上的圖是彩虹大門（data-ride）。收到內容後換掉 .wait 那段 -->
+<article class="page" id="notes" data-ride="info">
 <div class="bar"><h2 tabindex="-1">溫馨小提醒</h2></div>
-<p class="soon">提醒整理好，就會放在這裡。</p>
+<div class="wait"><img src="assets/img/park/ride-info.svg" width="140" height="140" alt=""><h2>這個設施還在佈置</h2><p>提醒整理好，就會放在這裡。</p></div>
 </article>
 <!-- 座位查詢：程式在 assets/js/seat.js。app.js 的 seatEndpoint 填好，而且到了 seatOpensAt 才能查；?preview=seat 用假名單示範 -->
 <article class="page" id="seat">
