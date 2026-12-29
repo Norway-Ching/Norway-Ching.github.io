@@ -40,18 +40,24 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.page[data-off]').forEach(p => p.remove());
 
   const park = $('park'), home = $('home');
-  // 往下滑時，婚禮資訊（結尾有感謝的話）排在最後
-  if (onePage) $('pages').append($('info'));
+  // 往下滑時，證婚併進婚禮資訊，城堡就是婚禮資訊；婚禮資訊（結尾有感謝的話）排在最後
+  if (onePage) {
+    $('ceremony').remove();
+    $('pages').append($('info'));
+  }
+  const rideOf = page => onePage && page.id === 'info' ? 'ceremony' : page.id;
   const pages = [...document.querySelectorAll('.page')];
   const art = 'assets/img/park/';
   let current = null, pushed = false, resting;
-  if (pages.length > 5) park.classList.add(pages.length > 6 ? 'seven' : 'six');
+  // 往下滑時，彩虹大門是裝飾，也佔一個位置
+  const places = pages.length + (onePage ? 1 : 0);
+  if (places > 5) park.classList.add(places > 6 ? 'seven' : 'six');
 
   const spots = pages.map(page => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'ride at-' + page.id;
-    const ride = `<img src="${art}ride-${page.id}.svg" width="140" height="140" alt="">`;
+    b.className = 'ride at-' + rideOf(page);
+    const ride = `<img src="${art}ride-${rideOf(page)}.svg" width="140" height="140" alt="">`;
     b.innerHTML = (page.id === 'story' ? `<i class="big"><img class="turn" src="${art}rim.svg" width="220" height="220" alt="">${ride}<img class="face" src="assets/img/funny.jpg" width="1200" height="800" alt=""></i>` : ride) + '<span></span>';
     b.lastChild.textContent = page.querySelector('h2').textContent;
     b.addEventListener('click', () => {
@@ -65,7 +71,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
   // 樹、噴水池、氣球和煙火，只是裝飾。位置在 app.css
-  [['tree1', 3], ['tree2', 4], ['parasol', 1], ['fountain', 1], ['balloon1', 1], ['balloon2', 1], ['firework1', 1], ['firework2', 1]].forEach(([name, n]) => {
+  [['tree1', 3], ['tree2', 4], ['parasol', 1], ['fountain', 1], ['balloon1', 1], ['balloon2', 1], ['firework1', 1], ['firework2', 1], ...(onePage ? [['ride-info', 1]] : [])].forEach(([name, n]) => {
     for (let i = 1; i <= n; i++) {
       const d = new Image();
       d.src = `${art}${name}.svg`;
@@ -94,7 +100,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const links = pages.map(page => {
       const li = document.createElement('li'), a = document.createElement('a'), img = new Image(70, 70);
       a.href = '#' + page.id;
-      img.src = `${art}ride-${page.id}.svg#still`;
+      img.src = `${art}ride-${rideOf(page)}.svg#still`;
       img.alt = '';
       if (page.id === 'story') img.className = 'wheel';
       a.append(img, page.querySelector('h2').textContent);
@@ -127,7 +133,10 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     [home, ...pages].forEach(el => mark.observe(el));
     // 導覽圖滑出畫面後先停下動畫，省電
     new IntersectionObserver(es => home.classList.toggle('rest', !es[0].isIntersecting)).observe(home);
-    const start = pages.find(p => '#' + p.id === location.hash);
+    // 手機的「上一頁」：回到上一個看的段落，或回到導覽圖
+    const at = () => pages.find(p => '#' + p.id === location.hash);
+    addEventListener('popstate', () => { if (at()) at().scrollIntoView(); else scrollTo(0, 0); });
+    const start = at();
     if (start) start.scrollIntoView({ behavior: 'instant' });
   }
 

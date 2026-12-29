@@ -60,9 +60,11 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 #park.six{--s:min(32vw,var(--H)*.168)}
 .six .at-story{--py:27}.six .at-ceremony{--py:25}.six .at-diy{--py:52}.six .at-dress{--py:51}.six .at-info{--px:70;--py:80}
 .seven .at-seat{--px:24;--py:79}
+.ride-info{--w:1;--px:65;--py:76}
 /* 七個設施（座位查詢和出席回覆都在） */
 #park.seven{--s:min(29vw,var(--H)*.146)}
 .seven .at-story{--py:24}.seven .at-ceremony{--py:21}.seven .at-diy{--py:44}.seven .at-dress{--py:41}.seven .at-rsvp{--px:26;--py:64}.seven .at-info{--px:72;--py:63}.seven .at-seat{--px:68;--py:85}
+.seven .ride-info{--px:72;--py:59}
 .deco{left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--s)*var(--w));transform:translate(-50%,-100%);pointer-events:none}
 /* 設施的動作寫在各自的 SVG 裡（art.js），氣球在這裡飄。票券或設施頁蓋住地圖時先停下來，省電 */
 .closed #home,#home.rest{visibility:hidden}
@@ -79,7 +81,7 @@ h1{font:400 clamp(21px,min(6vw,var(--H)*.038),32px)/1.5 var(--hand);white-space:
 #park.six{--s:min(20vw,var(--H)*.33)}.six .at-story{--py:46}.six .at-ceremony{--py:42}.six .at-diy{--py:46}.six .at-dress{--py:90}.six .at-info{--px:66;--py:90}
 .roads.tall{display:none}.roads.wide{display:block}
 .roads path{stroke-width:44px}.roads path+path{stroke-width:34px}
-.at-story{--px:17;--py:46}.at-ceremony{--px:50;--py:42}.at-diy{--px:83;--py:46}.at-dress{--px:34;--py:90}.at-info{--px:66;--py:90}.at-rsvp{--px:88;--py:92}.at-seat{--px:88;--py:92}
+.at-story{--px:17;--py:46}.at-ceremony{--px:50;--py:42}.at-diy{--px:83;--py:46}.at-dress{--px:34;--py:90}.at-info{--px:66;--py:90}.at-rsvp{--px:88;--py:92}.at-seat{--px:88;--py:92}.ride-info,.seven .ride-info{--px:66;--py:85}
 .seven .at-diy{--py:46}.seven .at-story{--py:46}.seven .at-ceremony{--py:42}.seven .at-dress{--px:36;--py:90}.seven .at-info{--px:62;--py:90}.seven .at-rsvp{--px:12;--py:92}.seven .at-seat{--px:88;--py:92}#park.seven{--s:min(18vw,var(--H)*.31)}
 .tree1.n1{--px:4;--py:48}.tree1.n2{--px:96;--py:60}.tree1.n3{--px:34;--py:36}
 .tree2.n1{--px:97;--py:40}.tree2.n2{--px:5;--py:72}.tree2.n3{--px:78;--py:78}.tree2.n4{--px:67;--py:38}
@@ -240,6 +242,14 @@ legend{margin-bottom:8px}
 .scroll .page{padding-bottom:40px}
 .scroll #info{padding-bottom:110px}
 .scroll .wait{min-height:0;padding:48px 28px 56px}
+.mini{display:none}
+/* 照片縮小，四邊慢慢淡出 */
+.scroll .top img,.scroll .album img,.scroll .mini,.scroll .last img{--f:#0000,#000 15%,#000 85%,#0000;display:block;width:74vw;max-height:none;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,var(--f)),linear-gradient(var(--f));-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,var(--f)),linear-gradient(var(--f));mask-composite:intersect}
+.scroll .album{gap:20px;padding-top:28px}
+.scroll .album img:nth-child(n){width:64vw}
+.scroll .mini{width:64vw}
+.scroll .mini+.date{padding-top:44px}
+.scroll .last img{width:56vw}
 .scroll .hint{margin-bottom:62px}
 .open.scroll #mode,.opening.scroll #mode{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;padding:3px;border:1px solid var(--violet);border-radius:99px;background:var(--white)}
 #mode button{min-height:40px;padding:2px 14px;border:0;border-radius:99px;background:none;font-size:16px;line-height:1.4;white-space:nowrap;cursor:pointer}
@@ -262,9 +272,11 @@ legend{margin-bottom:8px}
 .scroll #pages{padding-left:204px;background:var(--paper)}
 }
 @media(min-width:760px){
-.scroll .top img{width:min(100% - 56px,560px);max-height:52vh}
-.scroll .album{width:min(100% - 56px,680px);gap:24px}
-.scroll .last img{width:min(100% - 56px,360px)}
+.scroll .top img{width:440px}
+.scroll .album{grid-template-columns:1fr 1fr;width:min(100% - 56px,640px);margin:auto;gap:20px}
+.scroll .album img:nth-child(n){width:100%}
+.scroll .mini{width:360px}
+.scroll .last img{width:280px}
 }
 
 /* 開場票券。所有尺寸用 em，跟著 .ticket 的字級一起縮放 */

@@ -20,8 +20,11 @@
 <link rel="preload" href="assets/fonts/luoyan.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Noto+Serif+TC:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=27">
-<script>document.documentElement.classList.add("js",/[?&]skip=1/.test(location.search)||location.hash?"open":"closed");if(/[?&]scroll=1/.test(location.search))document.documentElement.classList.add("scroll")</script>
+<link rel="stylesheet" href="assets/css/app.css?v=28">
+<script>{const q=new URLSearchParams(location.search),c=document.documentElement.classList,skip=q.get("skip")==="1";
+/* 往下滑的版本每次打開都從票券和導覽圖開始：不理會網址裡上次看到的段落，也不回到上次的捲動位置 */
+if(q.get("scroll")==="1"){c.add("scroll");history.scrollRestoration="manual";if(!skip&&location.hash)history.replaceState(null,"",location.pathname+location.search)}
+c.add("js",skip||location.hash?"open":"closed")}</script>
 </head>
 <body>
 <!-- 開場：遊樂園入園券，點一下撕開票根。網址加 ?skip=1 可以直接看園區地圖 -->
@@ -90,6 +93,7 @@
 <p>人生即將解鎖新的身分，<br>希望在這個特別的日子，<br>有您們一起見證、一起歡笑、<br>一起留下美好的回憶。</p>
 <p class="script" lang="en">Norway &amp; Ching</p>
 </div></section>
+<img class="mini" src="assets/img/studio.jpg" width="1200" height="800" alt="諾葳和怡靜笑著秀出婚戒" loading="lazy">
 <section class="date"><div class="in">
 <div>
 <h2>五月二日，星期日</h2>
@@ -175,7 +179,7 @@
 </div></section>
 </article>
 </div>
-<script src="assets/js/app.js?v=23"></script>
+<script src="assets/js/app.js?v=24"></script>
 <script src="assets/js/seat.js?v=2"></script>
 <!-- 選字型用，定案後刪掉這行 -->
 </body>
