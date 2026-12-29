@@ -11,7 +11,7 @@
 
 開場是票券，點一下撕開後是園區地圖。`index.html` 裡 `#pages` 的每個 `article` 就是地圖上的一個設施。要加設施：複製一段 `article`，在 `app.css` 加一條 `.at-id`（位置和顏色），圖放 `assets/img/park/ride-id.svg`。每個設施都有自己的網址，例如 `#info`。插圖是 `assets/img/park/` 的 SVG，由同資料夾的 `art.js` 畫出來。
 
-看版面用的網址參數：`?skip=1` 跳過開場票券，`?preview=rsvp` 預覽出席回覆表單（不會送出），`?fonts=1` 叫出選字型的工具列。三種搭配並排的對照在 https://norway-ching.github.io/fonts/ 。
+看版面用的網址參數：`?skip=1` 跳過開場票券，`?preview=rsvp` 預覽出席回覆表單（不會送出）。
 
 婚禮時間有變動時要改：`index.html` 的票券、證婚設施、婚禮資訊的時間表和 Google 日曆連結，還有 `wedding.ics` 和 `app.js` 的 `weddingAt`。行事曆的結束時間 15:00 是估計值。
 
@@ -19,4 +19,4 @@
 
 這個 repo 是公開的，請不要放賓客名單、私人電話或住家地址。
 
-`new/` 只是把之前給新人看的網址轉到首頁。
+`new/` 和 `fonts/` 只是把之前給新人看的網址轉到首頁。

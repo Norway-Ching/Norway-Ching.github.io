@@ -1,15 +1,16 @@
-/* 英文和數字一律用 Mansalva（新人選的 C4）。
+/* 字型由新人選定：英文和數字用 Mansalva，名字和標題的中文用 NC-luoyan，內文用 Noto Serif TC。
    樣式：白底、糖果色的清新遊樂園、大張照片。插圖在 assets/img/park/，是自己畫的。
    --k 是英文大字的縮放 */
+/* 名字和標題的中文手寫字，只含喜帖用到的字，見 ../fonts/README.md */
+@font-face{font-family:"NC-luoyan";src:url(../fonts/luoyan.woff2) format("woff2");font-display:swap;unicode-range:U+3400-9FFF}
 :root{color-scheme:light;--ink:#3f4559;--soft:#666c80;--hair:#e4dfea;--red:#c73f68;--white:#fff;--paper:#fffdfc;--k:.47;
---serif:"Mansalva","Noto Serif TC","Songti TC",PMingLiU,serif;--hand:"Mansalva","Iansui","Noto Serif TC",cursive;--script:"Mansalva",cursive;--body:"Mansalva","Noto Serif TC","Songti TC",PMingLiU,serif}
+--serif:"Mansalva","NC-luoyan","Noto Serif TC","Songti TC",PMingLiU,serif;--hand:"Mansalva","NC-luoyan","Noto Serif TC",cursive;--script:"Mansalva",cursive;--body:"Mansalva","Noto Serif TC","Songti TC",PMingLiU,serif}
 *{box-sizing:border-box;min-width:0;font-synthesis:none}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.95 var(--body);overflow-x:clip}
 h1,h2,p,dl,dd,ol{margin:0;padding:0}
-h1,h2{font-family:var(--serif);font-weight:600;line-height:1.4}
-.fonts h1,.fonts h2{font-weight:400}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.4}
 h2{font-size:28px}
 img{display:block;width:100%;height:auto}
 .script{font-family:var(--script);font-weight:400;color:var(--red);line-height:1.3;white-space:nowrap}
@@ -225,16 +226,3 @@ legend{margin-bottom:8px}
 @keyframes tear{0%{transform:none;animation-timing-function:ease-in}35%{transform:rotate(-9deg);animation-timing-function:ease-in}100%{transform:translate(-3em,34em) rotate(-48deg)}}
 @keyframes lift{to{transform:translateY(-4em) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.turn,.guide img,.stub,.stubless,.js .page.grow{animation:none!important}#env{transition-delay:0s}}
-
-/* 選字型工具列（?fonts=1 才會出現，見 ../js/fonts.js） */
-#fontbar{position:fixed;inset:auto 0 0;z-index:30;padding:10px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--white);border-top:1px solid var(--hair);text-align:center}
-#fontbar div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:auto}
-#fontbar button{min-height:48px;padding:3px 4px;border:1px solid var(--hair);background:none;font-size:clamp(14px,4.2vw,18px);line-height:1.25;white-space:nowrap;cursor:pointer}
-#fontbar button b{display:block;font-size:17px}
-#fontbar button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
-#fontbar p{margin-top:6px;font-size:min(14px,4vw);white-space:nowrap;line-height:1.4}
-#fontbar a{color:inherit}
-.fonts #env{padding-bottom:104px}
-.fonts .ticket{font-size:min(4.6vw,(100svh - 124px)/35.4,20px)}
-.fonts .next{padding-bottom:144px}
-@media(min-aspect-ratio:1/1){#fontbar div{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}.fonts #env{padding-bottom:104px}.fonts .ticket{font-size:min(2.13vw,(100svh - 130px)/19,24px)}}
