@@ -66,6 +66,10 @@
     });
     const data = await res.json();
     if (!data.ok) throw new Error('lookup failed');
+    // Google 存過的 Excel 會把 5 寫成 5.0，這裡改回來
+    const whole = v => String(v).replace(/^(\d+)\.0+$/, '$1');
+    data.guests.forEach(g => { ['name', 'table', 'note'].forEach(k => { g[k] = whole(g[k] ?? ''); }); });
+    data.plan = (data.plan || []).map(r => r.map(whole));
     return data;
   };
 
