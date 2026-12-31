@@ -30,7 +30,10 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tear = () => {
     if (!root.classList.contains('closed')) return;
     root.classList.replace('closed', 'opening');
-    setTimeout(() => root.classList.replace('opening', 'open'), still ? 750 : 1750);
+    const show = () => root.classList.replace('opening', 'open');
+    // 盧比跳上來把票咬破，再跳上去拉繩子開布幕
+    if (still) { $('curtain').hidden = true; setTimeout(show, 750); }
+    else curtain(show);
   };
   $('env').addEventListener('click', tear);
   $('env').addEventListener('pointerup', tear);

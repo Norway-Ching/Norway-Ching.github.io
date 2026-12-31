@@ -20,14 +20,14 @@
 <link rel="preload" href="assets/fonts/luoyan.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/luoyan-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Noto+Serif+TC:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=33">
+<link rel="stylesheet" href="assets/css/app.css?v=34">
 <script>{const c=document.documentElement.classList,skip=new URLSearchParams(location.search).get("skip")==="1";
 /* 每次打開都從票券和導覽圖開始：不理會網址裡上次看到的段落，也不回到上次的捲動位置 */
 history.scrollRestoration="manual";if(!skip&&location.hash)history.replaceState(null,"",location.pathname+location.search);
 c.add("js",skip?"open":"closed")}</script>
 </head>
 <body>
-<!-- 開場：遊樂園入園券，點一下撕開票根。網址加 ?skip=1 可以直接看園區地圖 -->
+<!-- 開場：遊樂園入園券，點一下，盧比會來撕票。網址加 ?skip=1 可以直接看園區地圖 -->
 <button id="env" type="button" aria-label="撕開票根，進入喜帖">
 <span class="ticket">
 <span class="stubless">
@@ -44,6 +44,21 @@ c.add("js",skip?"open":"closed")}</script>
 <span class="stub"><i>盛大開園 GRAND OPENING</i><b>輕觸撕票</b><span class="code"></span></span>
 </span>
 </button>
+
+<!-- 開場布幕，程式在 assets/js/curtain.js -->
+<div id="curtain" aria-hidden="true">
+<canvas id="cloth"></canvas>
+<div class="val"><svg width="2400" height="70" viewBox="0 0 2400 70"><path d="M0 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M40 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M80 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M120 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M160 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M200 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M240 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M280 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M320 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M360 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M400 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M440 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M480 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M520 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M560 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M600 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M640 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M680 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M720 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M760 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M800 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M840 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M880 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M920 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M960 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1000 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1040 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1080 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1120 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1160 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1200 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1240 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1280 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1320 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1360 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1400 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1440 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1480 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1520 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1560 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1600 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1640 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1680 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1720 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1760 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1800 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1840 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1880 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M1920 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M1960 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M2000 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M2040 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M2080 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M2120 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M2160 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M2200 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M2240 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M2280 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/><path d="M2320 0h40v46a20 20 0 0 1-40 0z" fill="#dfa9c0"/><path d="M2360 0h40v46a20 20 0 0 1-40 0z" fill="#fdfbff"/></svg><b>怡起許諾幸福樂園</b></div>
+</div>
+<!-- 盧比、票根、繩子，蓋在票和布幕上面。盧比是同一天拍的兩張照片：張大嘴跳起來、咬住東西 -->
+<div id="act" aria-hidden="true">
+<img class="leap" src="assets/img/ruby-jump.webp" width="620" height="1356" alt="">
+<img class="bite" src="assets/img/ruby-pull.webp" width="620" height="992" alt="">
+<svg id="rope"><path class="r1"/><path class="r2"/><g><circle r="8" fill="#d3bd86"/><path d="M-7 5C-12 22-13 34-14 44Q0 50 14 44C13 34 12 22 7 5Z" fill="#c9ac6a"/><path d="M-6 14-8 43M0 12V46M6 14 8 43" stroke="#f1e2b6" stroke-width="2" fill="none"/><path d="M-9 9Q0 14 9 9" stroke="#98304a" stroke-width="4" fill="none"/></g></svg>
+<div id="scrap"></div>
+<img class="bite jaw" src="assets/img/ruby-pull.webp" width="620" height="992" alt="">
+<canvas id="bits"></canvas>
+</div>
 
 <main id="home">
 <div class="names"><p class="script" lang="en">Norway &amp; Ching DreamWorld</p><h1>怡起許諾幸福樂園</h1><p>張諾葳 &amp; 任怡靜　2027.05.02 盛大開園</p></div>
@@ -188,7 +203,7 @@ c.add("js",skip?"open":"closed")}</script>
 <p class="demo" id="seatDemo" hidden>示範畫面，名單和桌位都是假的。可以試試「王小明」或「小美」。</p>
 <!-- 1 輸入姓名：遊樂園的小攤，盧比從棚頂探頭 -->
 <div class="seat-step" id="seatAsk">
-<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint"><span id="seatSay">我幫你找座位</span><i class="dots" aria-hidden="true"><i></i><i></i><i></i></i></p><img class="float" src="assets/img/park/balloon1.svg" width="140" height="140" alt=""></div>
+<div class="ruby"><img src="assets/img/ruby.webp" width="360" height="450" alt="柴犬盧比"><p class="hint"><span id="seatSay">我幫你找座位</span><i class="dots" aria-hidden="true"><i></i><i></i><i></i></i></p><img class="float" src="assets/img/park/balloon1.svg" width="620" height="992" alt=""></div>
 <form class="card booth" id="seatForm" novalidate>
 <label for="seatName">姓名<input id="seatName" name="name" autocomplete="off" enterkeyhint="search" maxlength="20"></label>
 <button class="btn" id="seatGo">查詢座位</button>
@@ -215,7 +230,8 @@ c.add("js",skip?"open":"closed")}</script>
 </div></section>
 </article>
 </div>
-<script src="assets/js/app.js?v=29"></script>
+<script src="assets/js/curtain.js?v=1"></script>
+<script src="assets/js/app.js?v=30"></script>
 <script src="assets/js/seat.js?v=8"></script>
 </body>
 </html>

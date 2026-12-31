@@ -9,7 +9,7 @@
 - `wedding.ics`：Apple 行事曆檔
 - `og.jpg`：分享到 LINE 時的預覽圖
 
-開場是票券，點一下撕開後是園區地圖，往下滑依序是感謝的話、我們的故事、婚禮資訊（含位置圖）、幸福收藏樂園、Dress code、倒數和月曆、溫馨小提醒、座位查詢；側邊有選單，下方可以切換「導覽圖／往下滑」。每次打開都從票券開始。`index.html` 裡 `#pages` 的每個 `article` 就是地圖上的一個設施。要加設施：複製一段 `article`，在 `app.css` 加一條 `.at-id`（位置和顏色），圖放 `assets/img/park/ride-id.svg`。`data-ride` 可以指定用另一張圖（婚禮資訊用城堡）。換照片：用同樣檔名蓋掉 `assets/img/` 裡的照片就好。插圖是 `assets/img/park/` 的 SVG，由同資料夾的 `art.js` 畫出來。
+開場是票券，點一下，柴犬盧比會跳上來咬掉票根，再跳上去拉繩子打開布幕（約 5 秒，`assets/js/curtain.js`，點一下可以跳過），後面是園區地圖，往下滑依序是感謝的話、我們的故事、婚禮資訊（含位置圖）、幸福收藏樂園、Dress code、倒數和月曆、溫馨小提醒、座位查詢；側邊有選單，下方可以切換「導覽圖／往下滑」。每次打開都從票券開始。`index.html` 裡 `#pages` 的每個 `article` 就是地圖上的一個設施。要加設施：複製一段 `article`，在 `app.css` 加一條 `.at-id`（位置和顏色），圖放 `assets/img/park/ride-id.svg`。`data-ride` 可以指定用另一張圖（婚禮資訊用城堡）。換照片：用同樣檔名蓋掉 `assets/img/` 裡的照片就好。插圖是 `assets/img/park/` 的 SVG，由同資料夾的 `art.js` 畫出來。
 
 看版面用的網址參數：`?skip=1` 跳過開場票券，`?preview=rsvp` 預覽出席回覆表單（不會送出），`?preview=seat#seat` 用假名單示範座位查詢。
 
