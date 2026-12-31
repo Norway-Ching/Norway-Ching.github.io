@@ -54,6 +54,10 @@
       const same = SAMPLE.guests.filter(g => g.name === name);
       return { ok: true, guests: same.length ? same : SAMPLE.guests.filter(g => name.length > 1 && g.name.includes(name)), plan: SAMPLE.plan };
     }
+    return ask(name);
+  };
+
+  const ask = async name => {
     // 用 text/plain 送，Apps Script 才不會被瀏覽器的跨網域檢查擋下
     const res = await fetch(CONFIG.seatEndpoint, {
       method: 'POST',
@@ -64,6 +68,15 @@
     if (!data.ok) throw new Error('lookup failed');
     return data;
   };
+
+  // 座位表裡還有「範例」的人，就是真的名單還沒填好，繼續顯示示範提示。範例刪掉之後提示會自己消失
+  if (!demo && !waiting) {
+    new IntersectionObserver((seen, eye) => {
+      if (!seen.some(s => s.isIntersecting)) return;
+      eye.disconnect();
+      ask('範例').then(d => { $('seatDemo').hidden = !d.many && !d.guests.length; }).catch(() => {});
+    }, { rootMargin: '1200px' }).observe($('seat'));
+  }
 
   input.addEventListener('input', () => { msg.textContent = ''; });
   form.addEventListener('submit', async e => {

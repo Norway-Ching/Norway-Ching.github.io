@@ -12,7 +12,7 @@ const CONFIG = {
   rsvpEndpoint: '',
 
   // 座位查詢的 Google Apps Script 網址。空白時用假名單示範，頁面上會註明
-  seatEndpoint: '',
+  seatEndpoint: 'https://script.google.com/macros/s/AKfycbwwL5EaU_wsbZ-39YNew_FjkCuslSuugoS0OtUEZ9-bMUaPopRTy1-eiE_ucDvVUpPwmA/exec',
 
   // 座位查詢的開放時間。空白時直接可以查。
   // 填 '2027-04-25T00:00:00+08:00' 就會改成「婚禮前一週開放查詢」，時間到了而且 seatEndpoint 有填，才開放
